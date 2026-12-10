@@ -69,6 +69,8 @@ main{flex:1;padding:16px;padding-bottom:96px}
 .tarjeta .l3{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:6px;color:var(--carbon)}
 .tarjeta .l3 span{white-space:nowrap}
 .tarjeta .l3 .due{color:var(--ambar);font-weight:600}
+.tarjeta .l3 .mal{color:var(--rojo-osc);font-weight:700}
+.chip.F{background:var(--rojo);color:#fff}
 .tarjeta .l3 .ok{color:var(--verde);font-weight:600}
 .tarjeta .l2{font-size:13px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .tarjeta .flecha{color:var(--rojo);font-size:20px}
@@ -180,6 +182,7 @@ main{flex:1;padding:16px;padding-bottom:96px}
 
     <!-- FORMULARIO -->
     <section class="vista" id="v-form">
+      <div id="avisoFalla"></div>
       <div class="bloque">
         <h3>Equipo</h3>
         <dl class="datos" id="fichaEquipo"></dl>
@@ -522,17 +525,29 @@ function pintarLista(){
   if(!base.length){ $("#lista").innerHTML = `<div class="vacio">No hay equipos que coincidan.</div>`; return; }
   const html = base.slice(0, S.limite).map(e => {
     const i = S.equipos.indexOf(e);
-    const ult = e.actividad ? `<span class="chip ${TIPO[e.actividad]||""}">${esc(e.actividad.toLowerCase())}</span>` : "";
+    const ult = (S.modo==="ent" && esFalla(e)) ? `<span class="chip F">⚠️ falla</span>`
+      : e.actividad ? `<span class="chip ${TIPO[e.actividad]||""}">${esc(e.actividad.toLowerCase())}</span>` : "";
     const l2 = S.modo==="ent" ? `${esc(e.tipo)} · ${esc(e.serie)} · ${esc(e.zona)}` : `${esc(e.direccion)}, ${esc(e.comuna)} · ${esc(e.tipo)}`;
     const l1 = S.modo==="ent" ? `SAP ${esc(e.sap)}` : esc(e.paciente);
     return `<div class="tarjeta" data-i="${i}"><div class="info"><div class="l1"><span>${l1}</span>${ult}</div><div class="l2">${S.modo==="ent"?"":"SAP "+esc(e.sap)+" · "}${l2}</div><div class="l3">${lineaFechas(e)}</div></div><div class="flecha">›</div></div>`;
   }).join("");
   $("#lista").innerHTML = html + (base.length > S.limite ? `<button class="mas" id="btnMas">Ver más (${base.length - S.limite} restantes)</button>` : "");
 }
+/* Motivo del último retiro, leído de OBSERVACIONES ("RETIRO POR FALLA 02/10 HECTOR" -> "FALLA") */
+function motivoRetiro(e){
+  const v = e.observaciones;
+  if(v === null || v === undefined || v === "" || typeof v === "number" || /^\d/.test(String(v))) return "";
+  const t = String(v).trim(), m = t.toUpperCase().match(/POR\s+(.+?)(?:\s+\d{1,2}[\/-]\d{1,2}|$)/);
+  return m ? m[1].trim() : t;
+}
+const esFalla = e => /\bFALLA\b/.test(motivoRetiro(e).toUpperCase());
 function lineaFechas(e){
   const uv = fechaTxt(e.fechaReg);
   const partes = [`<span>🕘 Última visita: <b>${uv || "sin registro"}</b></span>`];
-  if(S.modo !== "ent"){
+  if(S.modo === "ent"){
+    const mr = motivoRetiro(e);
+    if(mr) partes.push(`<span class="${esFalla(e) ? "mal" : ""}">${esFalla(e) ? "⚠️" : "↩️"} Retirado por: ${esc(mr)}</span>`);
+  } else {
     const pm = proxMantencion(e);
     if(pm === -1) partes.push(`<span class="ok">🔧 Mantenciones completas</span>`);
     else {
@@ -565,6 +580,7 @@ function abrirForm(e){
     [ent ? "Observación" : "", ent ? observacionAmigable(e.observaciones) : ""]]);
   $("#fichaPaciente").innerHTML = dl([["Paciente",esc(e.paciente)],["RUT",esc(e.rutPac)],["Producto",esc(e.producto)],["Dirección",mapsLink(e)],["Comuna",esc(e.comuna)],["Teléfono 1",telLink(e.tel1)],["Teléfono 2",telLink(e.tel2)],
     ["Entrega", observacionAmigable(e.observaciones)],["Mantenciones", mantencionesHtml(e)]]);
+  $("#avisoFalla").innerHTML = (ent && esFalla(e)) ? `<div class="aviso"><b>⚠️ Equipo retirado por falla.</b><br>${esc(String(e.observaciones))}<br>Verifica que esté reparado antes de entregarlo.</div>` : "";
   const pm = proxMantencion(e);
   $("#segMant").innerHTML = pm === -1 ? `<button data-v="NA" class="sel">Ya tiene las 6 mantenciones</button>`
     : `<button data-v="NA">No aplica</button><button data-v="${pm}">Sí, ${pm+1}ª mantención</button>`;
