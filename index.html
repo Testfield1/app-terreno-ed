@@ -269,11 +269,15 @@ main{flex:1;padding:16px;padding-bottom:96px}
 <script>
 /* =========================================================
    CONFIGURACIÓN
-   API_URL: URL del flujo "ED_API" de Power Automate.
-   Si se deja vacía, la app funciona en MODO DEMO.
+   API_URL: queda vacía a propósito. La URL del flujo "ED_API"
+   NO se escribe aquí, porque este archivo es público.
+   La app la pide la primera vez que se abre y la guarda en el
+   teléfono (localStorage). Para cambiarla: tocar el aviso de
+   modo demo, o abrir la app con ?config al final de la dirección.
+   Sin URL guardada, la app funciona en MODO DEMO.
    ========================================================= */
 const CONFIG = {
-  API_URL: "https://default5f8f1b315fca45ff958cf12d692003.14.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/14/workflows/bc187d0deb1f4692a439bc77938248ed/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=x2SnNFob3YQ7RlSGOzFVbA-5hIpsUKYIuVL7sTCZ1xE",
+  API_URL: "",   // no escribir la URL aquí: ver comentario arriba
   TECNICOS: ["Héctor Carvajal","Nicolás Roco","José Vergara","Nicolás Toledo","Luciano Llancaleo","Jean Hernández","Fabián Garcia"],
   ZONAS: ["ACONCAGUA","QUILLOTA","SAN ANTONIO","VALPARAISO","COSTA","MARGA MARGA"],
   LITROS: ["0,5","1,0","1,5","2,0","2,5","3,0","3,5","4,0","4,5","5,0","6,0","7,0","8,0","9,0","10,0"],
@@ -366,10 +370,30 @@ const conPaciente = e => e.actividad !== "RETIRO" && !!e.paciente;
 const proxMantencion = e => e.mantenciones.findIndex(m => !m);   // -1 = todas hechas
 
 /* ---------- API (Power Automate) o DEMO ---------- */
+/* La URL del flujo se guarda solo en este teléfono, nunca en el código. */
+const CLAVE_URL = "ed_api_url";
+const urlValida = u => /^https:\/\/[^\/\s]+\.(powerplatform\.com|logic\.azure\.com)(:443)?\//i.test(u);
+function pedirUrl(){
+  const v = (prompt("Pega la dirección de conexión de la app (te la entrega el coordinador del programa).\nSi la dejas vacía, la app abre en modo demo.", "") || "").trim();
+  if(!v){ localStorage.removeItem(CLAVE_URL); return ""; }
+  if(!urlValida(v)){ alert("Esa dirección no parece ser la del flujo de Power Automate. La app abre en modo demo."); return ""; }
+  localStorage.setItem(CLAVE_URL, v);
+  return v;
+}
+if(new URLSearchParams(location.search).has("config")){
+  localStorage.removeItem(CLAVE_URL);
+  history.replaceState({}, "", location.pathname);
+}
+CONFIG.API_URL = CONFIG.API_URL || localStorage.getItem(CLAVE_URL) || pedirUrl();
 const DEMO = !CONFIG.API_URL;
 async function api(accion, datos={}){
   if(DEMO) return demoApi(accion, datos);
   const r = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({accion, ...datos}) });
+  if([401,403,404].includes(r.status)){
+    // URL vieja o apagada: se borra para pedir la nueva al volver a abrir
+    localStorage.removeItem(CLAVE_URL);
+    throw new Error("La dirección de conexión ya no sirve. Cierra y vuelve a abrir la app para ingresar la nueva.");
+  }
   if(!r.ok) throw new Error("Servidor respondió " + r.status);
   const ct = r.headers.get("content-type") || "";
   return ct.includes("json") ? r.json() : {};
@@ -893,6 +917,8 @@ $$("[data-ir]").forEach(b => b.onclick = () => {
 /* ---------- arranque ---------- */
 (function init(){
   $("#bnDemo").classList.toggle("demo", DEMO);
+  // Tocar el aviso de modo demo permite ingresar la dirección de conexión
+  $("#bnDemo").addEventListener("click", () => { if(pedirUrl()) location.reload(); });
   $("#hdrLogo").src = LOGO;
   CONFIG.ZONAS.forEach(z => $("#fZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`));
   $("#iMotivo").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.MOTIVOS_RETIRO.map(m => `<option>${m}</option>`).join("");
