@@ -54,12 +54,44 @@ main{flex:1;padding:16px;padding-bottom:96px}
 .tecpick .lista{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tecpick .lista button{padding:12px 8px;border:1px solid var(--borde);border-radius:10px;background:#FAFAFA;font-weight:600;font-size:14px;cursor:pointer;text-align:center}
 .tecpick .lista button:active{background:var(--rojo);color:#fff}
+.adminlink{display:block;margin:18px auto 0;background:none;border:1px dashed var(--borde);border-radius:10px;padding:10px 16px;color:var(--gris);font-size:13px;cursor:pointer}
+.pin{display:flex;gap:10px;justify-content:center;margin:8px 0 16px}
+.pin input{width:52px;height:58px;text-align:center;font-size:24px;font-weight:700;border:1px solid var(--borde);border-radius:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:60px;z-index:9;background:var(--fondo);padding:4px 0}
+.tabs button{flex:1;padding:11px;border:1px solid var(--borde);background:#fff;border-radius:10px;font-weight:600;cursor:pointer}
+.tabs button.sel{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+#admTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#admTabs button{padding:8px 2px;font-size:11.5px;line-height:1.25}
+.rangos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.rangos button{padding:8px 12px;border:1px solid var(--borde);background:#fff;border-radius:20px;font-size:13px;cursor:pointer}
+.rangos button.sel{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.fechas{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:12px;align-items:end}
+.fechas label{font-size:12px;color:var(--gris)}.fechas input{width:100%;padding:9px;border:1px solid var(--borde);border-radius:8px}
+.fechas button{padding:10px 14px;border:0;border-radius:8px;background:var(--carbon);color:#fff;font-weight:600;cursor:pointer}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.tabla{width:100%;border-collapse:collapse;font-size:13px}
+.tabla th,.tabla td{padding:7px 6px;border-bottom:1px solid var(--borde);text-align:right}
+.tabla th:first-child,.tabla td:first-child{text-align:left}
+.tabla th{font-size:11px;color:var(--gris);font-weight:600;text-transform:uppercase}
+.tabla tr.tot td{font-weight:700}
+.reg{padding:10px 0;border-bottom:1px solid var(--borde);font-size:13px;line-height:1.45}
+.reg:last-child{border-bottom:0}
+.reg .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.reg a{color:var(--azul);text-decoration:none}
+.reg .t .chip{flex-shrink:0;align-self:flex-start}
+.al{padding:10px 0;border-bottom:1px solid var(--borde);font-size:13px;line-height:1.45}
+.al:last-child{border-bottom:0}.al b{font-size:14px}
+.cnt{float:right;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:#F0F0F0}
+.cnt.r{background:#FDECEC;color:var(--rojo-osc)}.cnt.a{background:#FFF4D6;color:var(--ambar)}
+details.bloque summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px}
+details.bloque summary::-webkit-details-marker{display:none}
+details.bloque[open] summary{margin-bottom:8px}
 .menu.bloqueado{opacity:.35;pointer-events:none;filter:grayscale(1)}
 .ver{margin-top:24px;text-align:center;font-size:12px;color:var(--gris)}
 
 /* Listas */
 .buscador{display:flex;gap:8px;margin-bottom:10px;position:sticky;top:60px;z-index:10;background:var(--fondo);padding:4px 0 6px}
 .buscador input{flex:1;padding:12px 14px;border:1px solid var(--borde);border-radius:var(--radio);background:#fff}
+.buscador input{min-width:0}
 .buscador select{padding:0 8px;border:1px solid var(--borde);border-radius:var(--radio);background:#fff;max-width:130px}
 .conteo{font-size:12px;color:var(--gris);margin-bottom:8px}
 .tarjeta{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:12px 14px;margin-bottom:8px;cursor:pointer;display:flex;gap:10px;align-items:center}
@@ -71,6 +103,9 @@ main{flex:1;padding:16px;padding-bottom:96px}
 .tarjeta .l3 .due{color:var(--ambar);font-weight:600}
 .tarjeta .l3 .mal{color:var(--rojo-osc);font-weight:700}
 .chip.F{background:var(--rojo);color:#fff}
+.tarjeta .l3 .m-atrasada{color:var(--rojo-osc);font-weight:700}.tarjeta .l3 .m-proxima{color:var(--ambar);font-weight:700}.tarjeta .l3 .m-ok{color:var(--verde);font-weight:600}.tarjeta .l3 .m-sin-datos{color:var(--gris)}
+.tarjeta .l3 .m-det{font-weight:400;color:var(--gris);white-space:normal}
+.tarjeta .l3 span{white-space:normal}
 .tarjeta .l3 .ok{color:var(--verde);font-weight:600}
 .tarjeta .l2{font-size:13px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .tarjeta .flecha{color:var(--rojo);font-size:20px}
@@ -79,6 +114,10 @@ main{flex:1;padding:16px;padding-bottom:96px}
 .chip.E{background:#E8F0FB;color:var(--azul)}
 .chip.R{background:#FDECEC;color:var(--rojo-osc)}
 .chip.C{background:#FFF4D6;color:var(--ambar)}
+.chip.N{background:#FFF4D6;color:var(--ambar)}
+.chip.EF{background:#EDE7F6;color:#5E35B1}
+.chip.RF{background:#FCE4EC;color:#AD1457}
+.btnNR{width:100%;padding:13px;border:1px solid #D1C4E9;background:#F5F1FB;color:#5E35B1;border-radius:var(--radio);font-weight:700;font-size:14px;cursor:pointer;margin-bottom:10px}
 .vacio{text-align:center;color:var(--gris);padding:40px 10px}
 .mas{width:100%;padding:12px;border:1px dashed var(--borde);background:none;border-radius:var(--radio);color:var(--gris);cursor:pointer}
 
@@ -163,11 +202,13 @@ main{flex:1;padding:16px;padding-bottom:96px}
         <div class="kpi"><b id="kHoy">–</b><span>Registros hoy</span></div>
       </div>
       <div class="menu" id="menuInicio">
-        <button data-ir="lista-insp"><div class="ico" style="background:#E7F5EC">🔍</div><div><b>Inspección o retiro</b><small>Inspección, retiro o cliente no ubicado</small></div></button>
+        <button data-ir="porvisitar"><div class="ico" style="background:#FFF4D6">📋</div><div><b>Por visitar <span id="pvBadge" class="chip" style="background:#1f5fbf;color:#fff;display:none"></span></b><small>Inspección, retiro o cliente no ubicado · ordenados por prioridad</small></div></button>
         <button data-ir="lista-ent"><div class="ico" style="background:#E8F0FB">📦</div><div><b>Entrega de equipo</b><small>Asignar un equipo disponible a un paciente</small></div></button>
         <button data-ir="historial"><div class="ico" style="background:#F0F0F0">🕘</div><div><b>Historial</b><small>Visitas registradas por equipo</small></div></button>
+        <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
-      <div class="ver">Chilquinta Distribución · Programa ED · v1.2</div>
+      <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
+      <div class="ver">Chilquinta Distribución · Programa ED · v2.8</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -176,12 +217,15 @@ main{flex:1;padding:16px;padding-bottom:96px}
         <input id="q" type="search" placeholder="SAP, serie, paciente, RUT, dirección…" autocomplete="off">
         <select id="fZona"><option value="">Todas</option></select>
       </div>
+      <div id="entPend"></div>
+      <button class="btnNR" id="btnNR" style="display:none">🚫 Registrar entrega no realizada</button>
       <div class="conteo" id="conteo"></div>
       <div id="lista"></div>
     </section>
 
     <!-- FORMULARIO -->
     <section class="vista" id="v-form">
+      <div id="avisoSolicitud"></div>
       <div id="avisoFalla"></div>
       <div class="bloque">
         <h3>Equipo</h3>
@@ -191,6 +235,11 @@ main{flex:1;padding:16px;padding-bottom:96px}
         <h3>Paciente</h3>
         <dl class="datos" id="fichaPaciente"></dl>
       </div>
+      <div class="bloque" id="bloqueEqNR" style="display:none">
+        <h3>Equipo que se llevaba (opcional)</h3>
+        <div class="campo"><select id="iEqNR"></select></div>
+        <div style="font-size:12px;color:var(--gris)">El equipo no cambia en el Excel: sigue disponible para un nuevo intento.</div>
+      </div>
       <div class="bloque" id="bloquePacienteNuevo">
         <h3>Datos del paciente</h3>
         <div class="campo" data-c="paciente"><label>Nombre paciente <span class="req">*</span></label><input id="iPaciente"><div class="msg">Obligatorio</div></div>
@@ -198,8 +247,9 @@ main{flex:1;padding:16px;padding-bottom:96px}
           <div class="campo" data-c="rutPac"><label>RUT paciente <span class="req">*</span></label><input id="iRutPac" placeholder="12345678-9"><div class="msg">RUT no válido</div></div>
           <div class="campo" data-c="producto"><label>N° producto <span class="req">*</span></label><input id="iProducto" inputmode="numeric"><div class="msg">Obligatorio</div></div>
         </div>
+        <div class="campo" data-c="zonaEnt"><label>Zona <span class="req">*</span> <small style="font-weight:400;color:var(--gris)">· cámbiala si el equipo se entrega en otra zona</small></label><select id="iZona"></select><div class="msg">Selecciona la zona</div></div>
         <div class="campo" data-c="direccion"><label>Dirección <span class="req">*</span></label><input id="iDireccion"><div class="msg">Obligatorio</div></div>
-        <div class="campo" data-c="comuna"><label>Comuna <span class="req">*</span></label><input id="iComuna" list="dlComunas"><datalist id="dlComunas"></datalist><div class="msg">Obligatorio</div></div>
+        <div class="campo" data-c="comuna"><label>Comuna <span class="req">*</span></label><select id="iComuna"></select><div class="msg">Selecciona la comuna</div></div>
         <div class="fila">
           <div class="campo" data-c="tel1"><label>Teléfono 1 <span class="req">*</span></label><input id="iTel1" inputmode="tel" placeholder="912345678"><div class="msg">9 dígitos</div></div>
           <div class="campo" data-c="tel2"><label>Teléfono 2</label><input id="iTel2" inputmode="tel"><div class="msg">9 dígitos</div></div>
@@ -213,6 +263,7 @@ main{flex:1;padding:16px;padding-bottom:96px}
             <button data-v="INSPECCIÓN">Inspección</button>
             <button data-v="RETIRO">Retiro</button>
             <button data-v="CLIENTE NO UBICADO">No ubicado</button>
+            <button data-v="RETIRO NO REALIZADO" style="line-height:1.15">Retiro no realizado</button>
           </div>
           <div class="msg">Selecciona la actividad</div>
         </div>
@@ -221,6 +272,7 @@ main{flex:1;padding:16px;padding-bottom:96px}
           <div class="campo" data-c="rut"><label>RUT persona que atiende <span class="req">*</span></label><input id="iRut" placeholder="12345678-9" autocomplete="off"><div class="msg">RUT no válido</div></div>
         </div>
         <div class="campo" data-c="motivo" id="campoMotivo" style="display:none"><label>Motivo del retiro <span class="req">*</span></label><select id="iMotivo"></select><div class="msg">Indica el motivo</div></div>
+        <div class="campo" data-c="horo" id="campoHoro" style="display:none"><label>Horómetro (horas de uso) <span class="req">*</span></label><input id="iHoro" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Ej: 64.5"><div class="msg" id="msgHoro">Ingresa las horas del horómetro</div></div>
         <div class="campo" data-c="mant" id="campoMant" style="display:none"><label>¿Se realizó mantención? <span class="req">*</span></label>
           <div class="segmento" id="segMant"></div>
           <div class="msg">Indica si se hizo mantención</div>
@@ -240,10 +292,73 @@ main{flex:1;padding:16px;padding-bottom:96px}
         <div class="campo" data-c="fotos"><label>Fotos (hasta 15) <span class="req">*</span> <small style="font-weight:400;color:var(--gris)">· se estampan fecha, hora y GPS</small></label>
           <div class="fotos" id="fotos"></div>
           <input type="file" id="iFoto" accept="image/*" capture="environment" hidden>
+          <input type="file" id="iGaleria" accept="image/*" multiple hidden>
           <div class="msg">Agrega al menos una foto</div>
         </div>
         <div class="gps"><span id="gpsTxt">Ubicación no capturada</span><button id="btnGps" type="button">📍 Capturar</button></div>
       </div>
+    </section>
+
+    <!-- ADMINISTRACIÓN -->
+    <section class="vista" id="v-admin">
+      <div class="tabs" id="admTabs"><button data-t="act" class="sel">📊 Actividad</button><button data-t="ale">🚨 Alertas</button><button data-t="exp">📁 Exportar PDF</button><button data-t="sol">📌 Solicitudes</button><button data-t="equ">🛠️ Equipos</button><button data-t="lis">⚙️ Listas</button></div>
+      <div id="adm-act">
+        <div class="rangos" id="admRangos"><button data-r="hoy" class="sel">Hoy</button><button data-r="ayer">Ayer</button><button data-r="semana">Esta semana</button><button data-r="mes">Este mes</button><button data-r="mesant">Mes anterior</button></div>
+        <div class="fechas"><div><label>Desde</label><input type="date" id="admDesde"></div><div><label>Hasta</label><input type="date" id="admHasta"></div><button id="admCargar">Ver</button></div>
+        <div id="admAct"></div>
+      </div>
+      <div id="adm-ale" style="display:none">
+        <div class="buscador" style="top:112px"><select id="admZona" style="max-width:none;flex:1;padding:11px"><option value="">Todas las zonas</option></select></div>
+        <div id="admAle"></div>
+      </div>
+      <div id="adm-exp" style="display:none">
+        <div class="bloque">
+          <h3>1 · Rango de fechas</h3>
+          <div class="fechas" style="grid-template-columns:1fr 1fr"><div><label>Desde</label><input type="date" id="expDesde"></div><div><label>Hasta</label><input type="date" id="expHasta"></div></div>
+          <h3 style="margin-top:6px">2 · Excel STAR (hoja PROPUESTA_CARPETAS)</h3>
+          <input type="file" id="expStar" accept=".xlsx,.xls" style="width:100%;font-size:13px">
+          <div id="expStarInfo" style="font-size:12px;color:var(--gris);margin-top:6px"></div>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px"><input type="checkbox" id="expSin" checked><span>Incluir PDF sin coincidencia en carpeta <b>_SIN_CARPETA_STAR</b></span></label>
+          <button class="btn pri" id="expRevisar" style="width:100%;margin-top:12px">Revisar cruce</button>
+        </div>
+        <div id="expRes"></div>
+      </div>
+      <div id="adm-sol" style="display:none">
+        <button class="btn pri" id="solNueva" style="width:100%;margin-bottom:8px">＋ Nueva solicitud (retiro, inspección…)</button>
+        <div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn sec" id="entNueva" style="flex:1">📦 Nueva entrega</button><button class="btn sec" id="entPegar" style="flex:1">📋 Pegar entregas desde Excel</button></div>
+        <div class="rangos" id="solFiltro"><button data-f="abiertas" class="sel">Abiertas</button><button data-f="cerradas">Cerradas</button></div>
+        <div id="solBox"></div>
+      </div>
+      <div id="adm-equ" style="display:none">
+        <div class="buscador" style="top:112px"><input id="equQ" type="search" placeholder="Buscar por N° SAP, producto, RUT o paciente…" autocomplete="off"></div>
+        <div id="equBox"></div>
+      </div>
+      <div id="adm-lis" style="display:none">
+        <div id="lisBox"></div>
+        <div class="bloque" style="position:sticky;bottom:0">
+          <div id="lisEstado" style="font-size:12px;color:var(--gris);margin-bottom:8px"></div>
+          <button class="btn pri" id="lisGuardar" style="width:100%">Guardar cambios</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR VISITAR -->
+    <section class="vista" id="v-porvisitar">
+      <div class="buscador">
+        <input id="pvQ" type="search" placeholder="Paciente, SAP, RUT, dirección, equipo…" autocomplete="off">
+        <select id="pvZona"><option value="">Todas</option></select>
+      </div>
+      <div class="rangos" id="pvFiltro" style="flex-wrap:wrap"></div>
+      <div id="pvEntregas"></div>
+      <div class="conteo" id="pvConteo"></div>
+      <div id="pvLista"></div>
+    </section>
+
+    <!-- MIS ENVÍOS (chequeo del técnico) -->
+    <section class="vista" id="v-envios">
+      <div class="rangos" id="envRangos"><button data-r="1" class="sel">Hoy</button><button data-r="2">Ayer y hoy</button><button data-r="7">Últimos 7 días</button></div>
+      <div id="envRes"></div>
+      <button class="btn pri" id="envRevisar" style="width:100%;margin:6px 0 20px">🔄 Revisar ahora</button>
     </section>
 
     <!-- HISTORIAL -->
@@ -269,20 +384,38 @@ main{flex:1;padding:16px;padding-bottom:96px}
 <script>
 /* =========================================================
    CONFIGURACIÓN
-   API_URL: queda vacía a propósito. La URL del flujo "ED_API"
-   NO se escribe aquí, porque este archivo es público.
-   La app la pide la primera vez que se abre y la guarda en el
-   teléfono (localStorage). Para cambiarla: tocar el aviso de
-   modo demo, o abrir la app con ?config al final de la dirección.
-   Sin URL guardada, la app funciona en MODO DEMO.
+   API_URL: URL del flujo "ED_API" de Power Automate.
+   Si se deja vacía, la app funciona en MODO DEMO.
    ========================================================= */
 const CONFIG = {
-  API_URL: "",   // no escribir la URL aquí: ver comentario arriba
+  API_URL: "https://default5f8f1b315fca45ff958cf12d692003.14.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/ba51a8aedd5c42da8cab0028d5a43ebf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=rzl9BMQHxFg_-IH_aHCk0yoeQ_5cVTlSX7IU-DXcEzY",
   TECNICOS: ["Héctor Carvajal","Nicolás Roco","José Vergara","Nicolás Toledo","Luciano Llancaleo","Jean Hernández","Fabián Garcia"],
   ZONAS: ["ACONCAGUA","QUILLOTA","SAN ANTONIO","VALPARAISO","COSTA","MARGA MARGA"],
   LITROS: ["0,5","1,0","1,5","2,0","2,5","3,0","3,5","4,0","4,5","5,0","6,0","7,0","8,0","9,0","10,0"],
   MAX_FOTOS: 15,
   FOTO_MAX_PX: 1600,
+  // Comunas por zona (un solo nombre por comuna, sin espacios ni tildes de más)
+  COMUNAS: {
+    "ACONCAGUA": ["CALLE LARGA","CATEMU","LLAY LLAY","LOS ANDES","PANQUEHUE","PUTAENDO","RINCONADA","SAN ESTEBAN","SAN FELIPE","SANTA MARIA"],
+    "QUILLOTA": ["HIJUELAS","LA CALERA","LA CRUZ","LIMACHE","NOGALES","OLMUE","QUILLOTA"],
+    "SAN ANTONIO": ["CARTAGENA","EL TABO","SAN ANTONIO","SANTO DOMINGO"],
+    "VALPARAISO": ["VALPARAISO"],
+    "COSTA": ["CON CON","PUCHUNCAVI","QUINTERO","VIÑA DEL MAR"],
+    "MARGA MARGA": ["QUILPUE","VILLA ALEMANA"]
+  },
+  /* Reglas de mantención:
+     - Krafter y Hyundai: por horas ACUMULADAS del horómetro (umbral de cada mantención) o 1 año, lo que ocurra primero.
+     - Baterías (Bluetti, EcoFlow, Yeti, EHOM y cualquier otro): 1 año a todo evento.
+     El año se cuenta desde la última mantención o, si no tiene ninguna, desde la entrega. */
+  MANT: {
+    KRAFTER: { re: /^KR/i, horas: [20, 70, 120, 170, 220, 270] },
+    HYUNDAI: { re: /^HYD/i, horas: [5, 100, 300, 500, 700, 900] },
+    DIAS_ANIO: 365, AVISO_DIAS: 30, AVISO_PCT: 0.10
+  },
+  ADMIN_PIN: "0127",
+  SOLICITUDES: [],
+  MOTIVOS_NO_ENTREGA: ["PACIENTE NO UBICADO / NADIE EN EL DOMICILIO","DIRECCIÓN NO EXISTE O INCORRECTA","PACIENTE O FAMILIA RECHAZA EL EQUIPO","PACIENTE FALLECIDO","PACIENTE HOSPITALIZADO","DOMICILIO SIN CONDICIONES PARA LA INSTALACIÓN","YA CUENTA CON EQUIPO","OTRO (DETALLAR EN COMENTARIOS)"],
+  MOTIVOS_RETIRO_NR: ["NADIE EN EL DOMICILIO","PACIENTE O FAMILIA SE NIEGA A DEVOLVER EL EQUIPO","EQUIPO NO SE ENCUENTRA EN EL DOMICILIO","DIRECCIÓN INCORRECTA","PACIENTE AÚN REQUIERE EL EQUIPO","SIN ACCESO / RIESGO EN TERRENO","OTRO (DETALLAR EN COMENTARIOS)"],
   MOTIVOS_RETIRO: ["FALLECIMIENTO","ALTA MÉDICA","NO RENOVACIÓN DE VIGENCIA","CAMBIO DE DOMICILIO","CAMBIO DE EQUIPO","FALLA DEL EQUIPO","OTRO"],
   MANTENCIONES: ["1ra mantención","2da mantención","3ra mantención","4ta mantención","5ta mantención","6ta mantención"],
   // Columnas mínimas que debe traer la tabla DATA_ELECTRO del Excel
@@ -321,7 +454,9 @@ function telLimpio(t){ return txt(t).replace(/\D/g,"").replace(/^56(?=\d{9}$)/,"
 function fechaDe(v){
   if(v===null||v===undefined||v==="") return null;
   if(typeof v==="number" || /^\d{5}(\.\d+)?$/.test(String(v))){ // serial de Excel
-    return new Date(Math.round((+v - 25569) * 86400000));
+    // el Excel guarda la hora local de Chile: se reconstruye como hora local (no UTC)
+    const u = new Date(Math.round((+v - 25569) * 86400000));
+    return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), u.getUTCHours(), u.getUTCMinutes(), u.getUTCSeconds());
   }
   const d = new Date(v); return isNaN(d) ? null : d;
 }
@@ -333,7 +468,9 @@ function fechaTxt(v, hora=false){
 const hoyISO = () => new Date().toISOString().slice(0,10);
 const MESES = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
 const mesCodigo = d => MESES[d.getMonth()] + String(d.getFullYear()).slice(2);
-const TIPO = {"INSPECCIÓN":"I","RETIRO":"R","CLIENTE NO UBICADO":"N","ENTREGA":"E"};
+const TIPO = {"INSPECCIÓN":"I","RETIRO":"R","CLIENTE NO UBICADO":"N","ENTREGA":"E","ENTREGA NO REALIZADA":"EF","RETIRO NO REALIZADO":"RF"};
+const RNR = "RETIRO NO REALIZADO";
+const NR = "ENTREGA NO REALIZADA";
 const MESES_LARGO = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const fechaLarga = d => `${d.getDate()} ${MESES_LARGO[d.getMonth()]} ${d.getFullYear()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
 const ddmmyyyy = d => `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
@@ -361,39 +498,58 @@ function equipoDesdeFila(f){
     tel1: txt(k["N°_TELEFONO 1"]), tel2: txt(k["N°_TELEFONO 2"]), direccion: txt(k["DIRECCION"]),
     comuna: txt(k["COMUNA"]), actividad: txt(k["Actividad"]).toUpperCase(), status: txt(k["STATUS"]),
     fechaReg: k["Fecha_Registro"], tecnico: txt(k["Técnico que ejecuta"]), observaciones: k["OBSERVACIONES"],
-    mantenciones: CONFIG.MANTENCIONES.map(c => k[c] || "")
+    mantenciones: CONFIG.MANTENCIONES.map(c => k[c] || ""),
+    horometro: (k["HOROMETRO"] === "" || k["HOROMETRO"] === null || k["HOROMETRO"] === undefined || isNaN(parseFloat(String(k["HOROMETRO"]).replace(",", ".")))) ? null : parseFloat(String(k["HOROMETRO"]).replace(",", "."))
   };
 }
 /* Disponible para entrega: última actividad = RETIRO (definido por Fabián). */
 const disponible = e => e.actividad === "RETIRO";
 const conPaciente = e => e.actividad !== "RETIRO" && !!e.paciente;
 const proxMantencion = e => e.mantenciones.findIndex(m => !m);   // -1 = todas hechas
+const familia = e => CONFIG.MANT.KRAFTER.re.test(e.tipo) ? "KRAFTER" : CONFIG.MANT.HYUNDAI.re.test(e.tipo) ? "HYUNDAI" : "BATERIA";
+const usaHoras = e => familia(e) !== "BATERIA";
+/* Fecha de entrega: OBSERVACIONES cuando trae una fecha (número de Excel o AAAA-MM-DD) */
+function fechaEntrega(e){
+  const v = e.observaciones;
+  if(typeof v === "number" || /^\d{5}(\.\d+)?$/.test(String(v)) || /^\d{4}-\d{2}-\d{2}/.test(String(v))) return fechaDe(v);
+  return null;
+}
+/* Estado de la próxima mantención: {estado: atrasada|proxima|ok|sin-datos, num, texto, detalle} */
+function estadoMant(e){
+  const M = CONFIG.MANT, pm = proxMantencion(e), fam = familia(e), dia = 86400000;
+  const hechas = pm === -1 ? 6 : pm;
+  const ultima = hechas > 0 ? fechaDe(e.mantenciones[hechas-1]) : null;
+  const base = ultima || fechaEntrega(e);
+  const num = pm === -1 ? null : pm + 1;
+  const etiqueta = num ? `${num}ª mantención` : "Mantención anual";
+  let porAnio = null, porHoras = null;
+  if(base){
+    const vence = new Date(base.getTime() + M.DIAS_ANIO*dia), dias = Math.ceil((vence - Date.now())/dia);
+    porAnio = { vence, dias, estado: dias < 0 ? "atrasada" : dias <= M.AVISO_DIAS ? "proxima" : "ok" };
+  }
+  if(fam !== "BATERIA" && num && e.horometro !== null){
+    const tabla = M[fam].horas, umbral = tabla[pm], previo = pm > 0 ? tabla[pm-1] : 0;
+    const faltan = Math.round((umbral - e.horometro)*10)/10, margen = Math.max(2, (umbral - previo)*M.AVISO_PCT);
+    porHoras = { umbral, faltan, estado: faltan <= 0 ? "atrasada" : faltan <= margen ? "proxima" : "ok" };
+  }
+  const orden = {atrasada:0, proxima:1, ok:2};
+  const cand = [porAnio, porHoras].filter(Boolean).sort((a,b) => orden[a.estado] - orden[b.estado]);
+  const estado = cand.length ? cand[0].estado : "sin-datos";
+  const partes = [];
+  if(porHoras) partes.push(porHoras.faltan <= 0 ? `superó las ${porHoras.umbral} h (lleva ${e.horometro} h)` : `faltan ${porHoras.faltan} h (a las ${porHoras.umbral} h)`);
+  else if(fam !== "BATERIA" && num) partes.push(`a las ${M[fam].horas[pm]} h · sin lectura de horómetro`);
+  if(porAnio) partes.push(porAnio.dias < 0 ? `venció por año el ${fechaTxt(porAnio.vence.toISOString())}` : `vence por año el ${fechaTxt(porAnio.vence.toISOString())}`);
+  else partes.push("sin fecha de entrega ni de última mantención");
+  return { estado, num, etiqueta, fam, detalle: partes.join(" · "), porAnio, porHoras };
+}
+const ICONO_MANT = {atrasada:"🔴", proxima:"🟠", ok:"🟢", "sin-datos":"⚪"};
+const TXT_MANT = {atrasada:"atrasada", proxima:"próxima", ok:"al día", "sin-datos":"sin datos"};
 
 /* ---------- API (Power Automate) o DEMO ---------- */
-/* La URL del flujo se guarda solo en este teléfono, nunca en el código. */
-const CLAVE_URL = "ed_api_url";
-const urlValida = u => /^https:\/\/[^\/\s]+\.(powerplatform\.com|logic\.azure\.com)(:443)?\//i.test(u);
-function pedirUrl(){
-  const v = (prompt("Pega la dirección de conexión de la app (te la entrega el coordinador del programa).\nSi la dejas vacía, la app abre en modo demo.", "") || "").trim();
-  if(!v){ localStorage.removeItem(CLAVE_URL); return ""; }
-  if(!urlValida(v)){ alert("Esa dirección no parece ser la del flujo de Power Automate. La app abre en modo demo."); return ""; }
-  localStorage.setItem(CLAVE_URL, v);
-  return v;
-}
-if(new URLSearchParams(location.search).has("config")){
-  localStorage.removeItem(CLAVE_URL);
-  history.replaceState({}, "", location.pathname);
-}
-CONFIG.API_URL = CONFIG.API_URL || localStorage.getItem(CLAVE_URL) || pedirUrl();
 const DEMO = !CONFIG.API_URL;
 async function api(accion, datos={}){
   if(DEMO) return demoApi(accion, datos);
   const r = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({accion, ...datos}) });
-  if([401,403,404].includes(r.status)){
-    // URL vieja o apagada: se borra para pedir la nueva al volver a abrir
-    localStorage.removeItem(CLAVE_URL);
-    throw new Error("La dirección de conexión ya no sirve. Cierra y vuelve a abrir la app para ingresar la nueva.");
-  }
   if(!r.ok) throw new Error("Servidor respondió " + r.status);
   const ct = r.headers.get("content-type") || "";
   return ct.includes("json") ? r.json() : {};
@@ -418,15 +574,16 @@ const DEMO_DB = (() => {
       "DIRECCION": libre ? "" : `${rnd(calles,i)} ${100+i*7}`, "COMUNA": libre ? "" : rnd(comunas[zona], i),
       "Actividad": libre ? "RETIRO" : "INSPECCIÓN", "STATUS": libre ? "BODEGA CURAUMA" : "Comodato",
       "Fecha_Registro": new Date(Date.now() - i*86400000*3).toISOString(), "Técnico que ejecuta": rnd(CONFIG.TECNICOS,i),
-      "OBSERVACIONES": libre ? `RETIRO POR ${rnd(CONFIG.MOTIVOS_RETIRO,i)} ${ddmmyyyy(new Date(Date.now()-i*86400000))} ${rnd(CONFIG.TECNICOS,i).toUpperCase()}` : 45000 + i*9,
-      "1ra mantención": (!libre && i%3===0) ? 46000 + i : "", "2da mantención": (!libre && i%9===0) ? 46200 + i : ""
+      "OBSERVACIONES": libre ? `RETIRO POR ${rnd(CONFIG.MOTIVOS_RETIRO,i)} ${ddmmyyyy(new Date(Date.now()-i*86400000))} ${rnd(CONFIG.TECNICOS,i).toUpperCase()}` : 45800 + i*12,
+      "1ra mantención": (!libre && i%3===0) ? 46000 + i*3 : "", "2da mantención": (!libre && i%9===0) ? 46200 + i : "",
+      "HOROMETRO": libre ? "" : (i%4===0 ? "" : [4, 18, 66, 95, 115, 300][i%6])
     });
   }
-  const hist = filas.filter(f=>f.NOMBRE_PACIENTE).slice(0,20).map((f,i)=>({
+  const hist = filas.filter(f=>f.NOMBRE_PACIENTE).slice(0,20).map((f,i)=>({ ID: 500+i, N_SERIE: f["N° SERIE"],
     N_SAP: String(f.N_SAP), PRODUCTO: String(f.PRODUCTO), RUT_PACIENTE: f.RUT_PACIENTE, PACIENTE: f.NOMBRE_PACIENTE,
     DIRECCION: f.DIRECCION, COMUNA: f.COMUNA, ZONA: f.ZONA, ACTIVIDAD: i%5===0?"ENTREGA":"INSPECCIÓN",
     TECNICO: f["Técnico que ejecuta"], FECHA: new Date(Date.now()-i*86400000*2).toISOString(),
-    COMBUSTIBLE: i%3===0?"SI":"NO", LITROS: i%3===0?"2,0":"", PERSONA_ATIENDE: "Familiar demo", COMENTARIOS: ""
+    COMBUSTIBLE: i%3===0?"SI":"NO", LITROS: i%3===0?"2,0":"", PERSONA_ATIENDE: "Familiar demo", COMENTARIOS: "", ARCHIVO: `${f.PRODUCTO}_I_DEMO_${f.RUT_PACIENTE}`
   }));
   return {filas, hist};
 })();
@@ -439,16 +596,30 @@ async function demoApi(accion, d){
     if(q) h = h.filter(x => [x.N_SAP,x.PRODUCTO,x.RUT_PACIENTE].some(v => norm(v).includes(q)));
     return {historial: h.slice().sort((a,b)=>b.FECHA.localeCompare(a.FECHA))};
   }
+  if(accion==="registros"){
+    return {registros: DEMO_DB.hist.filter(x => x.FECHA >= d.desde && x.FECHA <= d.hasta).sort((a,b)=>b.FECHA.localeCompare(a.FECHA))};
+  }
+  if(accion==="exportar") return {ok:true};
+  if(accion==="editar_equipo"){
+    const c = d.campos, f = DEMO_DB.filas.find(x => String(x.N_SAP) === String(c.N_SAP)); if(!f) throw new Error("SAP no encontrado");
+    if(c.liberar){ f.Actividad = "RETIRO"; ["NOMBRE_PACIENTE","RUT_PACIENTE","PRODUCTO","DIRECCION","COMUNA","N°_TELEFONO 1"].forEach(k => f[k] = ""); f["N°_TELEFONO 2 "] = ""; f.OBSERVACIONES = c.nota; }
+    else Object.assign(f, c.valores);
+    return {ok:true};
+  }
+  if(accion==="corregir"){ const h = DEMO_DB.hist.find(x => String(x.ID) === String(d.itemId)); if(h) Object.assign(h, d.campos); DEMO_DB.ultimoPdf = d.pdf; return {ok:true}; }
+  if(accion==="config"){ try{ return JSON.parse(localStorage.getItem("ed_demo_config") || "{}"); }catch(e){ return {}; } }
+  if(accion==="config_guardar"){ try{ localStorage.setItem("ed_demo_config", d.texto); }catch(e){} return {ok:true}; }
   if(accion==="guardar"){
     const r = d.registro;
-    DEMO_DB.hist.unshift({N_SAP:r.N_SAP, PRODUCTO:r.PRODUCTO, RUT_PACIENTE:r.RUT_PACIENTE, PACIENTE:r.PACIENTE, DIRECCION:r.DIRECCION, COMUNA:r.COMUNA, ZONA:r.ZONA, ACTIVIDAD:r.ACTIVIDAD, TECNICO:r.TECNICO, FECHA:r.FECHA, COMBUSTIBLE:r.COMBUSTIBLE, LITROS:r.LITROS, PERSONA_ATIENDE:r.PERSONA_ATIENDE, COMENTARIOS:r.COMENTARIOS});
-    const f = DEMO_DB.filas.find(x => String(x.N_SAP)===r.N_SAP);
+    DEMO_DB.hist.unshift({Title:r.ID, ID: 900 + DEMO_DB.hist.length, "{HasAttachments}": true, N_SAP:r.N_SAP, PRODUCTO:r.PRODUCTO, RUT_PACIENTE:r.RUT_PACIENTE, PACIENTE:r.PACIENTE, DIRECCION:r.DIRECCION, COMUNA:r.COMUNA, ZONA:r.ZONA, ACTIVIDAD:r.ACTIVIDAD, TECNICO:r.TECNICO, FECHA:r.FECHA, COMBUSTIBLE:r.COMBUSTIBLE, LITROS:r.LITROS, PERSONA_ATIENDE:r.PERSONA_ATIENDE, COMENTARIOS:r.COMENTARIOS, ARCHIVO:r.ARCHIVO, MANTENCION:r.MANTENCION_N});
+    const f = r.ACTIVIDAD === NR ? null : DEMO_DB.filas.find(x => String(x.N_SAP)===r.N_SAP);
     if(f){
       f.Actividad = r.ACTIVIDAD; f.Fecha_Registro = r.FECHA; f["Técnico que ejecuta"] = r.TECNICO;
-      if(r.ACTIVIDAD==="ENTREGA"){ Object.assign(f,{NOMBRE_PACIENTE:r.PACIENTE,RUT_PACIENTE:r.RUT_PACIENTE,PRODUCTO:r.PRODUCTO,DIRECCION:r.DIRECCION,COMUNA:r.COMUNA,"N°_TELEFONO 1":r.TELEFONO1,"N°_TELEFONO 2 ":r.TELEFONO2}); }
+      if(r.ACTIVIDAD==="ENTREGA"){ Object.assign(f,{NOMBRE_PACIENTE:r.PACIENTE,RUT_PACIENTE:r.RUT_PACIENTE,PRODUCTO:r.PRODUCTO,DIRECCION:r.DIRECCION,COMUNA:r.COMUNA,"N°_TELEFONO 1":r.TELEFONO1,"N°_TELEFONO 2 ":r.TELEFONO2,ZONA:r.ZONA}); }
       if(r.ACTIVIDAD==="RETIRO"){ Object.assign(f,{NOMBRE_PACIENTE:"",RUT_PACIENTE:"",PRODUCTO:"",DIRECCION:"",COMUNA:"","N°_TELEFONO 1":"","N°_TELEFONO 2 ":""}); }
       if(r.OBSERVACIONES_EXCEL) f.OBSERVACIONES = r.OBSERVACIONES_EXCEL;
       if(r.MANTENCION_COLUMNA) f[r.MANTENCION_COLUMNA] = r.FECHA;
+      if(r.HOROMETRO) f.HOROMETRO = parseFloat(r.HOROMETRO);
     }
     return {ok:true, archivo:r.ARCHIVO};
   }
@@ -463,7 +634,7 @@ const S = {
 };
 
 /* ---------- navegación ---------- */
-const TITULOS = {inicio:"Electrodependientes", lista:"", form:"", historial:"Historial de visitas"};
+const TITULOS = {inicio:"Electrodependientes", lista:"", form:"", historial:"Historial de visitas", admin:"Administración", envios:"Mis envíos", porvisitar:"Por visitar"};
 function mostrar(v, titulo){
   $$(".vista").forEach(x => x.classList.remove("activa"));
   $("#v-"+v).classList.add("activa");
@@ -477,7 +648,7 @@ function volver(){
   if(S.pila.length<=1) return;
   S.pila.pop(); const p = S.pila[S.pila.length-1];
   if(p==="inicio" || p.v==="inicio"){ mostrar("inicio"); actualizarInicio(); }
-  else mostrar(p.v, p.titulo);
+  else { if(p.v === "lista" && S.modo === "nr") S.modo = "ent"; mostrar(p.v, p.titulo); if(p.v === "porvisitar") pintarPorVisitar(); }
 }
 window.addEventListener("popstate", () => { if(!$("#modal").classList.contains("vis")) volver(); else cerrarModal(); });
 $("#btnBack").onclick = () => history.back();
@@ -515,6 +686,7 @@ function actualizarInicio(){
   const hoy = new Date().toDateString();
   $("#kHoy").textContent = S.equipos.filter(e => { const d=fechaDe(e.fechaReg); return d && d.toDateString()===hoy; }).length;
   pintarTecnico();
+  if(typeof solicitudesAbiertas === "function" && $("#pvBadge")){ const n = solicitudesAbiertas().length; $("#pvBadge").style.display = n ? "" : "none"; $("#pvBadge").textContent = `📌 ${n} solicitud${n===1?"":"es"}`; }
   $("#hdrTec").textContent = S.tecnico ? S.tecnico.split(" ")[0] + " ▾" : "";
   pintarCola();
 }
@@ -536,17 +708,38 @@ function pintarTecnico(){
 
 /* ---------- lista ---------- */
 function abrirLista(modo){
-  S.modo = modo; S.limite = 60; $("#q").value = ""; $("#fZona").value = LS.get("ed_zona","");
+  S.modo = modo; S.limite = 60; $("#q").value = ""; $("#fZona").value = LS.get("ed_zona",""); S.entPend = null;
+  if(modo === "ent") cargarConfig().then(() => { if(S.modo === "ent" && $("#v-lista").classList.contains("activa")) pintarLista(); });
   ir("lista", modo==="ent" ? "Equipos disponibles" : "Equipos en comodato");
+  $("#btnNR").style.display = modo==="ent" ? "" : "none";
   pintarLista();
 }
+function entregasPendientes(z){
+  return solicitudesAbiertas().filter(x => x.s.tipo === "ENTREGA" && (!z || x.s.zona === z)).sort((a,b) => String(a.s.fechaIngreso || a.s.creada).localeCompare(String(b.s.fechaIngreso || b.s.creada)));
+}
+function pintarEntregasPend(){
+  const box = $("#entPend"); if(S.modo !== "ent"){ box.innerHTML = ""; return; }
+  const z = $("#fZona").value, l = entregasPendientes(z), sel = S.entPend;
+  if(sel){ box.innerHTML = `<div class="aviso" style="background:#EEF4FD;border-color:#b9d0f3;color:#1f3f7a;margin-bottom:10px"><b>📦 Entregando a ${esc(sel.paciente)}</b> · ${esc(sel.comuna)}<br>Ahora elige el equipo disponible que vas a entregar.<br><button class="btn sec" id="entCancelar" style="margin-top:6px;padding:5px 10px;font-size:12px">Cambiar / cancelar</button></div>`; return; }
+  box.innerHTML = l.length ? `<details class="bloque" open style="border-color:#b9d0f3"><summary>📦 Entregas pendientes${z ? " · " + esc(z) : ""}<span class="cnt">${l.length}</span></summary>
+    ${l.map(({s:x, intento}) => `<div class="reg" data-entp="${esc(x.id)}" style="cursor:pointer"><div class="t"><span><b>${esc(x.paciente)}</b></span><span style="font-size:12px;color:var(--gris)">${x.fechaIngreso ? "Ingreso " + esc(x.fechaIngreso) : fechaTxt(x.creada)}</span></div>
+      ${esc(x.direccion)}, ${esc(x.comuna)} · Prod. ${esc(x.producto)}${x.observaciones ? `<br><small>${esc(x.observaciones)}</small>` : ""}${intento ? `<br><small style="color:#8a5a00">Intento: ${esc(intento)}</small>` : ""}</div>`).join("")}</details>` : "";
+}
+$("#entPend").addEventListener("click", ev => {
+  if(ev.target.id === "entCancelar"){ S.entPend = null; pintarLista(); return; }
+  const d = ev.target.closest("[data-entp]"); if(!d) return;
+  S.entPend = (CONFIG.SOLICITUDES || []).find(x => x.id === d.dataset.entp) || null;
+  if(S.entPend && S.entPend.zona && CONFIG.ZONAS.includes(S.entPend.zona)) $("#fZona").value = S.entPend.zona;
+  pintarLista(); window.scrollTo(0, 0);
+});
 function pintarLista(){
+  pintarEntregasPend();
   const q = norm($("#q").value), z = $("#fZona").value;
   let base = S.equipos.filter(S.modo==="ent" ? disponible : conPaciente);
   if(z) base = base.filter(e => e.zona===z);
   if(q){ const ps = q.split(/\s+/); base = base.filter(e => { const t = norm([e.sap,e.serie,e.paciente,e.rutPac,e.direccion,e.comuna,e.producto,e.tipo].join(" ")); return ps.every(p => t.includes(p)); }); }
   $("#conteo").textContent = `${base.length.toLocaleString("es-CL")} equipo${base.length===1?"":"s"}`;
-  if(!base.length){ $("#lista").innerHTML = `<div class="vacio">No hay equipos que coincidan.</div>`; return; }
+  if(!base.length){ $("#lista").innerHTML = `<div class="vacio">No hay equipos que coincidan.${S.modo==="ent" && S.entPend && z ? `<br>No hay equipos disponibles en ${esc(z)}: cambia la zona del filtro para elegir uno de otra zona.` : ""}</div>`; return; }
   const html = base.slice(0, S.limite).map(e => {
     const i = S.equipos.indexOf(e);
     const ult = (S.modo==="ent" && esFalla(e)) ? `<span class="chip F">⚠️ falla</span>`
@@ -572,15 +765,20 @@ function lineaFechas(e){
     const mr = motivoRetiro(e);
     if(mr) partes.push(`<span class="${esFalla(e) ? "mal" : ""}">${esFalla(e) ? "⚠️" : "↩️"} Retirado por: ${esc(mr)}</span>`);
   } else {
-    const pm = proxMantencion(e);
-    if(pm === -1) partes.push(`<span class="ok">🔧 Mantenciones completas</span>`);
-    else {
-      const ant = pm > 0 ? fechaTxt(e.mantenciones[pm-1]) : "";
-      partes.push(`<span class="due">🔧 Próx. mantención: ${pm+1}ª${ant ? ` <span style="font-weight:400;color:var(--gris)">(${pm}ª el ${ant})</span>` : ""}</span>`);
-    }
+    const m = estadoMant(e);
+    partes.push(`<span class="m-${m.estado}">${ICONO_MANT[m.estado]} ${m.etiqueta} ${TXT_MANT[m.estado]}<span class="m-det"> · ${esc(m.detalle)}</span></span>`);
   }
   return partes.join("");
 }
+$("#btnNR").onclick = () => {
+  S.modo = "nr";
+  abrirForm({sap:"", serie:"", tipo:"", zona:"", responsable:"", tablero:"", producto:"", paciente:"", rutPac:"", tel1:"", tel2:"", direccion:"", comuna:"", actividad:"", status:"", fechaReg:"", tecnico:"", observaciones:"", mantenciones:["","","","","",""], horometro:null});
+};
+$("#iEqNR").addEventListener("change", () => {
+  const i = $("#iEqNR").value, eq = i === "" ? null : S.equipos[+i];
+  S.actual = eq ? eq : {...S.actual, sap:"", serie:"", tipo:"", tablero:"", responsable:""};
+  if(eq && !$("#iZona").value && CONFIG.ZONAS.includes(eq.zona)){ $("#iZona").value = eq.zona; llenarComunas(); }
+});
 $("#q").addEventListener("input", () => { S.limite=60; pintarLista(); });
 $("#fZona").addEventListener("change", () => { LS.set("ed_zona", $("#fZona").value); S.limite=60; pintarLista(); });
 $("#lista").addEventListener("click", ev => {
@@ -597,14 +795,22 @@ function mantencionesHtml(e){
   return `<div class="mants">${e.mantenciones.map((m,i) => m ? `<span class="ok">${i+1}ª · ${fechaTxt(m) || esc(m)}</span>` : `<span>${i+1}ª —</span>`).join("")}</div>`;
 }
 function abrirForm(e){
-  S.actual = e; S.fotos = []; S.comb = ""; S.mant = ""; S.actividad = S.modo==="ent" ? "ENTREGA" : "";
-  const ent = S.modo==="ent";
+  S.actual = e; S.fotos = []; S.comb = ""; S.mant = ""; S.actividad = S.modo==="ent" ? "ENTREGA" : S.modo==="nr" ? NR : "";
+  const nr = S.modo==="nr", ent = S.modo==="ent" || nr;
+  $("#fichaEquipo").closest(".bloque").style.display = nr ? "none" : "";
+  $("#bloqueEqNR").style.display = nr ? "" : "none";
+  $('[data-c="tel1"] .req').style.display = nr ? "none" : "";
+  if(nr) $("#iEqNR").innerHTML = `<option value="">Sin equipo asignado</option>` + S.equipos.map((x,i) => disponible(x) ? `<option value="${i}">SAP ${esc(x.sap)} · ${esc(x.tipo)} · ${esc(x.zona)}</option>` : "").join("");
   $("#fichaEquipo").innerHTML = dl([["N° SAP",esc(e.sap)],["N° serie",esc(e.serie)],["Equipo",esc(e.tipo)],["Zona",esc(e.zona)],
     ["Última act.", e.actividad ? esc(e.actividad)+(e.fechaReg?" · "+fechaTxt(e.fechaReg):"")+(e.tecnico?" · "+esc(e.tecnico):"") : ""],
     [ent ? "Observación" : "", ent ? observacionAmigable(e.observaciones) : ""]]);
   $("#fichaPaciente").innerHTML = dl([["Paciente",esc(e.paciente)],["RUT",esc(e.rutPac)],["Producto",esc(e.producto)],["Dirección",mapsLink(e)],["Comuna",esc(e.comuna)],["Teléfono 1",telLink(e.tel1)],["Teléfono 2",telLink(e.tel2)],
-    ["Entrega", observacionAmigable(e.observaciones)],["Mantenciones", mantencionesHtml(e)]]);
-  $("#avisoFalla").innerHTML = (ent && esFalla(e)) ? `<div class="aviso"><b>⚠️ Equipo retirado por falla.</b><br>${esc(String(e.observaciones))}<br>Verifica que esté reparado antes de entregarlo.</div>` : "";
+    ["Entrega", observacionAmigable(e.observaciones)],["Mantenciones", mantencionesHtml(e)],
+    ["Próx. mantención", (m => `${ICONO_MANT[m.estado]} <b>${m.etiqueta} ${TXT_MANT[m.estado]}</b><br><small>${esc(m.detalle)}</small>`)(estadoMant(e))],
+    ["Horómetro", usaHoras(e) ? (e.horometro !== null ? `${e.horometro} h (última lectura)` : "sin lectura") : ""]]);
+  const sols = ent ? [] : solicitudesAbiertas().filter(x => x.s.sap === e.sap);
+  $("#avisoSolicitud").innerHTML = sols.map(({s:x, intento}) => `<div class="aviso" style="background:#FFF4D6;border-color:#f0d58a;color:#6b4e00;margin-bottom:10px"><b>📌 Solicitud${x.urgente ? " URGENTE" : ""}: ${esc(x.tipo)}</b>${x.detalle ? `<br>${esc(x.detalle)}` : ""}<br><small>Ingresada el ${fechaTxt(x.creada)}${x.origen ? " · " + esc(x.origen) : ""}${intento ? " · Intento anterior: " + esc(intento) : ""}</small><br><small>Se cierra sola al registrar ${esSolRetiro(x) ? "el <b>retiro</b>" : "la <b>inspección</b>"} de este equipo.</small></div>`).join("");
+  $("#avisoFalla").innerHTML = (ent && !nr && esFalla(e)) ? `<div class="aviso"><b>⚠️ Equipo retirado por falla.</b><br>${esc(String(e.observaciones))}<br>Verifica que esté reparado antes de entregarlo.</div>` : "";
   const pm = proxMantencion(e);
   $("#segMant").innerHTML = pm === -1 ? `<button data-v="NA" class="sel">Ya tiene las 6 mantenciones</button>`
     : `<button data-v="NA">No aplica</button><button data-v="${pm}">Sí, ${pm+1}ª mantención</button>`;
@@ -613,23 +819,41 @@ function abrirForm(e){
   $("#bloquePaciente").style.display = ent ? "none" : "";
   $("#bloquePacienteNuevo").style.display = ent ? "" : "none";
   $("#campoActividad").style.display = ent ? "none" : "";
-  ["#iPaciente","#iRutPac","#iProducto","#iDireccion","#iTel1","#iTel2","#iPersona","#iRut","#iComentarios"].forEach(s => $(s).value = "");
-  $("#iComuna").value = "";
+  ["#iPaciente","#iRutPac","#iProducto","#iDireccion","#iTel1","#iTel2","#iPersona","#iRut","#iComentarios","#iHoro"].forEach(s => $(s).value = "");
+  $("#iZona").value = CONFIG.ZONAS.includes(e.zona) ? e.zona : "";
+  llenarComunas();
   $("#iLitros").value = "";
   $$("#segActividad button, #segComb button").forEach(b => b.classList.remove("sel"));
   $("#campoLitros").style.display = "none";
   $$(".campo.error").forEach(c => c.classList.remove("error"));
   $("#gpsTxt").textContent = "Ubicación no capturada";
   pintarFotos(); actualizarCamposActividad();
-  ir("form", ent ? "Entrega de equipo" : "SAP " + e.sap);
+  if(ent && S.entPend){
+    const x = S.entPend;
+    $("#iPaciente").value = x.paciente || ""; $("#iRutPac").value = x.rut || ""; $("#iProducto").value = x.producto || "";
+    $("#iDireccion").value = x.direccion || ""; $("#iTel1").value = telLimpio(x.telefono) || ""; $("#iPersona").value = x.tutor || "";
+    if(x.zona && CONFIG.ZONAS.includes(x.zona)){ $("#iZona").value = x.zona; llenarComunas(); }
+    if(x.comuna){ const c = [...$("#iComuna").options].find(o => norm(o.value) === norm(x.comuna)); if(c) $("#iComuna").value = c.value; else { $("#iComuna").insertAdjacentHTML("beforeend", `<option>${esc(x.comuna.toUpperCase())}</option>`); $("#iComuna").value = x.comuna.toUpperCase(); } }
+    $("#avisoSolicitud").innerHTML = `<div class="aviso" style="background:#EEF4FD;border-color:#b9d0f3;color:#1f3f7a;margin-bottom:10px"><b>📦 Entrega pendiente</b> · datos precargados, revísalos antes de guardar.${x.tutor ? `<br>Tutor: ${esc(x.tutor)}` : ""}${x.caducidad ? `<br>Caducidad: ${esc(x.caducidad)}` : ""}${x.observaciones ? `<br>${esc(x.observaciones)}` : ""}</div>`;
+  }
+  ir("form", nr ? "Entrega no realizada" : ent ? "Entrega de equipo" : "SAP " + e.sap);
   if(!S.gps || Date.now() - S.gps.t > 120000) capturarGps(true);
 }
 function actualizarCamposActividad(){
-  const cnu = S.actividad === "CLIENTE NO UBICADO";
+  const cnu = S.actividad === "CLIENTE NO UBICADO", nr = S.actividad === NR, rnr = S.actividad === RNR;
   $("#camposAtencion").style.display = cnu ? "none" : "";
-  $("#camposComb").style.display = cnu ? "none" : "";
-  $("#campoMotivo").style.display = S.actividad === "RETIRO" ? "" : "none";
+  $("#camposComb").style.display = (cnu || nr || rnr) ? "none" : "";
+  $("#campoMotivo").style.display = (S.actividad === "RETIRO" || nr || rnr) ? "" : "none";
+  const claveMot = nr ? "nr" : rnr ? "rnr" : "ret";
+  const listaMot = nr ? CONFIG.MOTIVOS_NO_ENTREGA : rnr ? CONFIG.MOTIVOS_RETIRO_NR : CONFIG.MOTIVOS_RETIRO;
+  if($("#iMotivo").dataset.l !== claveMot + listaMot.join("|")){
+    $("#iMotivo").innerHTML = `<option value="">Selecciona…</option>` + listaMot.map(m => `<option>${m}</option>`).join("");
+    $("#iMotivo").dataset.l = claveMot + listaMot.join("|");
+  }
+  $("#campoMotivo label").firstChild.textContent = nr ? "Motivo de la no entrega " : rnr ? "Motivo por el que no se retiró " : "Motivo del retiro ";
+  $$("#camposAtencion .req").forEach(x => x.style.display = (nr || rnr) ? "none" : "");
   $("#campoMant").style.display = S.actividad === "INSPECCIÓN" ? "" : "none";
+  $("#campoHoro").style.display = (S.actividad === "INSPECCIÓN" && S.actual && usaHoras(S.actual)) ? "" : "none";
 }
 $("#segMant").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b) return;
@@ -640,6 +864,9 @@ $("#segActividad").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b) return;
   $$("#segActividad button").forEach(x => x.classList.toggle("sel", x===b));
   S.actividad = b.dataset.v; $("#campoActividad").classList.remove("error"); actualizarCamposActividad();
+  if(S.actividad === "RETIRO" && S.actual && solicitudesAbiertas().some(x => x.s.sap === S.actual.sap && x.s.tipo === "RETIRO POR NO VIGENCIA")){
+    const op = [...$("#iMotivo").options].find(o => /VIGENCIA/i.test(o.value)); if(op) $("#iMotivo").value = op.value;
+  }
 });
 $("#segComb").addEventListener("click", ev => {
   const b = ev.target.closest("button"); if(!b) return;
@@ -650,25 +877,72 @@ $("#segComb").addEventListener("click", ev => {
 $$(".campo input, .campo select, .campo textarea").forEach(i => i.addEventListener("input", () => i.closest(".campo").classList.remove("error")));
 ["#iRut","#iRutPac"].forEach(s => $(s).addEventListener("blur", () => { $(s).value = rutFormato($(s).value); }));
 
+/* Comuna: lista cerrada según la zona elegida */
+function llenarComunas(){
+  const z = $("#iZona").value, lista = CONFIG.COMUNAS[z] || [];
+  $("#iComuna").innerHTML = `<option value="">${z ? "Selecciona…" : "Primero elige la zona"}</option>` + lista.map(c => `<option>${c}</option>`).join("");
+  $("#iComuna").disabled = !z;
+}
+$("#iZona").addEventListener("change", () => { llenarComunas(); $('[data-c="zonaEnt"]').classList.remove("error"); });
+
 /* fotos: se comprimen a JPEG antes de enviar */
 function pintarFotos(){
   let h = S.fotos.map((f,i) => `<div class="foto"><img src="${f.url}" alt="Foto ${i+1}"><button class="x" data-del="${i}" aria-label="Quitar foto">×</button></div>`).join("");
-  if(S.fotos.length < CONFIG.MAX_FOTOS) h += `<div class="foto" id="addFoto">📷</div>`;
+  if(S.fotos.length < CONFIG.MAX_FOTOS) h += `<div class="foto" id="addFoto" style="flex-direction:column;font-size:22px;display:flex;align-items:center;justify-content:center">📷<small style="font-size:10px;margin-top:2px">Cámara</small></div><div class="foto" id="addGaleria" style="flex-direction:column;font-size:22px;display:flex;align-items:center;justify-content:center">🖼️<small style="font-size:10px;margin-top:2px">Galería</small></div>`;
   $("#fotos").innerHTML = h;
 }
 $("#fotos").addEventListener("click", ev => {
   if(ev.target.dataset.del !== undefined){ S.fotos.splice(+ev.target.dataset.del,1); pintarFotos(); return; }
   if(ev.target.closest("#addFoto")) $("#iFoto").click();
+  if(ev.target.closest("#addGaleria")) $("#iGaleria").click();
 });
-$("#iFoto").addEventListener("change", async ev => {
-  const f = ev.target.files[0]; ev.target.value = ""; if(!f) return;
+/* Cámara: una foto. Galería: se pueden marcar varias de una vez. */
+async function agregarFotos(lista){
+  const libres = CONFIG.MAX_FOTOS - S.fotos.length;
+  if(lista.length > libres) toast(`Máximo ${CONFIG.MAX_FOTOS} fotos: se agregan solo ${libres}`);
+  const tomar = lista.slice(0, libres); let malas = 0;
+  if(tomar.length > 1) cargando(true, "Procesando fotos…");
+  for(let i = 0; i < tomar.length; i++){
+    if(tomar.length > 1) $("#cargandoTxt").textContent = `Procesando fotos ${i+1} de ${tomar.length}…`;
+    try{ const img = await comprimir(tomar[i]); S.fotos.push({...img, nombre: `foto${S.fotos.length+1}.jpg`}); }
+    catch(e){ malas++; }
+  }
+  cargando(false);
+  if(malas) toast(`${malas} foto${malas>1?"s":""} no se pudo leer`);
+  if(S.fotos.length) $('[data-c="fotos"]').classList.remove("error");
+  pintarFotos();
+}
+$("#iFoto").addEventListener("change", ev => { const l = [...ev.target.files]; ev.target.value = ""; if(l.length) agregarFotos(l); });
+$("#iGaleria").addEventListener("change", ev => { const l = [...ev.target.files]; ev.target.value = ""; if(l.length) agregarFotos(l); });
+/* Fecha en que se tomó la foto (EXIF DateTimeOriginal); si no viene, la fecha del archivo */
+async function fechaFoto(file){
   try{
-    const img = await comprimir(f);
-    S.fotos.push({...img, nombre: `foto${S.fotos.length+1}.jpg`});
-    $('[data-c="fotos"]').classList.remove("error"); pintarFotos();
-  }catch(e){ toast("No se pudo leer la foto"); }
-});
-function comprimir(file){
+    const b = new DataView(await file.slice(0, 131072).arrayBuffer());
+    if(b.getUint16(0) !== 0xFFD8) throw 0;
+    let o = 2;
+    while(o < b.byteLength - 4){
+      const mk = b.getUint16(o), len = b.getUint16(o + 2);
+      if(mk === 0xFFE1 && b.getUint32(o + 4) === 0x45786966){ // "Exif"
+        const t = o + 10, le = b.getUint16(t) === 0x4949, u16 = x => b.getUint16(x, le), u32 = x => b.getUint32(x, le);
+        const leerIfd = (ifd, tag) => { const n = u16(t + ifd); for(let i = 0; i < n; i++){ const e = t + ifd + 2 + i*12; if(u16(e) === tag) return e; } return 0; };
+        const p = leerIfd(u32(t + 4), 0x8769); if(!p) break;
+        const e = leerIfd(u32(p + 8), 0x9003); if(!e) break;
+        const off = t + u32(e + 8); let str = ""; for(let i = 0; i < 19; i++) str += String.fromCharCode(b.getUint8(off + i));
+        const m = /^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})/.exec(str);
+        if(m) return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]);
+        break;
+      }
+      if((mk & 0xFF00) !== 0xFF00) break;
+      o += 2 + len;
+    }
+  }catch(e){}
+  return file.lastModified ? new Date(file.lastModified) : new Date();
+}
+async function comprimir(file){
+  const n = await fechaFoto(file);
+  return comprimirCon(file, n);
+}
+function comprimirCon(file, n){
   return new Promise((ok, mal) => {
     const img = new Image(), u = URL.createObjectURL(file);
     img.onload = () => {
@@ -676,7 +950,7 @@ function comprimir(file){
       const c = document.createElement("canvas"); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
       const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, c.width, c.height);
       // Sello igual al actual: fecha-hora y coordenadas en la esquina inferior derecha
-      const n = new Date(), p2 = x => String(x).padStart(2,"0");
+      const p2 = x => String(x).padStart(2,"0");
       const lineas = [`${p2(n.getDate())}-${p2(n.getMonth()+1)}-${n.getFullYear()} ${p2(n.getHours())}:${p2(n.getMinutes())}:${p2(n.getSeconds())}`];
       if(S.gps) lineas.push(`${S.gps.lat} ${S.gps.lon}`);
       const fs = Math.max(14, Math.round(c.width/45)); ctx.font = `${fs}px Inter, sans-serif`; ctx.textAlign = "right";
@@ -703,7 +977,7 @@ $("#btnGps").onclick = () => capturarGps(false);
 /* validación */
 function marcar(c, malo){ const el = $(`[data-c="${c}"]`); el.classList.toggle("error", malo); return malo; }
 function validar(){
-  const ent = S.modo==="ent", cnu = S.actividad==="CLIENTE NO UBICADO"; let err = 0;
+  const nr = S.modo==="nr", ent = S.modo==="ent" || nr, cnu = S.actividad==="CLIENTE NO UBICADO"; let err = 0;
   if(!ent) err += marcar("actividad", !S.actividad);
   if(ent){
     err += marcar("paciente", !txt($("#iPaciente").value));
@@ -711,12 +985,23 @@ function validar(){
     err += marcar("producto", !txt($("#iProducto").value));
     err += marcar("direccion", !txt($("#iDireccion").value));
     err += marcar("comuna", !txt($("#iComuna").value));
-    err += marcar("tel1", !telValido($("#iTel1").value));
+    err += marcar("zonaEnt", !$("#iZona").value);
+    err += marcar("tel1", nr ? (!!txt($("#iTel1").value) && !telValido($("#iTel1").value)) : !telValido($("#iTel1").value));
     err += marcar("tel2", !!txt($("#iTel2").value) && !telValido($("#iTel2").value));
   }
-  if(S.actividad==="RETIRO") err += marcar("motivo", !$("#iMotivo").value);
+  const rnr = S.actividad===RNR;
+  if(S.actividad==="RETIRO" || nr || rnr) err += marcar("motivo", !$("#iMotivo").value);
   if(S.actividad==="INSPECCIÓN") err += marcar("mant", S.mant==="");
-  if(!cnu){
+  if(S.actividad==="INSPECCIÓN" && usaHoras(S.actual)){
+    const h = parseFloat(String($("#iHoro").value).replace(",", ".")), prev = S.actual.horometro;
+    const malo = isNaN(h) || h < 0 || (prev !== null && h < prev);
+    $("#msgHoro").textContent = (!isNaN(h) && prev !== null && h < prev) ? `No puede ser menor a la última lectura (${prev} h)` : "Ingresa las horas del horómetro";
+    err += marcar("horo", malo);
+  }
+  if(nr || rnr){
+    err += marcar("persona", false);
+    err += marcar("rut", !!txt($("#iRut").value) && !rutValido($("#iRut").value));
+  } else if(!cnu){
     err += marcar("persona", !txt($("#iPersona").value));
     err += marcar("rut", !rutValido($("#iRut").value));
     err += marcar("comb", !S.comb);
@@ -729,7 +1014,7 @@ function validar(){
 }
 
 function armarRegistro(){
-  const e = S.actual, ent = S.modo==="ent", cnu = S.actividad==="CLIENTE NO UBICADO", ahora = new Date();
+  const e = S.actual, nr = S.modo==="nr", ent = S.modo==="ent" || nr, cnu = S.actividad==="CLIENTE NO UBICADO", ahora = new Date();
   const pac = ent ? {
     PACIENTE: txt($("#iPaciente").value), RUT_PACIENTE: rutFormato($("#iRutPac").value), PRODUCTO: txt($("#iProducto").value),
     DIRECCION: txt($("#iDireccion").value), COMUNA: txt($("#iComuna").value).toUpperCase(),
@@ -737,28 +1022,30 @@ function armarRegistro(){
   } : { PACIENTE: e.paciente, RUT_PACIENTE: e.rutPac, PRODUCTO: e.producto, DIRECCION: e.direccion, COMUNA: e.comuna, TELEFONO1: e.tel1, TELEFONO2: e.tel2 };
   const tipo = TIPO[S.actividad], mes = mesCodigo(ahora);
   const mantIdx = (S.actividad==="INSPECCIÓN" && S.mant!=="" && S.mant!=="NA") ? +S.mant : -1;
-  const motivo = S.actividad==="RETIRO" ? $("#iMotivo").value : "";
+  const rnr = S.actividad===RNR, sinAtencion = nr || rnr;
+  const motivo = (S.actividad==="RETIRO" || sinAtencion) ? $("#iMotivo").value : "";
   /* Lo que la app escribe en la columna OBSERVACIONES del Excel */
   const obs = S.actividad==="ENTREGA" ? ahora.toISOString().slice(0,10)
             : S.actividad==="RETIRO" ? `RETIRO POR ${motivo} ${ddmmyyyy(ahora)} ${S.tecnico.toUpperCase()}` : null;
   return {
     ID: uuid(), FECHA: ahora.toISOString(), MES: mes, TIPO_REGISTRO: tipo,
-    N_SAP: e.sap, N_SERIE: e.serie, ZONA: e.zona, TIPO_EQUIPO: e.tipo, TABLERO: e.tablero, RESPONSABLE: e.responsable,
+    N_SAP: e.sap, N_SERIE: e.serie, ZONA: ent ? $("#iZona").value : e.zona, TIPO_EQUIPO: e.tipo, TABLERO: e.tablero, RESPONSABLE: e.responsable,
     ...pac,
     ACTIVIDAD: S.actividad,
-    PERSONA_ATIENDE: cnu ? "No Ubicado" : txt($("#iPersona").value),
-    RUT_ATIENDE: cnu ? "No Ubicado" : rutFormato($("#iRut").value),
+    PERSONA_ATIENDE: cnu ? "No Ubicado" : (sinAtencion && !txt($("#iPersona").value)) ? "No aplica" : txt($("#iPersona").value),
+    RUT_ATIENDE: cnu ? "No Ubicado" : (sinAtencion && !txt($("#iRut").value)) ? "No aplica" : rutFormato($("#iRut").value),
     MOTIVO_RETIRO: motivo,
     MANTENCION_N: mantIdx >= 0 ? String(mantIdx + 1) : "",
+    HOROMETRO: (S.actividad==="INSPECCIÓN" && usaHoras(e) && txt($("#iHoro").value)) ? String(parseFloat(String($("#iHoro").value).replace(",", "."))) : "",
     MANTENCION_COLUMNA: mantIdx >= 0 ? CONFIG.MANTENCIONES[mantIdx] : "",
     OBSERVACIONES_EXCEL: obs,
     FECHA_TEXTO: fechaLarga(ahora),
     FECHA_LOCAL: `${ahora.getFullYear()}-${String(ahora.getMonth()+1).padStart(2,"0")}-${String(ahora.getDate()).padStart(2,"0")}T${String(ahora.getHours()).padStart(2,"0")}:${String(ahora.getMinutes()).padStart(2,"0")}:00`,
     COMENTARIOS: txt($("#iComentarios").value),
-    COMBUSTIBLE: cnu ? "NO" : S.comb, LITROS: (!cnu && S.comb==="SI") ? $("#iLitros").value : "",
+    COMBUSTIBLE: (cnu || sinAtencion) ? "NO" : S.comb, LITROS: (!cnu && !sinAtencion && S.comb==="SI") ? $("#iLitros").value : "",
     TECNICO: S.tecnico, LAT: S.gps ? String(S.gps.lat) : "", LON: S.gps ? String(S.gps.lon) : "",
     ARCHIVO: `${pac.PRODUCTO || e.sap}_${tipo}_${mes}_${pac.RUT_PACIENTE || "SINRUT"}`,
-    NOTIFICAR: ["ENTREGA","RETIRO","CLIENTE NO UBICADO"].includes(S.actividad)
+    NOTIFICAR: ["ENTREGA","RETIRO","CLIENTE NO UBICADO",NR,RNR].includes(S.actividad)
   };
 }
 
@@ -766,11 +1053,11 @@ $("#btnGuardar").onclick = () => {
   if(!validar()) return;
   const r = armarRegistro();
   const cnu = r.ACTIVIDAD==="CLIENTE NO UBICADO";
-  const filas = [["Actividad", r.ACTIVIDAD],["N° SAP", r.N_SAP],["Paciente", r.PACIENTE],["Dirección", `${r.DIRECCION}, ${r.COMUNA}`],
-    ["Motivo retiro", r.MOTIVO_RETIRO],["Mantención", r.ACTIVIDAD==="INSPECCIÓN" ? (r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica") : ""],
-    ["Atiende", cnu ? "" : `${r.PERSONA_ATIENDE} (${r.RUT_ATIENDE})`],["Combustible", cnu ? "" : (r.COMBUSTIBLE==="SI" ? `Sí, ${r.LITROS} L` : "No")],
+  const filas = [["Actividad", r.ACTIVIDAD],["N° SAP", r.N_SAP],["Paciente", r.PACIENTE],["Dirección", `${r.DIRECCION}, ${r.COMUNA}`],["Zona", (r.ACTIVIDAD==="ENTREGA" || r.ACTIVIDAD===NR) ? r.ZONA : ""],
+    [(r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "Motivo" : "Motivo retiro", r.MOTIVO_RETIRO],["Mantención", r.ACTIVIDAD==="INSPECCIÓN" ? (r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica") : ""],["Horómetro", r.HOROMETRO ? `${r.HOROMETRO} h` : ""],
+    ["Atiende", cnu ? "" : `${r.PERSONA_ATIENDE} (${r.RUT_ATIENDE})`],["Combustible", (cnu || r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "" : (r.COMBUSTIBLE==="SI" ? `Sí, ${r.LITROS} L` : "No")],
     ["Fotos", S.fotos.length],["Técnico", r.TECNICO],["Aviso comercial", r.NOTIFICAR ? "Sí, se enviará correo" : "No"],
-    ["", r.ACTIVIDAD==="RETIRO" ? "Al guardar se borrarán los datos del paciente en el Excel y el equipo quedará disponible para entrega." : ""]].filter(f=>f[1]!=="" && f[1]!==undefined);
+    ["", r.ACTIVIDAD==="RETIRO" ? "Al guardar se borrarán los datos del paciente en el Excel y el equipo quedará disponible para entrega." : r.ACTIVIDAD===NR ? "Queda registrada en el historial con su PDF. El Excel no cambia." : r.ACTIVIDAD===RNR ? "Queda registrado en el historial con su PDF. El equipo sigue asignado al paciente en el Excel." : ""]].filter(f=>f[1]!=="" && f[1]!==undefined);
   abrirModal(`<h2>Confirmar registro</h2><div class="resumen">${filas.map(([k,v])=>`<div><b>${k}</b>${esc(v)}</div>`).join("")}</div>
     <div class="acciones"><button class="btn sec" data-cerrar>Revisar</button><button class="btn pri" id="btnConfirmar">Confirmar y guardar</button></div>`);
   $("#btnConfirmar").onclick = () => enviar(r);
@@ -785,6 +1072,9 @@ async function enviar(r){
   catch(e){ cargando(false); toast("No se pudo generar el PDF: " + e.message, 4000); return; }
   const payload = { registro: r, pdf: { nombre: r.ARCHIVO + ".pdf", base64: pdf } };
   if(DEMO) S.ultimoPdf = pdf;
+  anotarEnvio(r);
+  if(r.ACTIVIDAD === NR && (r.RUT_PACIENTE || r.PRODUCTO)) [rutClaveDe(r.RUT_PACIENTE), soloDig(r.PRODUCTO)].filter(Boolean).forEach(k => PV.nr[k] = {f:r.FECHA, m:r.MOTIVO_RETIRO});
+  S.entPend = null;
   cargando(true, "Guardando registro…");
   try{
     const res = await api("guardar", payload);
@@ -802,11 +1092,14 @@ async function enviar(r){
 }
 /* refleja el cambio en la lista local sin esperar a recargar */
 function aplicarLocal(r){
+  if(r.ACTIVIDAD === RNR){ PV.rnr[r.N_SAP] = r.FECHA; LS.set("ed_rnr", PV.rnr); }
+  if(r.ACTIVIDAD === NR || r.ACTIVIDAD === RNR) return;   // entrega / retiro no realizado no cambian el equipo
   const e = S.equipos.find(x => x.sap === r.N_SAP); if(!e) return;
   e.actividad = r.ACTIVIDAD; e.fechaReg = r.FECHA; e.tecnico = r.TECNICO;
   if(r.OBSERVACIONES_EXCEL) e.observaciones = r.OBSERVACIONES_EXCEL;
   if(r.MANTENCION_N) e.mantenciones[r.MANTENCION_N-1] = r.FECHA;
-  if(r.ACTIVIDAD==="ENTREGA") Object.assign(e, {paciente:r.PACIENTE, rutPac:r.RUT_PACIENTE, producto:r.PRODUCTO, direccion:r.DIRECCION, comuna:r.COMUNA, tel1:r.TELEFONO1, tel2:r.TELEFONO2});
+  if(r.HOROMETRO) e.horometro = parseFloat(r.HOROMETRO);
+  if(r.ACTIVIDAD==="ENTREGA") Object.assign(e, {paciente:r.PACIENTE, rutPac:r.RUT_PACIENTE, producto:r.PRODUCTO, direccion:r.DIRECCION, comuna:r.COMUNA, tel1:r.TELEFONO1, tel2:r.TELEFONO2, zona:r.ZONA});
   if(r.ACTIVIDAD==="RETIRO") Object.assign(e, {paciente:"", rutPac:"", producto:"", direccion:"", comuna:"", tel1:"", tel2:""});
 }
 
@@ -818,7 +1111,7 @@ function generarPdf(r, fotos){
   const W = 595.28, M = 38;
   try{ doc.addImage(LOGO, "PNG", M, 22, 197, 57); }catch(e){}
   doc.setFont("helvetica","normal"); doc.setFontSize(15); doc.setTextColor(30);
-  doc.text(`${r.ACTIVIDAD} COMODATO`, W/2, 112, {align:"center"});
+  doc.text(r.ACTIVIDAD === NR ? "ENTREGA NO REALIZADA" : r.ACTIVIDAD === RNR ? "RETIRO NO REALIZADO" : `${r.ACTIVIDAD} COMODATO`, W/2, 112, {align:"center"});
   doc.text("EQUIPO DE RESPALDO ELECTRODEPENDIENTE", W/2, 140, {align:"center"});
   doc.text(`ZONA ${r.ZONA}`, W/2, 168, {align:"center"});
   const tabla = (titulo, filas, y) => {
@@ -838,9 +1131,10 @@ function generarPdf(r, fotos){
   let y = tabla("Información del Equipo.", [["SAP", r.N_SAP],["PRODUCTO", r.PRODUCTO],["NUMERO SERIE", r.N_SERIE],["ZONA", r.ZONA],["COMUNA", r.COMUNA],["FECHA EJECUCIÓN", r.FECHA_TEXTO]], 205);
   y = tabla("Descripción de la Actividad.", [["PACIENTE", r.PACIENTE],["RUT PACIENTE", r.RUT_PACIENTE],["DIRECCIÓN", r.DIRECCION],["TELÉFONO 1", r.TELEFONO1],["TELÉFONO 2", r.TELEFONO2],["ATENDIDO POR", r.PERSONA_ATIENDE],["ATENDIDO RUT", r.RUT_ATIENDE]], y + 22);
   const extra = [["TÉCNICO", r.TECNICO]];
-  if(r.ACTIVIDAD !== "CLIENTE NO UBICADO") extra.push(["COMBUSTIBLE", r.COMBUSTIBLE==="SI" ? `SI · ${r.LITROS} L` : "NO"]);
-  if(r.MOTIVO_RETIRO) extra.push(["MOTIVO RETIRO", r.MOTIVO_RETIRO]);
+  if(r.ACTIVIDAD !== "CLIENTE NO UBICADO" && r.ACTIVIDAD !== NR && r.ACTIVIDAD !== RNR) extra.push(["COMBUSTIBLE", r.COMBUSTIBLE==="SI" ? `SI · ${r.LITROS} L` : "NO"]);
+  if(r.MOTIVO_RETIRO) extra.push([r.ACTIVIDAD === NR ? "MOTIVO NO ENTREGA" : r.ACTIVIDAD === RNR ? "MOTIVO NO RETIRO" : "MOTIVO RETIRO", r.MOTIVO_RETIRO]);
   if(r.ACTIVIDAD === "INSPECCIÓN") extra.push(["MANTENCIÓN", r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica"]);
+  if(r.HOROMETRO) extra.push(["HORÓMETRO", `${r.HOROMETRO} h`]);
   if(r.LAT) extra.push(["UBICACIÓN GPS", `${r.LAT}, ${r.LON}`]);
   if(r.COMENTARIOS) extra.push(["COMENTARIOS", r.COMENTARIOS]);
   tabla("Detalle de la Actividad.", extra, y + 22);
@@ -887,7 +1181,8 @@ async function cargarHistorial(){
     $("#conteoH").textContent = q ? `${h.length} visita${h.length===1?"":"s"} encontradas` : `Últimas ${h.length} visitas`;
     $("#listaH").innerHTML = h.length ? h.map(x => {
       const a = txt(x.ACTIVIDAD).toUpperCase();
-      return `<div class="hist-item"><div class="l1"><span>SAP ${esc(x.N_SAP)} · ${fechaTxt(x.FECHA || x.Created, true)}</span><span class="chip ${TIPO[a]||""}">${esc(a.toLowerCase())}</span></div>
+      const an = txt(x.ESTADO).toUpperCase() === "ANULADO";
+      return `<div class="hist-item"${an ? ' style="opacity:.55"' : ""}><div class="l1"><span${an ? ' style="text-decoration:line-through"' : ""}>SAP ${esc(x.N_SAP)} · ${fechaTxt(x.FECHA || x.Created, true)}</span><span>${an ? '<span class="chip" style="background:#fde2e2;color:#a61b1b">anulado</span> ' : ""}<span class="chip ${TIPO[a]||""}">${esc(a.toLowerCase())}</span></span></div>
         <div class="l2">${esc(x.PACIENTE)}${x.PRODUCTO?` · Prod. ${esc(x.PRODUCTO)}`:""}<br>${esc(x.DIRECCION)}${x.COMUNA?", "+esc(x.COMUNA):""}<br>
         Técnico: ${esc(x.TECNICO)}${x.COMBUSTIBLE==="SI"?` · Combustible ${esc(x.LITROS)} L`:""}${x.PERSONA_ATIENDE?` · Atendió: ${esc(x.PERSONA_ATIENDE)}`:""}
         ${x.COMENTARIOS?`<br><i>${esc(x.COMENTARIOS)}</i>`:""}</div></div>`;
@@ -911,22 +1206,853 @@ $$("[data-ir]").forEach(b => b.onclick = () => {
   const d = b.dataset.ir;
   if(d==="lista-insp") abrirLista("insp");
   else if(d==="lista-ent") abrirLista("ent");
+  else if(d==="envios"){ ir("envios"); revisarEnvios(); }
+  else if(d==="porvisitar"){ ir("porvisitar"); abrirPorVisitar(); }
   else { ir("historial"); $("#qh").value = ""; cargarHistorial(); }
 });
+
+/* ---------- POR VISITAR: cola de trabajo ordenada por prioridad ----------
+   1) Clientes no ubicados (reintentar)  2) Retiros no realizados (volver a retirar)
+   3) Mantención atrasada                4) Resto: más días sin visita primero          */
+const PV = {filtro:"", limite:60, solPorSap:{}, nr:LS.get("ed_nrpend", {}), rnr:LS.get("ed_rnr", {}), cargadoRnr:0};
+const PV_GRUPOS = [
+  {k:"sol",  t:"📌 Solicitudes",        chip:"", col:"#1f5fbf"},
+  {k:"ent",  t:"📦 Entregas",           chip:"", col:"#0b7285"},
+  {k:"cnu",  t:"📍 No ubicados",        chip:"📍 No ubicado: reintentar", col:"#b7791f"},
+  {k:"rnr",  t:"🔁 Retiros pendientes", chip:"🔁 Retiro no realizado: volver a retirar", col:"#AD1457"},
+  {k:"mant", t:"🔴 Mant. atrasada",     chip:"🔴 Mantención atrasada", col:"#c0392b"},
+  {k:"dias", t:"🕘 Por antigüedad",     chip:"", col:"#555"}
+];
+function diasSinVisita(e){ const d = fechaDe(e.fechaReg); return d ? Math.floor((Date.now() - d.getTime()) / 86400000) : 99999; }
+function grupoPV(e){
+  if(PV.solPorSap[e.sap]) return "sol";
+  if(e.actividad === "CLIENTE NO UBICADO") return "cnu";
+  const r = PV.rnr[e.sap], d = fechaDe(e.fechaReg);
+  if(r && (!d || new Date(r).getTime() > d.getTime())) return "rnr";   // hubo un retiro no realizado después de la última actividad del Excel
+  if(estadoMant(e).estado === "atrasada") return "mant";
+  return "dias";
+}
+async function cargarRetirosPendientes(){
+  if(Date.now() - PV.cargadoRnr < 5*60000) return;
+  try{
+    const desde = new Date(Date.now() - 180*86400000).toISOString();
+    const r = await api("registros", {desde, hasta: new Date(Date.now() + 60000).toISOString()});
+    const m = {}, n = {};
+    (r.registros || r.value || []).forEach(x => {
+      if(txt(x.ESTADO).toUpperCase() === "ANULADO") return;
+      const a = txt(x.ACTIVIDAD).toUpperCase();
+      if(a === RNR){ const k = txt(x.N_SAP); if(!m[k] || x.FECHA > m[k]) m[k] = x.FECHA; }
+      if(a === NR) [rutClaveDe(x.RUT_PACIENTE), soloDig(x.PRODUCTO)].filter(Boolean).forEach(k => { if(!n[k] || x.FECHA > n[k].f) n[k] = {f:x.FECHA, m:txt(x.MOTIVO_RETIRO)}; });
+    });
+    PV.rnr = m; PV.nr = n; PV.cargadoRnr = Date.now(); LS.set("ed_rnr", m); LS.set("ed_nrpend", n);
+  }catch(e){ /* sin conexión: se usa lo último guardado */ }
+}
+function abrirPorVisitar(){
+  cargarConfig().then(() => { if($("#v-porvisitar").classList.contains("activa")) pintarPorVisitar(); });
+  PV.limite = 60; $("#pvQ").value = ""; $("#pvZona").value = LS.get("ed_zona", "");
+  pintarPorVisitar();
+  cargarRetirosPendientes().then(() => { if($("#v-porvisitar").classList.contains("activa")) pintarPorVisitar(); });
+}
+function pintarPorVisitar(){
+  const q = norm($("#pvQ").value), z = $("#pvZona").value;
+  let base = S.equipos.filter(conPaciente);
+  if(z) base = base.filter(e => e.zona === z);
+  if(q){ const ps = q.split(/\s+/); base = base.filter(e => { const t = norm([e.sap,e.serie,e.paciente,e.rutPac,e.direccion,e.comuna,e.producto,e.tipo].join(" ")); return ps.every(p => t.includes(p)); }); }
+  PV.solPorSap = {}; solicitudesAbiertas().filter(x => x.s.sap).forEach(x => (PV.solPorSap[x.s.sap] = PV.solPorSap[x.s.sap] || []).push(x));
+  $("#pvEntregas").innerHTML = "";
+  const items = base.map(e => ({e, g: grupoPV(e), d: diasSinVisita(e)}));
+  entregasPendientes(z).forEach(({s:x, intento}) => {
+    if(q){ const t = norm([x.paciente, x.rut, x.producto, x.direccion, x.comuna].join(" ")); if(!q.split(/\s+/).every(p => t.includes(p))) return; }
+    const m = /^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/.exec(x.fechaIngreso || ""), f = m ? new Date(+m[3], +m[2]-1, +m[1]) : new Date(x.creada);
+    items.push({ent:x, intento, g:"ent", d: Math.max(0, Math.floor((Date.now() - f.getTime()) / 86400000))});
+  });
+  const orden = Object.fromEntries(PV_GRUPOS.map((g,i) => [g.k, i]));
+  const urg = x => x.g === "sol" && PV.solPorSap[x.e.sap].some(y => y.s.urgente) ? 0 : 1;
+  items.sort((a,b) => orden[a.g] - orden[b.g] || urg(a) - urg(b) || b.d - a.d);
+  const cuenta = k => items.filter(x => x.g === k).length;
+  $("#pvFiltro").innerHTML = `<button data-f=""${PV.filtro===""?' class="sel"':""}>Todos (${items.length})</button>` +
+    PV_GRUPOS.filter(g => g.k !== "dias").map(g => `<button data-f="${g.k}"${PV.filtro===g.k?' class="sel"':""}>${g.t} (${cuenta(g.k)})</button>`).join("");
+  const vis = PV.filtro ? items.filter(x => x.g === PV.filtro) : items;
+  $("#pvConteo").textContent = `${vis.length.toLocaleString("es-CL")} cliente${vis.length===1?"":"s"} · ordenados por prioridad y días sin visita`;
+  if(!vis.length){ $("#pvLista").innerHTML = `<div class="vacio">No hay clientes en este filtro.</div>`; return; }
+  $("#pvLista").innerHTML = vis.slice(0, PV.limite).map(({e, g, d, ent, intento}) => {
+    if(ent) return `<div class="tarjeta" data-entpv="${esc(ent.id)}" style="border-left:4px solid #0b7285;background:#F1FAFB"><div class="info">
+      <div class="l1"><span>📦 ${esc(ent.paciente)}</span><span class="chip" style="background:${d>=30?"#FDECEC":"#E3F4F6"};color:${d>=30?"#a61b1b":"#0b7285"}">${d} d</span></div>
+      <div class="l2">${esc(ent.direccion)}, ${esc(ent.comuna)} · ${esc(ent.zona)} · Prod. ${esc(ent.producto)}</div>
+      <div class="l3"><span style="color:#0b7285;font-weight:600">📦 Entrega pendiente: nuevo paciente${ent.observaciones ? " · " + esc(ent.observaciones) : ""}</span><span>🕘 Esperando ${d === 0 ? "desde hoy" : `hace ${d} día${d===1?"":"s"}`}${ent.fechaIngreso ? " (ingreso " + esc(ent.fechaIngreso) + ")" : ""}${intento ? " · intento: " + esc(intento) : ""}</span></div>
+    </div><div class="flecha">›</div></div>`;
+    const G = PV_GRUPOS.find(x => x.k === g), sl = g === "sol" ? PV.solPorSap[e.sap] : null;
+    if(sl) G.chip = sl.map(({s:x}) => `📌 ${x.urgente ? "URGENTE · " : ""}${x.tipo}${x.detalle ? ": " + x.detalle : ""}`).join(" / ");
+    const dTxt = d === 99999 ? "sin visitas registradas" : d === 0 ? "hoy" : `hace ${d} día${d===1?"":"s"}`;
+    return `<div class="tarjeta" data-sap="${esc(e.sap)}"${G.chip ? ` style="border-left:4px solid ${G.col}"` : ""}><div class="info">
+      <div class="l1"><span>${esc(e.paciente)}</span><span class="chip" style="background:${d>=90?"#FDECEC":d>=60?"#FFF4D6":"#F0F0F0"};color:${d>=90?"#a61b1b":d>=60?"#8a5a00":"#333"}">${d === 99999 ? "—" : d + " d"}</span></div>
+      <div class="l2">SAP ${esc(e.sap)} · ${esc(e.direccion)}, ${esc(e.comuna)} · ${esc(e.zona)}</div>
+      <div class="l3">${G.chip ? `<span style="color:${G.col};font-weight:600">${esc(G.chip)}</span>` : ""}<span>🕘 Última actividad: <b>${esc((e.actividad || "—").toLowerCase())}</b> ${dTxt}${e.tecnico ? " · " + esc(e.tecnico) : ""}</span></div>
+    </div><div class="flecha">›</div></div>`;
+  }).join("") + (vis.length > PV.limite ? `<button class="mas" id="pvMas">Ver más (${vis.length - PV.limite} restantes)</button>` : "");
+}
+$("#pvQ").addEventListener("input", () => { PV.limite = 60; pintarPorVisitar(); });
+$("#pvZona").addEventListener("change", () => { LS.set("ed_zona", $("#pvZona").value); PV.limite = 60; pintarPorVisitar(); });
+$("#pvFiltro").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; PV.filtro = b.dataset.f; PV.limite = 60; pintarPorVisitar(); });
+$("#pvEntregas").addEventListener("click", () => abrirLista("ent"));
+$("#pvLista").addEventListener("click", ev => {
+  if(ev.target.id === "pvMas"){ PV.limite += 60; pintarPorVisitar(); return; }
+  const te = ev.target.closest("[data-entpv]");
+  if(te){
+    const x = (CONFIG.SOLICITUDES || []).find(y => y.id === te.dataset.entpv); if(!x) return;
+    abrirLista("ent"); S.entPend = x;
+    if(x.zona && CONFIG.ZONAS.includes(x.zona)) $("#fZona").value = x.zona;
+    pintarLista(); return;
+  }
+  const t = ev.target.closest("[data-sap]"); if(!t) return;
+  const e = S.equipos.find(x => x.sap === t.dataset.sap); if(!e) return;
+  S.modo = "insp"; abrirForm(e);
+});
+
+/* ---------- SOLICITUDES (cargadas por administración; se cierran solas) ----------
+   Se guardan en config_ed_app.json (clave SOLICITUDES). Una solicitud queda cerrada cuando el Excel
+   muestra una actividad posterior a su ingreso: RETIRO cierra retiros; INSPECCIÓN o RETIRO cierran las demás. */
+const TIPOS_SOL = ["RETIRO", "RETIRO POR NO VIGENCIA", "INSPECCIÓN", "RECARGA DE COMBUSTIBLE", "REINSTRUCCIÓN DE USO"];
+const esSolRetiro = x => String(x.tipo).startsWith("RETIRO");
+const zonaDeComuna = c => CONFIG.ZONAS.find(z => (CONFIG.COMUNAS[z] || []).some(k => norm(k) === norm(c))) || "";
+function estadoEntrega(x){
+  const rut = x.rut ? rutClaveDe(x.rut) : "", prod = soloDig(x.producto);
+  const e = S.equipos.find(q => conPaciente(q) && ((rut && rutClaveDe(q.rutPac) === rut) || (prod && soloDig(q.producto) === prod)));
+  if(e) return {cerrada:true, como:`Entregado: SAP ${e.sap}${e.fechaReg ? " · " + fechaTxt(e.fechaReg) : ""}${e.tecnico ? " · " + e.tecnico : ""}`};
+  const nr = (rut && PV.nr[rut]) || (prod && PV.nr[prod]);
+  return {cerrada:false, intento: nr && new Date(nr.f).getTime() > new Date(x.creada).getTime() ? `entrega no realizada el ${fechaTxt(nr.f)}${nr.m ? " (" + nr.m + ")" : ""}` : ""};
+}
+function estadoSolicitud(x){
+  if(x.cerradaManual) return {cerrada:true, como:`Cerrada por ${x.cerradaManual.por} el ${fechaTxt(x.cerradaManual.fecha)}${x.cerradaManual.nota ? ": " + x.cerradaManual.nota : ""}`};
+  if(x.tipo === "ENTREGA") return estadoEntrega(x);
+  const e = S.equipos.find(q => q.sap === x.sap);
+  if(!e) return {cerrada:false, intento:"", aviso:"El SAP ya no está en el Excel"};
+  const f = fechaDe(e.fechaReg), despues = f && f.getTime() > new Date(x.creada).getTime();
+  const cierra = esSolRetiro(x) ? ["RETIRO"] : ["INSPECCIÓN", "RETIRO"];
+  if(despues && cierra.includes(e.actividad)) return {cerrada:true, como:`Cerrada automáticamente: ${e.actividad.toLowerCase()} del ${fechaTxt(e.fechaReg)}${e.tecnico ? " · " + e.tecnico : ""}`};
+  if(!esSolRetiro(x) && e.actividad === "RETIRO") return {cerrada:true, como:"El equipo ya fue retirado"};
+  let intento = despues ? `${e.actividad.toLowerCase()} el ${fechaTxt(e.fechaReg)}` : "";
+  const rn = PV.rnr[x.sap]; if(rn && new Date(rn).getTime() > new Date(x.creada).getTime()) intento = `retiro no realizado el ${fechaTxt(rn)}`;
+  return {cerrada:false, intento};
+}
+function solicitudesAbiertas(){
+  return (CONFIG.SOLICITUDES || []).map(s => ({s, ...estadoSolicitud(s)})).filter(x => !x.cerrada);
+}
+async function guardarConfigParcial(cambios){
+  let actual = {};
+  try{ actual = leerConfigResp(await api("config")) || {}; }catch(e){}
+  const c = {...configActual(), ...actual, ...cambios, version:1, actualizado:new Date().toISOString()};
+  const r = await api("config_guardar", {texto: JSON.stringify(c, null, 1)});
+  if(r && r.ok === false) throw new Error("El flujo respondió error");
+  aplicarConfig(c); try{ localStorage.setItem("ed_config", JSON.stringify(c)); }catch(e){}
+  return c;
+}
+let SOL_FILTRO = "abiertas";
+async function abrirSolicitudes(){
+  $("#solBox").innerHTML = `<div class="vacio">Cargando…</div>`;
+  try{ aplicarConfig(leerConfigResp(await api("config"))); }catch(e){}
+  await cargarRetirosPendientes();
+  pintarSolicitudes();
+}
+$("#solFiltro").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; SOL_FILTRO = b.dataset.f; $$("#solFiltro button").forEach(x => x.classList.toggle("sel", x===b)); pintarSolicitudes(); });
+function pintarSolicitudes(){
+  const todas = (CONFIG.SOLICITUDES || []).map(s => ({s, ...estadoSolicitud(s)}));
+  const lista = todas.filter(x => SOL_FILTRO === "abiertas" ? !x.cerrada : x.cerrada).sort((a,b) => (b.s.urgente?1:0) - (a.s.urgente?1:0) || String(a.s.creada).localeCompare(String(b.s.creada)));
+  $$("#solFiltro button").forEach(b => b.textContent = (b.dataset.f === "abiertas" ? "Abiertas" : "Cerradas") + ` (${todas.filter(x => b.dataset.f === "abiertas" ? !x.cerrada : x.cerrada).length})`);
+  $("#solBox").innerHTML = lista.length ? lista.map(({s:x, cerrada, como, intento, aviso}) => {
+    const e = S.equipos.find(q => q.sap === x.sap) || {};
+    if(x.tipo === "ENTREGA") return `<div class="reg"><div class="t"><span>📦 <b>ENTREGA</b> · ${esc(x.paciente)}</span><span style="font-size:12px;color:var(--gris)">${x.fechaIngreso ? esc(x.fechaIngreso) : fechaTxt(x.creada)}</span></div>
+      RUT ${esc(x.rut)} · Prod. ${esc(x.producto)} · ${esc(x.comuna)} · <b>${esc(x.zona || "SIN ZONA")}</b><br>${esc(x.direccion)} · Tel. ${esc(x.telefono)}${x.tutor ? `<br><small>Tutor: ${esc(x.tutor)}</small>` : ""}${x.observaciones ? `<br><i>${esc(x.observaciones)}</i>` : ""}
+      <br><small style="color:${cerrada ? "#1e7e45" : "#8a5a00"}">${cerrada ? "✅ " + esc(como) : "⏳ Pendiente" + (intento ? " · intento: " + esc(intento) : "")}</small>
+      ${cerrada ? `<div style="margin-top:6px"><button class="btn sec" data-solborrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px">🗑️ Quitar</button></div>` : `<div style="display:flex;gap:6px;margin-top:6px"><button class="btn sec" data-solcerrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px">✔️ Cerrar a mano</button><button class="btn sec" data-solborrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px;color:#a61b1b">🗑️ Eliminar</button></div>`}</div>`;
+    return `<div class="reg"><div class="t"><span>${x.urgente ? "🔥 " : ""}<b>${esc(x.tipo)}</b> · SAP ${esc(x.sap)}</span><span style="font-size:12px;color:var(--gris)">${fechaTxt(x.creada)}</span></div>
+      ${esc(e.paciente || x.paciente || "")} · ${esc(e.zona || x.zona || "")}${x.detalle ? `<br><i>${esc(x.detalle)}</i>` : ""}${x.origen ? `<br><small>Origen: ${esc(x.origen)}</small>` : ""}
+      <br><small style="color:${cerrada ? "#1e7e45" : "#8a5a00"}">${cerrada ? "✅ " + esc(como) : "⏳ Pendiente" + (intento ? " · intento: " + esc(intento) : "") + (aviso ? " · " + esc(aviso) : "")}</small>
+      ${cerrada ? `<div style="margin-top:6px"><button class="btn sec" data-solborrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px">🗑️ Quitar</button></div>` : `<div style="display:flex;gap:6px;margin-top:6px"><button class="btn sec" data-solcerrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px">✔️ Cerrar a mano</button><button class="btn sec" data-solborrar="${esc(x.id)}" style="padding:5px 10px;font-size:12px;color:#a61b1b">🗑️ Eliminar</button></div>`}</div>`; }).join("")
+    : `<div class="vacio">${SOL_FILTRO === "abiertas" ? "No hay solicitudes pendientes." : "No hay solicitudes cerradas."}</div>`;
+}
+$("#solBox").addEventListener("click", async ev => {
+  const bc = ev.target.closest("[data-solcerrar]"), bb = ev.target.closest("[data-solborrar]");
+  if(bc){
+    const nota = prompt("Nota de cierre (opcional):", ""); if(nota === null) return;
+    await cambiarSolicitudes(l => l.map(x => x.id === bc.dataset.solcerrar ? {...x, cerradaManual:{fecha:new Date().toISOString(), por: quienCorrige() || "Administración", nota: txt(nota)}} : x), "Solicitud cerrada");
+  }
+  if(bb){
+    if(!confirm("¿Quitar esta solicitud de la lista?")) return;
+    await cambiarSolicitudes(l => l.filter(x => x.id !== bb.dataset.solborrar), "Solicitud eliminada");
+  }
+});
+async function cambiarSolicitudes(fn, ok){
+  cargando(true, "Guardando…");
+  try{
+    let actual = {}; try{ actual = leerConfigResp(await api("config")) || {}; }catch(e){}
+    const base = Array.isArray(actual.SOLICITUDES) ? actual.SOLICITUDES : (CONFIG.SOLICITUDES || []);
+    // se descartan las cerradas con más de 60 días para que el archivo no crezca
+    const lim = Date.now() - 60*86400000;
+    const nuevas = fn(base).filter(x => !(estadoSolicitud(x).cerrada && new Date(x.creada).getTime() < lim));
+    await guardarConfigParcial({SOLICITUDES: nuevas});
+    toast(ok + " ✔"); pintarSolicitudes();
+  }catch(e){ toast("No se pudo guardar: " + e.message, 4000); }
+  finally{ cargando(false); }
+}
+/* Entregas pendientes: carga manual o pegando filas copiadas desde Excel (con su fila de títulos) */
+const ENT_COLS = {observaciones:["OBSERVACIONES","OBSERVACION"], fechaIngreso:["FECHA INGRESO","FECHA DE INGRESO","INGRESO"], producto:["PRODUCTO","N PRODUCTO","N° PRODUCTO"], comuna:["COMUNA"],
+  paciente:["NOMBRE","NOMBRE PACIENTE","PACIENTE"], rut:["RUT PACIENTE","RUT"], telefono:["TELEFONO","TELÉFONO","FONO"], direccion:["DIRECCION","DIRECCIÓN"], tutor:["NOMBRE TUTOR","TUTOR"], caducidad:["CADUCIDAD","VIGENCIA"]};
+function nuevaEntrega(d){
+  const comuna = txt(d.comuna).toUpperCase();
+  return {id: uuid(), tipo:"ENTREGA", paciente: txt(d.paciente).toUpperCase(), rut: d.rut && rutValido(d.rut) ? rutFormato(d.rut) : txt(d.rut), producto: soloDig(d.producto) || txt(d.producto),
+    direccion: txt(d.direccion).toUpperCase(), comuna, zona: txt(d.zona) || zonaDeComuna(comuna), telefono: telLimpio(d.telefono) || txt(d.telefono), tutor: txt(d.tutor).toUpperCase(),
+    caducidad: txt(d.caducidad), fechaIngreso: txt(d.fechaIngreso), observaciones: txt(d.observaciones), creada: new Date().toISOString(), por: quienCorrige() || "Administración"};
+}
+function yaExisteEntrega(n, lista){
+  const r = n.rut ? rutClaveDe(n.rut) : "", p = soloDig(n.producto);
+  if(lista.some(x => x.tipo === "ENTREGA" && !estadoSolicitud(x).cerrada && ((r && rutClaveDe(x.rut) === r) || (p && soloDig(x.producto) === p)))) return "ya está pendiente";
+  if(S.equipos.some(q => conPaciente(q) && ((r && rutClaveDe(q.rutPac) === r) || (p && soloDig(q.producto) === p)))) return "ya tiene equipo en el Excel";
+  return "";
+}
+$("#entNueva").onclick = () => {
+  const campos = [["paciente","Nombre paciente",1],["rut","RUT paciente",1],["producto","N° producto",1],["direccion","Dirección",1],["comuna","Comuna",1],["telefono","Teléfono",0],["tutor","Nombre tutor",0],["fechaIngreso","Fecha ingreso",0],["caducidad","Caducidad",0],["observaciones","Observaciones",0]];
+  abrirModal(`<h2>📦 Nueva entrega pendiente</h2>${campos.map(([k,t,r]) => k === "comuna"
+      ? `<div class="campo"><label>Comuna <span class="req">*</span></label><select data-en="comuna"><option value="">Selecciona…</option>${CONFIG.ZONAS.map(z => `<optgroup label="${z}">${(CONFIG.COMUNAS[z]||[]).map(c => `<option>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select></div>`
+      : `<div class="campo"><label>${t}${r ? ' <span class="req">*</span>' : ""}</label><input data-en="${k}"${k==="observaciones" ? ' value="CLIENTE NUEVO (CASA)"' : ""}></div>`).join("")}
+    <div style="display:flex;gap:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="enGo" style="flex:1">Guardar</button></div>`);
+  $$("#hoja .campo input, #hoja .campo select").forEach(x => Object.assign(x.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+  $("#enGo").onclick = async () => {
+    const d = {}; $$("#hoja [data-en]").forEach(x => d[x.dataset.en] = x.value);
+    if(!txt(d.paciente) || !txt(d.producto) || !txt(d.direccion) || !d.comuna) return toast("Completa los campos obligatorios");
+    if(!rutValido(d.rut)) return toast("RUT paciente no válido");
+    const n = nuevaEntrega(d), dup = yaExisteEntrega(n, CONFIG.SOLICITUDES || []);
+    if(dup && !confirm(`Este paciente ${dup}. ¿Cargarla igual?`)) return;
+    cerrarModal(); await cambiarSolicitudes(l => [...l, n], "Entrega pendiente guardada");
+  };
+};
+$("#entPegar").onclick = () => {
+  abrirModal(`<h2>📋 Pegar entregas desde Excel</h2>
+    <div style="font-size:13px;color:var(--gris);margin-bottom:8px">En la planilla, selecciona las filas <b>incluyendo la fila de títulos</b> (NOMBRE, RUT PACIENTE, PRODUCTO, COMUNA…), copia (Ctrl+C) y pega aquí (Ctrl+V).</div>
+    <textarea id="epTxt" style="width:100%;height:120px;padding:10px;border:1px solid var(--borde);border-radius:8px;font:12px monospace" placeholder="Pega aquí…"></textarea>
+    <div id="epPrev" style="margin-top:10px"></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="epGo" style="flex:1" disabled>Cargar</button></div>`);
+  let filas = [];
+  const analizar = () => {
+    const lineas = $("#epTxt").value.split(/\r?\n/).filter(l => l.trim()).map(l => l.split("\t"));
+    const iCab = lineas.findIndex(l => l.some(c => /RUT/i.test(c)) && l.some(c => /NOMBRE|PACIENTE/i.test(c)));
+    if(iCab < 0){ filas = []; $("#epPrev").innerHTML = lineas.length ? `<div class="aviso">No encontré la fila de títulos (debe tener NOMBRE y RUT PACIENTE).</div>` : ""; $("#epGo").disabled = true; return; }
+    const cab = lineas[iCab].map(c => norm(c).toUpperCase());
+    const col = {}; Object.entries(ENT_COLS).forEach(([k, alias]) => { const i = cab.findIndex(c => alias.some(a => c === norm(a).toUpperCase())); if(i >= 0) col[k] = i; });
+    if(col.rut === undefined && col.paciente !== undefined) col.rut = cab.findIndex(c => c.includes("RUT"));
+    const actuales = CONFIG.SOLICITUDES || [];
+    filas = lineas.slice(iCab + 1).map(l => { const d = {}; Object.entries(col).forEach(([k, i]) => d[k] = l[i] ?? ""); return d; }).filter(d => txt(d.paciente) || txt(d.rut))
+      .map(d => { const n = nuevaEntrega(d), err = []; if(!rutValido(n.rut)) err.push("RUT no válido"); if(!n.producto) err.push("sin producto"); if(!n.zona) err.push(`comuna "${n.comuna || "—"}" sin zona`);
+        const dup = yaExisteEntrega(n, actuales); return {n, err, dup}; });
+    const ok = filas.filter(f => !f.err.length && !f.dup);
+    $("#epPrev").innerHTML = `<div style="font-size:13px;margin-bottom:6px"><b>${filas.length}</b> fila${filas.length===1?"":"s"} · <span style="color:#1e7e45">${ok.length} se cargarán</span>${filas.length - ok.length ? ` · <span style="color:#8a5a00">${filas.length - ok.length} se omiten</span>` : ""}</div>` +
+      filas.map(f => `<div class="reg" style="padding:6px 0;font-size:12px">${f.err.length || f.dup ? "⚠️" : "✅"} <b>${esc(f.n.paciente)}</b> · ${esc(f.n.rut)} · Prod. ${esc(f.n.producto)} · ${esc(f.n.comuna)} → ${esc(f.n.zona || "?")}${f.err.length || f.dup ? `<br><span style="color:#8a5a00">${esc([...f.err, f.dup].filter(Boolean).join(" · "))}</span>` : ""}</div>`).join("");
+    $("#epGo").disabled = !ok.length; $("#epGo").textContent = `Cargar ${ok.length}`;
+  };
+  $("#epTxt").addEventListener("input", analizar);
+  $("#epGo").onclick = async () => {
+    const nuevas = filas.filter(f => !f.err.length && !f.dup).map(f => f.n); if(!nuevas.length) return;
+    cerrarModal(); await cambiarSolicitudes(l => [...l, ...nuevas], `${nuevas.length} entrega${nuevas.length===1?"":"s"} cargada${nuevas.length===1?"":"s"}`);
+  };
+};
+$("#solNueva").onclick = () => {
+  abrirModal(`<h2>📌 Nueva solicitud</h2>
+    <div class="campo"><label>Cliente o equipo <span class="req">*</span></label><input id="snQ" placeholder="SAP, RUT, producto o paciente" autocomplete="off"><div id="snRes" style="max-height:200px;overflow:auto"></div></div>
+    <div class="campo"><label>Tipo <span class="req">*</span></label><div class="segmento" id="snTipo" style="grid-auto-flow:row;grid-template-columns:1fr 1fr">${TIPOS_SOL.map(t => `<button data-v="${t}" style="line-height:1.15">${t.charAt(0) + t.slice(1).toLowerCase()}</button>`).join("")}</div></div>
+    <div class="campo"><label>Detalle</label><textarea id="snDet" placeholder="Ej: familia indica que el equipo no enciende"></textarea></div>
+    <div class="campo"><label>Origen</label><input id="snOri" placeholder="Ej: correo de comercial 14-12"></div>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:12px"><input type="checkbox" id="snUrg"> 🔥 Urgente (queda primera en la lista)</label>
+    <div style="display:flex;gap:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="snGo" style="flex:1">Guardar solicitud</button></div>`);
+  $$("#hoja .campo input, #hoja .campo textarea").forEach(x => Object.assign(x.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+  let elegido = null, tipo = "";
+  $("#snQ").addEventListener("input", () => {
+    elegido = null; const q = norm($("#snQ").value);
+    const res = q.length < 3 ? [] : S.equipos.filter(e => conPaciente(e) && [e.sap, e.rutPac, e.producto, e.paciente].some(v => norm(v).includes(q))).slice(0, 8);
+    $("#snRes").innerHTML = res.map(e => `<div class="reg" data-sn="${esc(e.sap)}" style="cursor:pointer;padding:8px 4px"><b>${esc(e.paciente)}</b> · SAP ${esc(e.sap)}<br><small>${esc(e.direccion)}, ${esc(e.comuna)} · ${esc(e.zona)}</small></div>`).join("") || (q.length >= 3 ? `<div style="font-size:13px;color:var(--gris);padding:6px">Sin resultados (solo equipos con paciente).</div>` : "");
+  });
+  $("#snRes").addEventListener("click", ev => { const d = ev.target.closest("[data-sn]"); if(!d) return; elegido = S.equipos.find(e => e.sap === d.dataset.sn); $("#snQ").value = `${elegido.paciente} · SAP ${elegido.sap}`; $("#snRes").innerHTML = ""; });
+  $("#snTipo").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; tipo = b.dataset.v; $$("#snTipo button").forEach(x => x.classList.toggle("sel", x===b)); });
+  $("#snGo").onclick = async () => {
+    if(!elegido) return toast("Elige el cliente de la lista");
+    if(!tipo) return toast("Elige el tipo de solicitud");
+    const nueva = {id: uuid(), sap: elegido.sap, paciente: elegido.paciente, zona: elegido.zona, tipo, detalle: txt($("#snDet").value), origen: txt($("#snOri").value), urgente: $("#snUrg").checked, creada: new Date().toISOString(), por: quienCorrige() || "Administración"};
+    cerrarModal();
+    await cambiarSolicitudes(l => [...l, nueva], "Solicitud guardada");
+  };
+};
+
+/* ---------- MIS ENVÍOS: el técnico revisa si sus registros llegaron a SharePoint ---------- */
+function anotarEnvio(r){
+  const lim = Date.now() - 30*86400000;
+  const l = LS.get("ed_enviados", []).filter(x => new Date(x.FECHA).getTime() > lim && x.ID !== r.ID);
+  l.unshift({ID:r.ID, FECHA:r.FECHA, ACTIVIDAD:r.ACTIVIDAD, SAP:r.N_SAP, PACIENTE:r.PACIENTE, ARCHIVO:r.ARCHIVO, TECNICO:r.TECNICO});
+  LS.set("ed_enviados", l.slice(0, 300));
+}
+let ENV_DIAS = 1;
+$("#envRangos").addEventListener("click", ev => { const b = ev.target.closest("button"); if(!b) return; ENV_DIAS = +b.dataset.r; $$("#envRangos button").forEach(x => x.classList.toggle("sel", x===b)); revisarEnvios(); });
+$("#envRevisar").onclick = () => revisarEnvios();
+async function revisarEnvios(){
+  const box = $("#envRes"), d0 = new Date(); d0.setHours(0,0,0,0); d0.setDate(d0.getDate() - (ENV_DIAS - 1));
+  const enRango = f => new Date(f).getTime() >= d0.getTime();
+  const locales = LS.get("ed_enviados", []).filter(x => x.TECNICO === S.tecnico && enRango(x.FECHA));
+  const enCola = new Set(S.cola.map(c => c.payload.registro.ID));
+  box.innerHTML = `<div class="vacio">Consultando SharePoint…</div>`;
+  let srv = [], errSrv = "";
+  try{
+    const r = await api("registros", {desde: d0.toISOString(), hasta: new Date(Date.now() + 60000).toISOString()});
+    srv = (r.registros || r.value || []).filter(x => txt(x.TECNICO) === S.tecnico || locales.some(l => l.ID === txt(x.Title)));
+  }catch(e){ errSrv = e.message; }
+  const porId = new Map(srv.map(x => [txt(x.Title), x]));
+  const filas = locales.map(l => {
+    const x = porId.get(l.ID);
+    const estado = x ? "ok" : enCola.has(l.ID) ? "cola" : errSrv ? "sin" : "falta";
+    return {l, x, estado};
+  });
+  // registros del técnico hechos desde otro teléfono
+  srv.filter(x => !locales.some(l => l.ID === txt(x.Title))).forEach(x => filas.push({l:{ID:txt(x.Title), FECHA:x.FECHA, ACTIVIDAD:x.ACTIVIDAD, SAP:x.N_SAP, PACIENTE:x.PACIENTE}, x, estado:"ok", otro:true}));
+  filas.sort((a,b) => String(b.l.FECHA).localeCompare(String(a.l.FECHA)));
+  const n = k => filas.filter(f => f.estado === k).length;
+  const ICON = {ok:"✅", cola:"⏳", falta:"⚠️", sin:"❔"};
+  const TXT = {ok:"Llegó a SharePoint", cola:"Guardado en el teléfono, aún no se envía", falta:"No aparece en SharePoint", sin:"No se pudo comprobar (sin conexión)"};
+  const COL = {ok:"#1e7e45", cola:"#b7791f", falta:"#c0392b", sin:"#666"};
+  const resumen = !filas.length ? `<div class="vacio">No tienes registros en este período.</div>`
+    : `<div class="kpis"><div class="kpi"><b style="color:${COL.ok}">${n("ok")}</b><span>Llegaron ✅</span></div><div class="kpi"><b style="color:${COL.cola}">${n("cola")}</b><span>Pendientes ⏳</span></div><div class="kpi"><b style="color:${COL.falta}">${n("falta")}</b><span>Con problema ⚠️</span></div></div>
+      ${n("falta") || n("cola") || errSrv ? "" : `<div class="aviso" style="background:#E7F5EC;border-color:#bfe3cc;color:#1e7e45;margin-bottom:12px">Todo en orden: tus ${n("ok")} registro${n("ok")===1?"":"s"} están en SharePoint.</div>`}`;
+  box.innerHTML = (errSrv ? `<div class="aviso" style="margin-bottom:12px">No se pudo consultar SharePoint (${esc(errSrv)}). Revisa tu conexión e inténtalo de nuevo.</div>` : "") + resumen +
+    (n("cola") ? `<button class="btn sec" id="envCola" style="width:100%;margin-bottom:12px">📤 Enviar pendientes ahora (${n("cola")})</button>` : "") +
+    (filas.length ? `<div class="bloque">${filas.map(({l, x, estado, otro}) => {
+      const pdf = x && (x["{HasAttachments}"] === true || x.Attachments === true);
+      const an = x && txt(x.ESTADO).toUpperCase() === "ANULADO";
+      return `<div class="reg"><div class="t"><span>${ICON[estado]} <b>${esc(txt(l.ACTIVIDAD).toLowerCase())}</b> · SAP ${esc(l.SAP)}</span><span style="font-size:12px;color:var(--gris)">${fechaTxt(l.FECHA, true)}</span></div>
+        ${esc(l.PACIENTE || "")}<br><span style="color:${COL[estado]};font-weight:600">${TXT[estado]}</span>${estado==="ok" ? (pdf ? " · 📄 PDF recibido" : " · <span style='color:#b7791f'>sin PDF adjunto</span>") : ""}${an ? " · <b style='color:#a61b1b'>anulado por administración</b>" : ""}
+        ${estado==="falta" ? `<div style="font-size:12px;color:var(--gris);margin-top:4px">Avisa a administración indicando el SAP y la hora.</div>` : ""}</div>`; }).join("")}</div>` : "");
+  if($("#envCola")) $("#envCola").onclick = async () => { await procesarCola(); revisarEnvios(); };
+}
+
+/* ---------- ADMINISTRACIÓN ---------- */
+/* El PIN solo evita entradas por error: queda dentro del código de la app. */
+$("#btnAdmin").onclick = () => {
+  if(sessionStorage.getItem("ed_admin") === "1"){ abrirAdmin(); return; }
+  abrirModal(`<h2>Administración</h2><p style="font-size:14px;color:var(--gris);margin-bottom:6px">Ingresa el PIN</p>
+    <div class="pin">${[0,1,2,3].map(i => `<input inputmode="numeric" maxlength="1" data-p="${i}" autocomplete="off">`).join("")}</div>
+    <div class="acciones"><button class="btn sec" data-cerrar>Cancelar</button></div>`);
+  const ins = $$("#hoja .pin input"); ins[0].focus();
+  ins.forEach((inp, i) => inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(-1);
+    if(inp.value && i < 3) ins[i+1].focus();
+    const pin = ins.map(x => x.value).join("");
+    if(pin.length === 4){
+      if(pin === CONFIG.ADMIN_PIN){ try{ sessionStorage.setItem("ed_admin","1"); }catch(e){} cerrarModal(); abrirAdmin(); }
+      else { toast("PIN incorrecto"); ins.forEach(x => x.value = ""); ins[0].focus(); }
+    }
+  }));
+};
+function abrirAdmin(){
+  ir("admin");
+  aplicarRango("hoy");
+  pintarAlertas();
+}
+$("#admTabs").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  $$("#admTabs button").forEach(x => x.classList.toggle("sel", x===b));
+  $("#adm-act").style.display = b.dataset.t === "act" ? "" : "none";
+  $("#adm-ale").style.display = b.dataset.t === "ale" ? "" : "none";
+  $("#adm-exp").style.display = b.dataset.t === "exp" ? "" : "none";
+  $("#adm-lis").style.display = b.dataset.t === "lis" ? "" : "none";
+  $("#adm-equ").style.display = b.dataset.t === "equ" ? "" : "none";
+  $("#adm-sol").style.display = b.dataset.t === "sol" ? "" : "none";
+  if(b.dataset.t === "sol") abrirSolicitudes();
+  if(b.dataset.t === "equ") buscarEquiposAdm();
+  if(b.dataset.t === "lis") abrirListas();
+  if(b.dataset.t === "exp" && !$("#expDesde").value){ const h = new Date(); $("#expDesde").value = isoDia(new Date(h.getFullYear(), h.getMonth(), 1)); $("#expHasta").value = isoDia(h); }
+  if(b.dataset.t === "ale") pintarAlertas();
+});
+const isoDia = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function aplicarRango(r){
+  const h = new Date(); h.setHours(0,0,0,0);
+  let a = new Date(h), b = new Date(h);
+  if(r === "ayer"){ a.setDate(a.getDate()-1); b = new Date(a); }
+  if(r === "semana"){ a.setDate(a.getDate() - ((a.getDay()+6)%7)); }
+  if(r === "mes"){ a.setDate(1); }
+  if(r === "mesant"){ a = new Date(h.getFullYear(), h.getMonth()-1, 1); b = new Date(h.getFullYear(), h.getMonth(), 0); }
+  $$("#admRangos button").forEach(x => x.classList.toggle("sel", x.dataset.r === r));
+  $("#admDesde").value = isoDia(a); $("#admHasta").value = isoDia(b);
+  cargarActividad();
+}
+$("#admRangos").addEventListener("click", ev => { const b = ev.target.closest("button"); if(b) aplicarRango(b.dataset.r); });
+$("#admCargar").onclick = () => { $$("#admRangos button").forEach(x => x.classList.remove("sel")); cargarActividad(); };
+
+/* Enlace al PDF: PDF/<ZONA>/<AAAA-MM-DD>/<ARCHIVO>.pdf (fecha de Chile del registro) */
+function urlPdf(x){
+  if(!x.ARCHIVO || !x.FECHA || !x.ZONA) return "";
+  const ruta = `/sites/EDFGR/Documentos compartidos/AppTerrenoED/PDF/${x.ZONA}/${isoDia(new Date(x.FECHA))}/${x.ARCHIVO}.pdf`;
+  return "https://chilquintacl.sharepoint.com" + encodeURI(ruta);
+}
+async function cargarActividad(){
+  const d1 = $("#admDesde").value, d2 = $("#admHasta").value, box = $("#admAct");
+  if(!d1 || !d2 || d2 < d1){ box.innerHTML = `<div class="vacio">Revisa el rango de fechas.</div>`; return; }
+  const desde = new Date(d1+"T00:00:00").toISOString(), hasta = new Date(d2+"T23:59:59").toISOString();
+  box.innerHTML = `<div class="vacio">Cargando…</div>`;
+  try{
+    const r = await api("registros", {desde, hasta});
+    ADM.regs = r.registros || r.value || [];
+    pintarActividad(ADM.regs);
+  }catch(e){ box.innerHTML = `<div class="vacio">No se pudo cargar la actividad.<br>${esc(e.message)}</div>`; }
+}
+const ADM = {regs: []};
+const esAnulado = x => txt(x.ESTADO).toUpperCase() === "ANULADO";
+function pintarActividad(todos){
+  const regs = todos.filter(x => !esAnulado(x)), nAnul = todos.length - regs.length;
+  const box = $("#admAct"), tipos = ["INSPECCIÓN","ENTREGA","RETIRO","CLIENTE NO UBICADO",NR,RNR], cort = {"INSPECCIÓN":"Insp.","ENTREGA":"Entr.","RETIRO":"Ret.","CLIENTE NO UBICADO":"No ub.",[NR]:"No entr.",[RNR]:"No ret."};
+  const act = x => txt(x.ACTIVIDAD).toUpperCase();
+  const cuenta = (lista, t) => lista.filter(x => act(x) === t).length;
+  const mantes = regs.filter(x => txt(x.MANTENCION)).length;
+  const tablaPor = (campo, titulo) => {
+    const grupos = {}; regs.forEach(x => { const k = txt(x[campo]) || "—"; (grupos[k] = grupos[k] || []).push(x); });
+    const filas = Object.entries(grupos).sort((a,b) => b[1].length - a[1].length);
+    return `<div class="bloque"><h3>${titulo}</h3><table class="tabla"><tr><th></th>${tipos.map(t => `<th>${cort[t]}</th>`).join("")}<th>Total</th></tr>
+      ${filas.map(([k, l]) => `<tr><td>${esc(k)}</td>${tipos.map(t => `<td>${cuenta(l,t) || ""}</td>`).join("")}<td><b>${l.length}</b></td></tr>`).join("")}
+      <tr class="tot"><td>Total</td>${tipos.map(t => `<td>${cuenta(regs,t)}</td>`).join("")}<td>${regs.length}</td></tr></table></div>`;
+  };
+  if(!todos.length){ box.innerHTML = `<div class="vacio">Sin actividades registradas en este rango.</div>`; return; }
+  box.innerHTML = `
+    <div class="kpis k4">
+      <div class="kpi"><b>${regs.length}</b><span>Actividades</span></div>
+      <div class="kpi"><b>${cuenta(regs,"INSPECCIÓN")}</b><span>Inspecciones</span></div>
+      <div class="kpi"><b>${cuenta(regs,"ENTREGA")}</b><span>Entregas</span></div>
+      <div class="kpi"><b>${cuenta(regs,"RETIRO")}</b><span>Retiros</span></div>
+    </div>
+    <div class="kpis k4" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi"><b>${cuenta(regs,"CLIENTE NO UBICADO")}</b><span>No ubicados</span></div>
+      <div class="kpi"><b>${cuenta(regs,NR)}</b><span>Entregas no realizadas</span></div>
+      <div class="kpi"><b>${cuenta(regs,RNR)}</b><span>Retiros no realizados</span></div>
+      <div class="kpi"><b>${mantes}</b><span>Mantenciones</span></div>
+      <div class="kpi"><b>${regs.filter(x => txt(x.COMBUSTIBLE) === "SI").length}</b><span>Cargas comb.</span></div>
+    </div>
+    ${tablaPor("TECNICO","Por técnico")}
+    ${tablaPor("ZONA","Por zona")}
+    <div class="bloque"><h3>Registros (${todos.length})${nAnul ? ` · ${nAnul} anulado${nAnul>1?"s":""} (no se cuentan)` : ""}</h3>
+      ${todos.map(x => { const a = act(x), u = urlPdf(x), an = esAnulado(x), co = txt(x.ESTADO).toUpperCase() === "CORREGIDO"; return `<div class="reg"${an ? ' style="opacity:.55"' : ""}><div class="t"><span${an ? ' style="text-decoration:line-through"' : ""}>SAP ${esc(x.N_SAP)} · ${fechaTxt(x.FECHA, true)}</span><span>${an ? '<span class="chip" style="background:#fde2e2;color:#a61b1b">anulado</span> ' : co ? '<span class="chip" style="background:#fff2cc;color:#7a5b00">corregido</span> ' : ""}<span class="chip ${TIPO[a]||""}">${esc(a.toLowerCase())}</span></span></div>
+        ${esc(x.PACIENTE)} · ${esc(x.ZONA)}<br>Técnico: ${esc(x.TECNICO)}${txt(x.MANTENCION) ? ` · ${esc(x.MANTENCION)}ª mantención` : ""}${u ? ` · <a href="${u}" target="_blank" rel="noopener">📄 PDF</a>` : ""}
+        ${txt(x.NOTA_ADMIN) ? `<div style="font-size:11px;color:var(--gris);white-space:pre-line;margin-top:4px">${esc(x.NOTA_ADMIN)}</div>` : ""}
+        ${an || !x.ID ? "" : `<div style="display:flex;gap:6px;margin-top:6px"><button class="btn sec" data-corr="${esc(x.ID)}" style="padding:6px 10px;font-size:12px">✏️ Corregir</button><button class="btn sec" data-anul="${esc(x.ID)}" style="padding:6px 10px;font-size:12px;color:#a61b1b">🚫 Anular</button></div>`}</div>`; }).join("")}
+    </div>`;
+}
+
+function pintarAlertas(){
+  const z = $("#admZona").value, box = $("#admAle");
+  const base = S.equipos.filter(e => !z || e.zona === z);
+  const activos = base.filter(conPaciente).map(e => ({e, m: estadoMant(e)}));
+  const atr = activos.filter(x => x.m.estado === "atrasada"), prox = activos.filter(x => x.m.estado === "proxima");
+  const sinHoro = activos.filter(x => usaHoras(x.e) && x.e.horometro === null);
+  const fallas = base.filter(e => disponible(e) && esFalla(e));
+  const cnu = base.filter(e => e.actividad === "CLIENTE NO UBICADO").sort((a,b) => (fechaDe(b.fechaReg)||0) - (fechaDe(a.fechaReg)||0));
+  const itemMant = ({e, m}) => `<div class="al">${ICONO_MANT[m.estado]} <b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}<br>${esc(e.paciente)} — ${esc(e.direccion)}, ${esc(e.comuna)}<br><small>${m.etiqueta}: ${esc(m.detalle)}</small></div>`;
+  const seccion = (titulo, n, clase, html, abierto) => `<details class="bloque"${abierto ? " open" : ""}><summary>${titulo}<span class="cnt ${clase}">${n}</span></summary>${n ? html : `<div class="vacio" style="padding:12px">Sin casos.</div>`}</details>`;
+  const ordenAtr = atr.sort((a,b) => (a.m.porAnio ? a.m.porAnio.dias : 0) - (b.m.porAnio ? b.m.porAnio.dias : 0));
+  box.innerHTML =
+    seccion("🔴 Mantenciones atrasadas", atr.length, "r", ordenAtr.map(itemMant).join(""), true) +
+    seccion("🟠 Mantenciones próximas", prox.length, "a", prox.map(itemMant).join(""), false) +
+    seccion("⚠️ Equipos disponibles retirados por falla", fallas.length, "r", fallas.map(e => `<div class="al"><b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}<br><small>${esc(String(e.observaciones))}</small></div>`).join(""), false) +
+    seccion("📍 Clientes no ubicados (última visita)", cnu.length, "a", cnu.map(e => `<div class="al"><b>SAP ${esc(e.sap)}</b> · ${esc(e.zona)} · ${fechaTxt(e.fechaReg)}<br>${esc(e.paciente)} — ${esc(e.direccion)}, ${esc(e.comuna)}<br><small>Técnico: ${esc(e.tecnico)} · Tel: ${telLink(e.tel1) || "—"}</small></div>`).join(""), false) +
+    seccion("⏱️ Krafter / Hyundai sin lectura de horómetro", sinHoro.length, "", sinHoro.map(({e}) => `<div class="al"><b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}<br>${esc(e.paciente)}</div>`).join(""), false);
+}
+$("#admZona").addEventListener("change", pintarAlertas);
+
+/* ---------- EXPORTAR PDF cruzando con Excel STAR ---------- */
+const EXP = {star:null, plan:null, corriendo:false};
+const BASE_DOCS = "/Documentos compartidos/AppTerrenoED";
+const soloDig = v => txt(v).replace(/\D/g, "").replace(/^0+/, "");
+const rutClave = (cuerpo, dv) => `${soloDig(cuerpo)}-${txt(dv).toUpperCase()}`;
+function rutClaveDe(rut){ const r = txt(rut).replace(/[.\s]/g, "").toUpperCase(); const m = r.match(/^0*(\d+)-?([\dK])$/); return m ? `${m[1]}-${m[2]}` : r; }
+function cargarScript(src){ return new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => mal(new Error("No se pudo cargar el lector de Excel")); document.head.appendChild(s); }); }
+async function leerStar(file){
+  if(!window.XLSX) await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js");
+  const wb = XLSX.read(await file.arrayBuffer(), {type:"array"});
+  const hoja = wb.Sheets["PROPUESTA_CARPETAS"];
+  if(!hoja) throw new Error("El Excel no tiene la hoja PROPUESTA_CARPETAS");
+  const filas = XLSX.utils.sheet_to_json(hoja, {header:1, defval:""});
+  const cab = filas[0].map(c => txt(c).toUpperCase());
+  const col = (nombre, def) => { const i = cab.indexOf(nombre); return i >= 0 ? i : def; };
+  const cP = col("PRODUCT_ID", 1), cR = col("RUT_ELECTRODEPENDIENTE", 3), cD = col("DV_RUT_ELECTRODEPENDIENTE", 4), cN = col("NOMBRE_CARPETA", 5);
+  const mapa = new Map();
+  filas.slice(1).forEach(f => { const n = txt(f[cN]), p = soloDig(f[cP]); if(n && p && txt(f[cR])) mapa.set(p + "|" + rutClave(f[cR], f[cD]), n); });
+  return mapa;
+}
+$("#expStar").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; EXP.star = null; $("#expRes").innerHTML = "";
+  if(!f){ $("#expStarInfo").textContent = ""; return; }
+  $("#expStarInfo").textContent = "Leyendo Excel…";
+  try{ EXP.star = await leerStar(f); $("#expStarInfo").textContent = `✅ ${f.name} · ${EXP.star.size} carpetas propuestas`; }
+  catch(e){ $("#expStarInfo").textContent = "❌ " + e.message; }
+});
+function diaRegistro(x){ return txt(x.FECHA_LOCAL).slice(0,10) || isoDia(new Date(x.FECHA)); }
+$("#expRevisar").onclick = async () => {
+  if(EXP.corriendo) return;
+  const d1 = $("#expDesde").value, d2 = $("#expHasta").value, box = $("#expRes");
+  if(!d1 || !d2 || d2 < d1) return toast("Revisa el rango de fechas");
+  if(!EXP.star) return toast("Sube primero el Excel STAR");
+  box.innerHTML = `<div class="vacio">Buscando registros…</div>`;
+  try{
+    const r = await api("registros", {desde: new Date(d1+"T00:00:00").toISOString(), hasta: new Date(d2+"T23:59:59").toISOString()});
+    const regs = (r.registros || r.value || []).filter(x => txt(x.ARCHIVO) && txt(x.ZONA) && !esAnulado(x));
+    const ahora = new Date(), hhmm = `${String(ahora.getHours()).padStart(2,"0")}${String(ahora.getMinutes()).padStart(2,"0")}`;
+    const destino = `${BASE_DOCS}/EXPORTACIONES/${d1}_a_${d2}_${isoDia(ahora).replace(/-/g,"")}-${hhmm}`;
+    const ok = [], sin = [];
+    regs.forEach(x => {
+      const carpeta = EXP.star.get(soloDig(x.PRODUCTO) + "|" + rutClaveDe(x.RUT_PACIENTE));
+      const it = {x, carpeta, origen: `${BASE_DOCS}/PDF/${txt(x.ZONA)}/${diaRegistro(x)}/${txt(x.ARCHIVO)}.pdf`, nombre: txt(x.ARCHIVO) + ".pdf"};
+      (carpeta ? ok : sin).push(it);
+    });
+    EXP.plan = {destino, ok, sin};
+    pintarPlan();
+  }catch(e){ box.innerHTML = `<div class="vacio">No se pudo cargar los registros.<br>${esc(e.message)}</div>`; }
+};
+function pintarPlan(){
+  const {destino, ok, sin} = EXP.plan, incl = $("#expSin").checked;
+  const nCarp = new Set(ok.map(i => i.carpeta)).size, total = ok.length + (incl ? sin.length : 0);
+  const fila = i => `<div class="reg"><b>${esc(i.nombre)}</b><br>${esc(i.x.PACIENTE || "—")} · ${esc(i.x.ACTIVIDAD)} · ${fechaTxt(i.x.FECHA)}${i.carpeta ? `<br>📁 ${esc(i.carpeta)}` : ""}</div>`;
+  $("#expRes").innerHTML = `
+    <div class="kpis"><div class="kpi"><b>${ok.length}</b><span>PDF con carpeta</span></div><div class="kpi"><b>${nCarp}</b><span>Carpetas</span></div><div class="kpi"><b>${sin.length}</b><span>Sin coincidencia</span></div></div>
+    <div class="bloque"><h3>Destino</h3><div style="font-size:13px;word-break:break-all">${esc(destino.replace(BASE_DOCS + "/", "AppTerrenoED/"))}</div>
+      <button class="btn pri" id="expGo" style="width:100%;margin-top:12px"${total ? "" : " disabled"}>Copiar ${total} PDF</button>
+      <div id="expProg"></div></div>
+    <details class="bloque"><summary>Con carpeta STAR<span class="cnt">${ok.length}</span></summary>${ok.map(fila).join("") || `<div class="vacio" style="padding:12px">Sin casos.</div>`}</details>
+    <details class="bloque"${sin.length ? " open" : ""}><summary>Sin coincidencia (Producto + RUT)<span class="cnt a">${sin.length}</span></summary>${sin.map(i => fila(i) + "").join("") || `<div class="vacio" style="padding:12px">Sin casos.</div>`}</details>`;
+  $("#expGo").onclick = copiarPlan;
+}
+$("#expSin").addEventListener("change", () => { if(EXP.plan && !EXP.corriendo) pintarPlan(); });
+async function copiarPlan(){
+  const {destino, ok, sin} = EXP.plan, incl = $("#expSin").checked;
+  const items = ok.map(i => ({...i, dest: `${destino}/${i.carpeta}`})).concat(incl ? sin.map(i => ({...i, dest: `${destino}/_SIN_CARPETA_STAR`})) : []);
+  EXP.corriendo = true; $("#expGo").disabled = true; $("#expRevisar").disabled = true;
+  const prog = $("#expProg"), errores = []; let hechos = 0, idx = 0; const t0 = Date.now();
+  const pinta = () => { const pct = Math.round(hechos / items.length * 100), seg = hechos ? Math.round((Date.now()-t0)/hechos * (items.length-hechos)/1000) : null;
+    prog.innerHTML = `<div style="margin-top:12px;font-size:13px"><b>${pct}%</b> · ${hechos} de ${items.length}${seg !== null && hechos < items.length ? ` · quedan ~${seg < 60 ? seg + " s" : Math.ceil(seg/60) + " min"}` : ""}${errores.length ? ` · <span style="color:#c0392b">${errores.length} con error</span>` : ""}</div><div style="height:8px;background:var(--borde);border-radius:4px;margin-top:6px"><div style="height:8px;width:${pct}%;background:var(--verde,#2e9e5b);border-radius:4px"></div></div>`; };
+  pinta();
+  const trabajador = async () => {
+    while(idx < items.length){
+      const it = items[idx++];
+      let bien = false;
+      for(let intento = 0; intento < 2 && !bien; intento++){
+        try{ const r = await api("exportar", {origen: it.origen, carpeta: it.dest, nombre: it.nombre}); bien = !r || r.ok !== false; }catch(e){}
+      }
+      if(!bien) errores.push(it);
+      hechos++; pinta();
+    }
+  };
+  await Promise.all([trabajador(), trabajador(), trabajador(), trabajador()]);
+  EXP.corriendo = false; $("#expRevisar").disabled = false;
+  const url = "https://chilquintacl.sharepoint.com/sites/EDFGR" + encodeURI(destino);
+  prog.insertAdjacentHTML("beforeend", `<div style="margin-top:12px;font-size:13px">✅ Copiados ${items.length - errores.length} de ${items.length}. <a href="${url}" target="_blank" rel="noopener">📁 Abrir carpeta</a></div>` +
+    (errores.length ? `<div style="margin-top:8px;font-size:12px;color:#c0392b">No se pudieron copiar (puede que el PDF no exista):<br>${errores.map(i => esc(i.nombre)).join("<br>")}</div>` : ""));
+}
+
+/* ---------- CORREGIR / ANULAR REGISTROS ---------- */
+$("#admAct").addEventListener("click", ev => {
+  const bc = ev.target.closest("[data-corr]"), ba = ev.target.closest("[data-anul]");
+  const x = ADM.regs.find(r => String(r.ID) === (bc || ba || {}).dataset?.[bc ? "corr" : "anul"]);
+  if(!x) return;
+  bc ? abrirCorreccion(x) : abrirAnulacion(x);
+});
+const CORR_CAMPOS = [
+  {k:"TECNICO", t:"Técnico", tipo:"tec"},
+  {k:"PERSONA_ATIENDE", t:"Persona que atiende"},
+  {k:"RUT_ATIENDE", t:"RUT persona que atiende"},
+  {k:"MOTIVO_RETIRO", t:"Motivo", tipo:"motivo", si: x => ["RETIRO", NR, RNR].includes(txt(x.ACTIVIDAD).toUpperCase())},
+  {k:"HOROMETRO", t:"Horómetro (h)", si: x => txt(x.ACTIVIDAD).toUpperCase() === "INSPECCIÓN"},
+  {k:"COMENTARIOS", t:"Comentarios", tipo:"area"}
+];
+function quienCorrige(){ return S.tecnico || ""; }
+function abrirCorreccion(x){
+  const a = txt(x.ACTIVIDAD).toUpperCase();
+  const campos = CORR_CAMPOS.filter(c => !c.si || c.si(x));
+  const inp = c => {
+    const v = txt(x[c.k]);
+    if(c.tipo === "tec"){ const ops = CONFIG.TECNICOS.includes(v) || !v ? CONFIG.TECNICOS : [v, ...CONFIG.TECNICOS]; return `<select data-f="${c.k}">${ops.map(o => `<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`; }
+    if(c.tipo === "motivo"){ const base = a === NR ? CONFIG.MOTIVOS_NO_ENTREGA : a === RNR ? CONFIG.MOTIVOS_RETIRO_NR : CONFIG.MOTIVOS_RETIRO; const ops = base.includes(v) || !v ? base : [v, ...base]; return `<select data-f="${c.k}">${ops.map(o => `<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select>`; }
+    if(c.tipo === "area") return `<textarea data-f="${c.k}">${esc(v)}</textarea>`;
+    return `<input data-f="${c.k}" value="${esc(v)}"${c.k==="HOROMETRO" ? ' inputmode="decimal"' : ""}>`;
+  };
+  abrirModal(`<h2>✏️ Corregir registro</h2>
+    <div style="font-size:13px;color:var(--gris);margin-bottom:10px">${esc(a)} · SAP ${esc(x.N_SAP)} · ${fechaTxt(x.FECHA, true)}<br>${esc(x.PACIENTE || "")}</div>
+    ${campos.map(c => `<div class="campo"><label>${c.t}</label>${inp(c)}</div>`).join("")}
+    <div class="campo"><label>Motivo de la corrección <span class="req">*</span></label><input id="cMotivo" placeholder="Ej: técnico mal seleccionado"></div>
+    <div class="campo"><label>Corregido por <span class="req">*</span></label><input id="cQuien" value="${esc(quienCorrige())}"></div>
+    <div style="font-size:12px;color:var(--gris);margin-bottom:10px">Se agregará una <b>hoja de corrección</b> al inicio del PDF (el original y sus fotos se mantienen). El Excel no se modifica.</div>
+    <div id="cEstado" style="font-size:13px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="cGo" style="flex:1">Guardar corrección</button></div>`);
+  $$("#hoja .campo select, #hoja .campo input, #hoja .campo textarea").forEach(e => Object.assign(e.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+  $("#cGo").onclick = async () => {
+    const cambios = [];
+    $$("#hoja [data-f]").forEach(e => { const k = e.dataset.f, antes = txt(x[k]), ahora = k === "HOROMETRO" ? txt(e.value).replace(/,/g, ".") : txt(e.value); if(antes !== ahora) cambios.push({k, t: CORR_CAMPOS.find(c => c.k === k).t, antes, ahora}); });
+    const motivo = txt($("#cMotivo").value), quien = txt($("#cQuien").value);
+    if(!cambios.length) return toast("No hay cambios");
+    const h = cambios.find(c => c.k === "HOROMETRO"); if(h && h.ahora && !/^\d+(\.\d+)?$/.test(h.ahora)) return toast("Horómetro no válido");
+    if(!motivo || !quien) return toast("Indica el motivo y quién corrige");
+    await enviarAjuste(x, "CORREGIDO", cambios, motivo, quien);
+  };
+}
+function abrirAnulacion(x){
+  abrirModal(`<h2>🚫 Anular registro</h2>
+    <div style="font-size:13px;color:var(--gris);margin-bottom:10px">${esc(txt(x.ACTIVIDAD))} · SAP ${esc(x.N_SAP)} · ${fechaTxt(x.FECHA, true)}<br>${esc(x.PACIENTE || "")} · Técnico: ${esc(x.TECNICO)}</div>
+    <div class="campo"><label>Motivo de la anulación <span class="req">*</span></label><textarea id="cMotivo" placeholder="Ej: registro duplicado"></textarea></div>
+    <div class="campo"><label>Anulado por <span class="req">*</span></label><input id="cQuien" value="${esc(quienCorrige())}"></div>
+    <div style="font-size:12px;color:var(--gris);margin-bottom:10px">El registro queda en la lista marcado como <b>ANULADO</b>: no se cuenta en reportes ni se exporta. Su PDF recibe una hoja "REGISTRO ANULADO" al inicio. <b>El Excel no se modifica</b>: si cambió datos del equipo, corrígelos aparte.</div>
+    <div id="cEstado" style="font-size:13px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="cGo" style="flex:1;background:#a61b1b">Anular</button></div>`);
+  $$("#hoja .campo input, #hoja .campo textarea").forEach(e => Object.assign(e.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+  $("#cGo").onclick = async () => {
+    const motivo = txt($("#cMotivo").value), quien = txt($("#cQuien").value);
+    if(!motivo || !quien) return toast("Indica el motivo y quién anula");
+    await enviarAjuste(x, "ANULADO", [], motivo, quien);
+  };
+}
+async function leerPdfOriginal(origen){
+  if(DEMO) return null;
+  const r = await fetch(CONFIG.API_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({accion:"leer_pdf", origen})});
+  if(!r.ok) return null;
+  const ct = r.headers.get("content-type") || "";
+  let u8;
+  if(ct.includes("json")){ const j = await r.json(); const b = j.$content || j.base64; if(!b) return null; u8 = Uint8Array.from(atob(b), c => c.charCodeAt(0)); }
+  else u8 = new Uint8Array(await r.arrayBuffer());
+  return (u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46) ? u8 : null; // "%PDF"
+}
+function hojaAjuste(x, estado, cambios, motivo, quien, cuando){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"pt", format:"a4"}), W = 595.28, M = 38;
+  try{ doc.addImage(LOGO, "PNG", M, 22, 197, 57); }catch(e){}
+  doc.setFont("helvetica","bold"); doc.setFontSize(17); doc.setTextColor(estado === "ANULADO" ? 166 : 30, estado === "ANULADO" ? 27 : 30, estado === "ANULADO" ? 27 : 30);
+  doc.text(estado === "ANULADO" ? "REGISTRO ANULADO" : "HOJA DE CORRECCIÓN", W/2, 115, {align:"center"});
+  doc.setTextColor(30); doc.setFont("helvetica","normal"); doc.setFontSize(10);
+  doc.text(estado === "ANULADO" ? "Este registro fue anulado por administración. Se adjunta el documento original a continuación." : "Los datos de este registro fueron corregidos por administración. Se adjunta el documento original a continuación.", W/2, 135, {align:"center", maxWidth: W - 2*M});
+  const c1 = 150, c2 = W - 2*M - c1;
+  const fila = (k, v, y, neg) => { const l = doc.splitTextToSize(String(v ?? ""), c2 - 8), h = Math.max(19, l.length*12 + 7); doc.setDrawColor(60); doc.rect(M, y, c1, h); doc.rect(M+c1, y, c2, h); doc.setFont("helvetica", neg ? "bold" : "normal"); doc.text(k, M+4, y+13); doc.setFont("helvetica","normal"); doc.text(l, M+c1+4, y+13); return y + h; };
+  let y = 165;
+  doc.setFont("helvetica","bold"); doc.text("Registro original.", M, y); y += 12;
+  [["ACTIVIDAD", x.ACTIVIDAD],["SAP", x.N_SAP],["PRODUCTO", x.PRODUCTO],["PACIENTE", x.PACIENTE],["ZONA", x.ZONA],["FECHA REGISTRO", fechaTxt(x.FECHA, true)],["TÉCNICO ORIGINAL", x.TECNICO]].forEach(([k,v]) => y = fila(k, v, y));
+  y += 22;
+  if(cambios.length){
+    doc.setFont("helvetica","bold"); doc.text("Campos corregidos.", M, y); y += 12;
+    cambios.forEach(c => { y = fila(c.t.toUpperCase(), `Antes: ${c.antes || "(vacío)"}\nAhora: ${c.ahora || "(vacío)"}`, y); });
+    y += 22;
+  }
+  doc.setFont("helvetica","bold"); doc.text(estado === "ANULADO" ? "Anulación." : "Corrección.", M, y); y += 12;
+  y = fila("MOTIVO", motivo, y); y = fila(estado === "ANULADO" ? "ANULADO POR" : "CORREGIDO POR", quien, y); y = fila("FECHA", fechaTxt(cuando.toISOString(), true), y);
+  return doc.output("arraybuffer");
+}
+async function unirPdfs(hoja, original){
+  if(!window.PDFLib) await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js");
+  const { PDFDocument } = window.PDFLib;
+  const out = await PDFDocument.load(hoja);
+  if(original){
+    const src = await PDFDocument.load(original, {ignoreEncryption:true});
+    (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
+  }
+  return out.saveAsBase64();
+}
+async function enviarAjuste(x, estado, cambios, motivo, quien){
+  const btn = $("#cGo"), est = $("#cEstado"); btn.disabled = true;
+  try{
+    const cuando = new Date(), carpeta = `${BASE_DOCS}/PDF/${txt(x.ZONA)}/${diaRegistro(x)}`, nombre = txt(x.ARCHIVO) + ".pdf";
+    let original = null, aviso = "";
+    if(txt(x.ARCHIVO) && txt(x.ZONA)){
+      est.textContent = "Leyendo PDF original…";
+      try{ original = await leerPdfOriginal(`${carpeta}/${nombre}`); }catch(e){}
+      if(!original && !DEMO) aviso = " (no se encontró el PDF original: se guardó solo la hoja)";
+    }
+    est.textContent = "Generando PDF…";
+    const pdf64 = await unirPdfs(hojaAjuste(x, estado, cambios, motivo, quien, cuando), original);
+    const linea = `[${fechaTxt(cuando.toISOString(), true)}] ${estado === "ANULADO" ? "ANULADO" : "CORREGIDO"} por ${quien}: ${motivo}` + (cambios.length ? " — " + cambios.map(c => `${c.t}: "${c.antes}" → "${c.ahora}"`).join("; ") : "");
+    const campos = {ESTADO: estado, NOTA_ADMIN: (txt(x.NOTA_ADMIN) ? txt(x.NOTA_ADMIN) + "\n" : "") + linea};
+    cambios.forEach(c => campos[c.k] = c.ahora);
+    est.textContent = "Guardando…";
+    const r = await api("corregir", {itemId: String(x.ID), campos, carpeta: txt(x.ARCHIVO) ? carpeta : "", pdf: txt(x.ARCHIVO) ? {nombre, base64: pdf64} : null});
+    if(r && r.ok === false) throw new Error("el flujo respondió error");
+    Object.assign(x, campos);
+    cerrarModal(); pintarActividad(ADM.regs); toast((estado === "ANULADO" ? "Registro anulado" : "Corrección guardada") + aviso);
+  }catch(e){ est.textContent = "❌ No se pudo guardar: " + e.message; btn.disabled = false; }
+}
+
+/* ---------- EQUIPOS: corregir datos en Excel y liberar ---------- */
+const EQ_CAMPOS = [
+  {col:"ZONA", k:"zona", t:"Zona", tipo:"zona"},
+  {col:"COMUNA", k:"comuna", t:"Comuna", tipo:"comuna"},
+  {col:"NOMBRE_PACIENTE", k:"paciente", t:"Nombre paciente"},
+  {col:"RUT_PACIENTE", k:"rutPac", t:"RUT paciente"},
+  {col:"PRODUCTO", k:"producto", t:"N° producto"},
+  {col:"DIRECCION", k:"direccion", t:"Dirección"},
+  {col:"N°_TELEFONO 1", k:"tel1", t:"Teléfono 1"},
+  {col:"N°_TELEFONO 2", k:"tel2", t:"Teléfono 2"},
+  {col:"HOROMETRO", k:"horometro", t:"Horómetro (h)", si: usaHoras}
+];
+let tEq;
+$("#equQ").addEventListener("input", () => { clearTimeout(tEq); tEq = setTimeout(buscarEquiposAdm, 300); });
+function buscarEquiposAdm(){
+  const q = norm($("#equQ").value), box = $("#equBox");
+  if(!q){ box.innerHTML = `<div class="vacio">Busca un equipo para corregir sus datos o liberarlo.</div>`; return; }
+  const res = S.equipos.filter(e => [e.sap, e.producto, e.rutPac, e.paciente, e.serie].some(v => norm(v).includes(q))).slice(0, 30);
+  box.innerHTML = res.length ? res.map(e => `<div class="reg" data-eq="${esc(e.sap)}" style="cursor:pointer"><div class="t"><span><b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}</span><span class="chip">${esc(e.actividad.toLowerCase() || "—")}</span></div>
+    ${disponible(e) ? `<i>Disponible para entrega</i>` : `${esc(e.paciente || "—")} · Prod. ${esc(e.producto || "—")}<br>${esc(e.direccion)}${e.comuna ? ", " + esc(e.comuna) : ""}`}</div>`).join("")
+    : `<div class="vacio">Sin resultados.</div>`;
+}
+$("#equBox").addEventListener("click", ev => { const d = ev.target.closest("[data-eq]"); if(d) abrirEdicionEquipo(S.equipos.find(e => e.sap === d.dataset.eq)); });
+function abrirEdicionEquipo(e){
+  if(!e) return;
+  const campos = EQ_CAMPOS.filter(c => !c.si || c.si(e)), val = c => c.k === "horometro" ? (e.horometro ?? "") : e[c.k];
+  const opsComuna = z => { const l = CONFIG.COMUNAS[z] || []; return (e.comuna && !l.includes(e.comuna) ? [e.comuna, ...l] : l); };
+  const inp = c => c.tipo === "zona" ? `<select data-col="ZONA">${CONFIG.ZONAS.map(z => `<option${z===e.zona?" selected":""}>${z}</option>`).join("")}</select>`
+    : c.tipo === "comuna" ? `<select data-col="COMUNA"><option value="">—</option>${opsComuna(e.zona).map(o => `<option${o===e.comuna?" selected":""}>${esc(o)}</option>`).join("")}</select>`
+    : `<input data-col="${c.col}" value="${esc(val(c))}">`;
+  abrirModal(`<h2>🛠️ Equipo SAP ${esc(e.sap)}</h2>
+    <div style="font-size:13px;color:var(--gris);margin-bottom:10px">${esc(e.tipo)} · Serie ${esc(e.serie)}<br>Última actividad: ${esc(e.actividad || "—")}${e.fechaReg ? " · " + fechaTxt(e.fechaReg) : ""}</div>
+    ${disponible(e) ? `<div class="aviso" style="margin-bottom:10px">Este equipo ya está disponible para entrega.</div>` : ""}
+    ${campos.map(c => `<div class="campo"><label>${c.t}</label>${inp(c)}</div>`).join("")}
+    <div style="font-size:12px;color:var(--gris);margin-bottom:10px">Los cambios se escriben directo en el Excel DATA_ELECTRO.</div>
+    <div id="eEstado" style="font-size:13px;margin-bottom:8px"></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="eGuardar" style="flex:1">Guardar cambios</button></div>
+    ${disponible(e) ? "" : `<button class="btn sec" id="eLiberar" style="width:100%;color:#a61b1b">🔓 Liberar equipo (dejar disponible para entrega)</button>`}`);
+  $$("#hoja .campo select, #hoja .campo input").forEach(x => Object.assign(x.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+  $('#hoja [data-col="ZONA"]').onchange = ev => { $('#hoja [data-col="COMUNA"]').innerHTML = `<option value="">—</option>` + (CONFIG.COMUNAS[ev.target.value] || []).map(o => `<option>${esc(o)}</option>`).join(""); };
+  $("#eGuardar").onclick = async () => {
+    const valores = {}, viejo = {ZONA:e.zona, COMUNA:e.comuna};
+    $$("#hoja [data-col]").forEach(x => { const col = x.dataset.col, c = EQ_CAMPOS.find(c => c.col === col), antes = col in viejo ? viejo[col] : txt(val(c)), ahora = txt(x.value);
+      if(antes !== ahora) valores[col] = col === "HOROMETRO" ? ahora.replace(",", ".") : ahora; });
+    if(!Object.keys(valores).length) return toast("No hay cambios");
+    if(valores.RUT_PACIENTE && !rutValido(valores.RUT_PACIENTE)) return toast("RUT paciente no válido");
+    if("HOROMETRO" in valores && valores.HOROMETRO && !/^\d+(\.\d+)?$/.test(valores.HOROMETRO)) return toast("Horómetro no válido");
+    await enviarEdicionEquipo(e, {N_SAP: e.sap, valores}, "Datos del equipo actualizados ✔");
+  };
+  if($("#eLiberar")) $("#eLiberar").onclick = () => {
+    abrirModal(`<h2>🔓 Liberar SAP ${esc(e.sap)}</h2>
+      <div style="font-size:13px;margin-bottom:10px">Se borrarán del Excel los datos del paciente <b>${esc(e.paciente || "—")}</b> y el equipo quedará como <b>RETIRO</b> (disponible para entrega). No genera PDF ni correo.</div>
+      <div class="campo"><label>Motivo <span class="req">*</span></label><input id="lMotivo" placeholder="Ej: retiro realizado fuera de la app"></div>
+      <div class="campo"><label>Liberado por <span class="req">*</span></label><input id="lQuien" value="${esc(quienCorrige())}"></div>
+      <div id="eEstado" style="font-size:13px;margin-bottom:8px"></div>
+      <div style="display:flex;gap:8px"><button class="btn sec" data-cerrar style="flex:1">Cancelar</button><button class="btn pri" id="eGo" style="flex:1;background:#a61b1b">Liberar</button></div>`);
+    $$("#hoja .campo input").forEach(x => Object.assign(x.style, {width:"100%", padding:"10px", border:"1px solid var(--borde)", borderRadius:"8px", font:"inherit"}));
+    $("#eGo").onclick = async () => {
+      const m = txt($("#lMotivo").value), q = txt($("#lQuien").value);
+      if(!m || !q) return toast("Indica el motivo y quién libera");
+      await enviarEdicionEquipo(e, {N_SAP: e.sap, liberar: true, nota: `LIBERADO POR ADMIN ${ddmmyyyy(new Date())} ${q.toUpperCase()}: ${m.toUpperCase()}`}, "Equipo liberado ✔", "#eGo");
+    };
+  };
+}
+async function enviarEdicionEquipo(e, campos, ok, sel="#eGuardar"){
+  const b = $(sel), est = $("#eEstado"); b.disabled = true; est.textContent = "Guardando en Excel…";
+  try{
+    const r = await api("editar_equipo", {campos});
+    if(r && r.ok === false) throw new Error("el flujo respondió error");
+    cerrarModal(); toast(ok);
+    await cargarEquipos(true); buscarEquiposAdm(); pintarAlertas();
+  }catch(err){ est.textContent = "❌ No se pudo guardar: " + err.message; b.disabled = false; }
+}
+
+/* ---------- LISTAS EDITABLES (config_ed_app.json en SharePoint) ---------- */
+const LISTAS = [
+  {k:"TECNICOS", t:"Técnicos", may:false},
+  {k:"MOTIVOS_RETIRO", t:"Motivos de retiro", may:true},
+  {k:"MOTIVOS_NO_ENTREGA", t:"Motivos de entrega no realizada", may:true},
+  {k:"MOTIVOS_RETIRO_NR", t:"Motivos de retiro no realizado", may:true},
+  {k:"COMUNAS", t:"Comunas por zona", may:true, zonas:true}
+];
+/* La respuesta puede venir como objeto, como texto JSON o como archivo {$content: base64} */
+function leerConfigResp(r){
+  try{
+    if(typeof r === "string") r = JSON.parse(r);
+    if(r && r.$content){ const bin = atob(r.$content), u8 = Uint8Array.from(bin, c => c.charCodeAt(0)); r = JSON.parse(new TextDecoder().decode(u8)); }
+  }catch(e){ return null; }
+  return (r && typeof r === "object") ? r : null;
+}
+function listaValida(a){ return Array.isArray(a) && a.length && a.every(x => typeof x === "string" && x.trim()); }
+function aplicarConfig(c){
+  if(!c) return false; let ok = false;
+  LISTAS.forEach(L => {
+    if(L.zonas){
+      if(c.COMUNAS && typeof c.COMUNAS === "object") CONFIG.ZONAS.forEach(z => { if(listaValida(c.COMUNAS[z])){ CONFIG.COMUNAS[z] = c.COMUNAS[z].slice(); ok = true; } });
+    } else if(listaValida(c[L.k])){ CONFIG[L.k] = c[L.k].slice(); ok = true; }
+  });
+  if(Array.isArray(c.SOLICITUDES)){ CONFIG.SOLICITUDES = c.SOLICITUDES; ok = true; }
+  if(c.actualizado) CONFIG._ACTUALIZADO = c.actualizado;
+  return ok;
+}
+function configActual(){
+  return {version:1, actualizado:new Date().toISOString(), TECNICOS:CONFIG.TECNICOS.slice(), MOTIVOS_RETIRO:CONFIG.MOTIVOS_RETIRO.slice(),
+    MOTIVOS_NO_ENTREGA:CONFIG.MOTIVOS_NO_ENTREGA.slice(), MOTIVOS_RETIRO_NR:CONFIG.MOTIVOS_RETIRO_NR.slice(), SOLICITUDES:CONFIG.SOLICITUDES.slice(), COMUNAS:Object.fromEntries(CONFIG.ZONAS.map(z => [z, (CONFIG.COMUNAS[z]||[]).slice()]))};
+}
+async function cargarConfig(){
+  try{ aplicarConfig(JSON.parse(localStorage.getItem("ed_config") || "null")); }catch(e){}
+  try{
+    const c = leerConfigResp(await api("config"));
+    if(aplicarConfig(c)){ try{ localStorage.setItem("ed_config", JSON.stringify(c)); }catch(e){} actualizarInicio(); }
+  }catch(e){ /* sin conexión o archivo aún no creado: se usan las listas guardadas o las de fábrica */ }
+}
+
+const LIS = {borr:null, zona:CONFIG.ZONAS[0], sucio:false};
+async function abrirListas(){
+  $("#lisEstado").textContent = "Leyendo listas actuales…";
+  try{ const c = leerConfigResp(await api("config")); if(aplicarConfig(c)) try{ localStorage.setItem("ed_config", JSON.stringify(c)); }catch(e){} }catch(e){}
+  LIS.borr = configActual(); LIS.sucio = false; pintarListas();
+}
+function pintarListas(){
+  const B = LIS.borr;
+  const editor = (L, arr) => `<div class="bloque"><h3>${L.t}${L.zonas ? "" : ` (${arr.length})`}</h3>
+    ${L.zonas ? `<select id="lisZona" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--borde);border-radius:8px">${CONFIG.ZONAS.map(z => `<option${z===LIS.zona?" selected":""}>${z}</option>`).join("")}</select>` : ""}
+    ${arr.map((v,i) => `<div class="lisit" style="display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--borde);font-size:13px">
+      <span style="flex:1">${esc(v)}</span>
+      <button data-k="${L.k}" data-i="${i}" data-op="up"${i ? "" : " disabled"} title="Subir">↑</button>
+      <button data-k="${L.k}" data-i="${i}" data-op="down"${i < arr.length-1 ? "" : " disabled"} title="Bajar">↓</button>
+      <button data-k="${L.k}" data-i="${i}" data-op="del" title="Quitar" style="color:#c0392b">✕</button></div>`).join("")}
+    <div style="display:flex;gap:6px;margin-top:8px"><input data-nuevo="${L.k}" placeholder="Agregar…" style="flex:1;padding:9px;border:1px solid var(--borde);border-radius:8px"><button data-k="${L.k}" data-op="add" class="btn sec" style="padding:8px 14px">Agregar</button></div></div>`;
+  $("#lisBox").innerHTML = LISTAS.map(L => editor(L, L.zonas ? B.COMUNAS[LIS.zona] : B[L.k])).join("");
+  $$("#lisBox .lisit button").forEach(b => Object.assign(b.style, {border:"1px solid var(--borde)", background:"#fff", borderRadius:"6px", padding:"4px 9px", cursor:"pointer"}));
+  $("#lisEstado").textContent = LIS.sucio ? "⚠️ Hay cambios sin guardar." : (CONFIG._ACTUALIZADO ? `Última actualización: ${fechaTxt(CONFIG._ACTUALIZADO, true)}` : "Usando las listas de fábrica (aún no se ha guardado ninguna versión).");
+  $("#lisGuardar").disabled = !LIS.sucio;
+}
+$("#lisBox").addEventListener("change", ev => { if(ev.target.id === "lisZona"){ LIS.zona = ev.target.value; pintarListas(); } });
+$("#lisBox").addEventListener("keydown", ev => { if(ev.key === "Enter" && ev.target.dataset.nuevo){ ev.preventDefault(); ev.target.nextElementSibling.click(); } });
+$("#lisBox").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-op]"); if(!b) return;
+  const L = LISTAS.find(x => x.k === b.dataset.k), arr = L.zonas ? LIS.borr.COMUNAS[LIS.zona] : LIS.borr[L.k], i = +b.dataset.i;
+  if(b.dataset.op === "add"){
+    const inp = $(`#lisBox input[data-nuevo="${L.k}"]`); let v = inp.value.trim().replace(/\s+/g, " ");
+    if(L.may) v = v.toUpperCase();
+    if(!v) return;
+    if(arr.some(x => norm(x) === norm(v))) return toast("Ya está en la lista");
+    arr.push(v);
+  }
+  if(b.dataset.op === "del"){
+    if(arr.length <= 1) return toast("La lista no puede quedar vacía");
+    if(!confirmar(`¿Quitar "${arr[i]}"?`)) return;
+    arr.splice(i, 1);
+  }
+  if(b.dataset.op === "up" && i > 0) [arr[i-1], arr[i]] = [arr[i], arr[i-1]];
+  if(b.dataset.op === "down" && i < arr.length-1) [arr[i+1], arr[i]] = [arr[i], arr[i+1]];
+  LIS.sucio = true; pintarListas();
+});
+function confirmar(msg){ return window.confirm(msg); }
+$("#lisGuardar").onclick = async () => {
+  const c = LIS.borr; c.actualizado = new Date().toISOString();
+  $("#lisGuardar").disabled = true; $("#lisEstado").textContent = "Guardando…";
+  try{
+    await guardarConfigParcial(Object.fromEntries(["TECNICOS","MOTIVOS_RETIRO","MOTIVOS_NO_ENTREGA","MOTIVOS_RETIRO_NR","COMUNAS"].map(k => [k, c[k]])));
+    LIS.borr = configActual(); LIS.borr.actualizado = c.actualizado; LIS.sucio = false; CONFIG._ACTUALIZADO = c.actualizado;
+    pintarListas(); actualizarInicio(); toast("Listas guardadas ✔");
+  }catch(e){ $("#lisEstado").textContent = "❌ No se pudo guardar: " + e.message; $("#lisGuardar").disabled = false; }
+};
 
 /* ---------- arranque ---------- */
 (function init(){
   $("#bnDemo").classList.toggle("demo", DEMO);
-  // Tocar el aviso de modo demo permite ingresar la dirección de conexión
-  $("#bnDemo").addEventListener("click", () => { if(pedirUrl()) location.reload(); });
   $("#hdrLogo").src = LOGO;
-  CONFIG.ZONAS.forEach(z => $("#fZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`));
+  CONFIG.ZONAS.forEach(z => { $("#fZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); $("#pvZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); $("#admZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); });
   $("#iMotivo").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.MOTIVOS_RETIRO.map(m => `<option>${m}</option>`).join("");
+  $("#iZona").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.ZONAS.map(z => `<option>${z}</option>`).join("");
   $("#iLitros").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.LITROS.map(l => `<option>${l}</option>`).join("");
   history.replaceState({}, "");
   actualizarInicio();
+  cargarConfig();
   cargarEquipos().then(() => {
-    $("#dlComunas").innerHTML = [...new Set(S.equipos.map(e=>e.comuna).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join("");
     procesarCola();
   });
 })();
