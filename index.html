@@ -199,7 +199,7 @@ details.bloque[open] summary{margin-bottom:8px}
       <div class="kpis">
         <div class="kpi"><b id="kTot">–</b><span>Equipos</span></div>
         <div class="kpi"><b id="kDisp">–</b><span>Disponibles</span></div>
-        <div class="kpi"><b id="kHoy">–</b><span>Registros hoy</span></div>
+        <div class="kpi"><b id="kHoy">–</b><span id="kHoyTxt">Registros hoy</span></div>
       </div>
       <div class="menu" id="menuInicio">
         <button data-ir="porvisitar"><div class="ico" style="background:#FFF4D6">📋</div><div><b>Por visitar <span id="pvBadge" class="chip" style="background:#1f5fbf;color:#fff;display:none"></span></b><small>Inspección, retiro o cliente no ubicado · ordenados por prioridad</small></div></button>
@@ -208,7 +208,7 @@ details.bloque[open] summary{margin-bottom:8px}
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v2.8</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v3.0</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -680,11 +680,32 @@ function validarEstructura(filas){
   if(dup.length) msgs.push(`N_SAP repetidos: <b>${dup.slice(0,10).map(esc).join(", ")}</b>${dup.length>10?"…":""}. Al guardar se actualizaría la fila equivocada.`);
   if(msgs.length) box.innerHTML = `<div class="aviso">⚠️ ${msgs.join("<br>")}</div>`;
 }
+/* "Registros hoy": todos los registros del día en la lista REGISTRO_ED_APP (sin anulados), y cuántos son del técnico */
+const HOY = {regs: null, t: 0, dia: "", cargando: false};
+function pintarHoy(){
+  if(!HOY.regs){ $("#kHoy").textContent = "–"; $("#kHoyTxt").textContent = "Registros hoy"; return; }
+  // con técnico seleccionado: solo sus registros; sin técnico: el total del día
+  const n = S.tecnico ? HOY.regs.filter(x => txt(x.TECNICO) === S.tecnico).length : HOY.regs.length;
+  $("#kHoy").textContent = n.toLocaleString("es-CL");
+  $("#kHoyTxt").textContent = S.tecnico ? "Tus registros hoy" : "Registros hoy (todos)";
+}
+async function refrescarHoy(forzar=false){
+  const dia = new Date().toDateString();
+  if(HOY.cargando || (!forzar && HOY.dia === dia && Date.now() - HOY.t < 120000)) return;
+  HOY.cargando = true;
+  try{
+    const d0 = new Date(); d0.setHours(0,0,0,0);
+    const r = await api("registros", {desde: d0.toISOString(), hasta: new Date(Date.now() + 60000).toISOString()});
+    HOY.regs = (r.registros || r.value || []).filter(x => txt(x.ESTADO).toUpperCase() !== "ANULADO" && fechaDe(x.FECHA) && fechaDe(x.FECHA).toDateString() === dia);
+    HOY.t = Date.now(); HOY.dia = dia;
+  }catch(e){ /* sin conexión: se mantiene el último valor */ }
+  HOY.cargando = false; pintarHoy();
+}
 function actualizarInicio(){
   $("#kTot").textContent = S.equipos.filter(conPaciente).length.toLocaleString("es-CL");
   $("#kDisp").textContent = S.equipos.filter(disponible).length.toLocaleString("es-CL");
   const hoy = new Date().toDateString();
-  $("#kHoy").textContent = S.equipos.filter(e => { const d=fechaDe(e.fechaReg); return d && d.toDateString()===hoy; }).length;
+  pintarHoy(); refrescarHoy();
   pintarTecnico();
   if(typeof solicitudesAbiertas === "function" && $("#pvBadge")){ const n = solicitudesAbiertas().length; $("#pvBadge").style.display = n ? "" : "none"; $("#pvBadge").textContent = `📌 ${n} solicitud${n===1?"":"es"}`; }
   $("#hdrTec").textContent = S.tecnico ? S.tecnico.split(" ")[0] + " ▾" : "";
@@ -1080,6 +1101,7 @@ async function enviar(r){
     const res = await api("guardar", payload);
     if(res && res.ok === false) throw new Error(res.error || "Error al guardar");
     aplicarLocal(r);
+    if(HOY.regs) HOY.regs.push({TECNICO: r.TECNICO, FECHA: r.FECHA}); HOY.t = 0;
     toast(DEMO ? "Guardado (demo)" : "Registro guardado ✓");
   }catch(e){
     S.cola.push({payload, intentos:0, t:Date.now()}); LS.set("ed_cola", S.cola);
