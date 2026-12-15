@@ -250,6 +250,11 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
   <p>Gestión de terreno</p>
   <div class="estado" id="portEstado"><div class="spin2"></div><span id="portTxt">Cargando equipos…</span></div>
   <button id="portIngresar" style="display:none">Ingresar</button>
+  <div id="portClave" style="display:none;margin-top:28px;width:100%;max-width:300px">
+    <div style="font-size:14px;opacity:.9;margin-bottom:10px" id="portClaveMsg">Ingresa el código de acceso que te entregó tu supervisor</div>
+    <input id="iClave" autocomplete="off" autocapitalize="characters" placeholder="ED-XXXXXX" style="width:100%;padding:14px;border-radius:12px;border:0;font-size:18px;text-align:center;letter-spacing:2px;font-weight:700;color:#111">
+    <button id="btnClave" style="margin-top:12px;width:100%">Validar código</button>
+  </div>
   <div class="pie" id="portPie">Chilquinta Distribución</div>
 </div>
 <div class="app">
@@ -260,6 +265,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
     <div class="tec" id="hdrTec" title="Cambiar zona o técnico" style="cursor:pointer"></div>
   </header>
   <div class="banner" id="bnDemo">Modo demo: datos ficticios, no se guarda nada en SharePoint.</div>
+  <div class="banner" id="bnVersion" style="display:none;background:#14243A;color:#fff;cursor:pointer;font-weight:600"></div>
   <div class="banner" id="bnCola"></div>
   <div class="banner" id="bnBorrador" style="display:none;align-items:center;gap:8px;background:#FFF4D6;color:#6b4e00;text-align:left"></div>
 
@@ -283,7 +289,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v4.2</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v4.4</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -395,6 +401,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
       <div id="adm-ale" style="display:none">
         <div class="buscador" style="top:112px"><select id="admZona" style="max-width:none;flex:1;padding:11px"><option value="">Todas las zonas</option></select></div>
         <div id="admAle"></div>
+        <div id="admCalidad"></div>
       </div>
       <div id="adm-exp" style="display:none">
         <div class="bloque">
@@ -498,7 +505,6 @@ const CONFIG = {
     HYUNDAI: { re: /^HYD/i, horas: [5, 100, 300, 500, 700, 900] },
     DIAS_ANIO: 365, AVISO_DIAS: 30, AVISO_PCT: 0.10
   },
-  ADMIN_PIN: "0127",
   SOLICITUDES: [],
   MOTIVOS_NO_ENTREGA: ["PACIENTE NO UBICADO / NADIE EN EL DOMICILIO","DIRECCIÓN NO EXISTE O INCORRECTA","PACIENTE O FAMILIA RECHAZA EL EQUIPO","PACIENTE FALLECIDO","PACIENTE HOSPITALIZADO","DOMICILIO SIN CONDICIONES PARA LA INSTALACIÓN","YA CUENTA CON EQUIPO","OTRO (DETALLAR EN COMENTARIOS)"],
   MOTIVOS_RETIRO_NR: ["NADIE EN EL DOMICILIO","PACIENTE O FAMILIA SE NIEGA A DEVOLVER EL EQUIPO","EQUIPO NO SE ENCUENTRA EN EL DOMICILIO","DIRECCIÓN INCORRECTA","PACIENTE AÚN REQUIERE EL EQUIPO","SIN ACCESO / RIESGO EN TERRENO","OTRO (DETALLAR EN COMENTARIOS)"],
@@ -634,9 +640,22 @@ const TXT_MANT = {atrasada:"atrasada", proxima:"próxima", ok:"al día", "sin-da
 
 /* ---------- API (Power Automate) o DEMO ---------- */
 const DEMO = !CONFIG.API_URL;
+/* Seguridad: cada llamada lleva el código de acceso del teléfono (clave) y, en las acciones de administración, el PIN.
+   El flujo responde 401 si no corresponden. Ni la clave ni el PIN están escritos en este archivo. */
+const ACC_ADMIN = ["corregir","editar_equipo","config_guardar","exportar","leer_pdf","admin_check"];
+const claveAcceso = () => LS.get("ed_clave", "");
+const pinAdmin = () => { try{ return sessionStorage.getItem("ed_pin") || ""; }catch(e){ return ""; } };
+class ErrorAcceso extends Error {}
 async function api(accion, datos={}){
   if(DEMO) return demoApi(accion, datos);
-  const r = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({accion, ...datos}) });
+  const cuerpo = {accion, ...datos, clave: claveAcceso()};
+  if(ACC_ADMIN.includes(accion)) cuerpo.pin = datos.pin || pinAdmin();
+  const r = await fetch(CONFIG.API_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(cuerpo) });
+  if(r.status === 401){
+    if(ACC_ADMIN.includes(accion)){ try{ sessionStorage.removeItem("ed_pin"); sessionStorage.removeItem("ed_admin"); }catch(e){} throw new ErrorAcceso("PIN de administración no válido"); }
+    LS.set("ed_clave", ""); pedirClave("El código de acceso cambió o no es válido. Ingresa el código vigente.");
+    throw new ErrorAcceso("Código de acceso no válido");
+  }
   if(!r.ok) throw new Error("Servidor respondió " + r.status);
   const ct = r.headers.get("content-type") || "";
   return ct.includes("json") ? r.json() : {};
@@ -741,6 +760,18 @@ window.addEventListener("popstate", () => { if(!$("#modal").classList.contains("
 $("#btnBack").onclick = () => history.back();
 
 /* ---------- carga de equipos ---------- */
+/* Copia local de los equipos (IndexedDB): la app abre al instante con ella y se actualiza en segundo plano */
+async function cargarCopiaLocal(){
+  let c = await IDB.get("equipos");
+  if(!c){ c = LS.get("ed_cache", null); if(c){ IDB.set("equipos", c).catch(() => {}); try{ localStorage.removeItem("ed_cache"); }catch(e){} } }
+  if(c && c.filas){ S.equipos = c.filas.map(equipoDesdeFila).filter(e => e.sap); S.copiaT = c.t; actualizarInicio(); return true; }
+  return false;
+}
+function refrescarVistaActual(){
+  const v = (document.querySelector(".vista.activa") || {}).id;
+  if(v === "v-lista") pintarLista();
+  if(v === "v-porvisitar") pintarPorVisitar();
+}
 async function cargarEquipos(silencioso=false){
   if(!silencioso) cargando(true, "Cargando equipos…");
   try{
@@ -748,10 +779,12 @@ async function cargarEquipos(silencioso=false){
     const filas = r.equipos || r.value || [];
     validarEstructura(filas);
     S.equipos = filas.map(equipoDesdeFila).filter(e => e.sap);
-    LS.set("ed_cache", {t: Date.now(), filas});
+    S.copiaT = Date.now();
+    IDB.set("equipos", {t: S.copiaT, filas}).catch(() => {});
+    refrescarVistaActual();
   }catch(e){
-    const c = LS.get("ed_cache", null);
-    if(c){ S.equipos = c.filas.map(equipoDesdeFila).filter(e=>e.sap); toast("Sin conexión: usando datos guardados del " + fechaTxt(new Date(c.t).toISOString(), true)); }
+    if(e instanceof ErrorAcceso) return;
+    if(S.equipos.length || await cargarCopiaLocal()){ if(!silencioso || !navigator.onLine) toast("Sin conexión: usando datos guardados del " + fechaTxt(new Date(S.copiaT).toISOString(), true), 3500); }
     else toast("No se pudieron cargar los equipos: " + e.message, 4000);
   }finally{ cargando(false); actualizarInicio(); }
 }
@@ -1411,7 +1444,6 @@ function generarPdf(r, fotos){
   if(r.MOTIVO_RETIRO) extra.push([r.ACTIVIDAD === NR ? "MOTIVO NO ENTREGA" : r.ACTIVIDAD === RNR ? "MOTIVO NO RETIRO" : "MOTIVO RETIRO", r.MOTIVO_RETIRO]);
   if(r.ACTIVIDAD === "INSPECCIÓN" || r.ACTIVIDAD === MR) extra.push(["MANTENCIÓN", r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica"]);
   if(r.HOROMETRO) extra.push(["HORÓMETRO", `${r.HOROMETRO} h`]);
-  if(r.LAT) extra.push(["UBICACIÓN GPS", `${r.LAT}, ${r.LON}`]);
   if(r.COMENTARIOS) extra.push(["COMENTARIOS", r.COMENTARIOS]);
   tabla("Detalle de la Actividad.", extra, y + 22);
   // una foto por página, centrada
@@ -1901,9 +1933,9 @@ async function revisarEnvios(){
 }
 
 /* ---------- ADMINISTRACIÓN ---------- */
-/* El PIN solo evita entradas por error: queda dentro del código de la app. */
+/* El PIN lo valida el flujo (no está en este archivo). Se recuerda solo mientras la app siga abierta. */
 $("#btnAdmin").onclick = () => {
-  if(sessionStorage.getItem("ed_admin") === "1"){ abrirAdmin(); return; }
+  if(sessionStorage.getItem("ed_admin") === "1" && (DEMO || pinAdmin())){ abrirAdmin(); return; }
   abrirModal(`<h2>Administración</h2><p style="font-size:14px;color:var(--gris);margin-bottom:6px">Ingresa el PIN</p>
     <div class="pin">${[0,1,2,3].map(i => `<input inputmode="numeric" maxlength="1" data-p="${i}" autocomplete="off">`).join("")}</div>
     <div class="acciones"><button class="btn sec" data-cerrar>Cancelar</button></div>`);
@@ -1913,8 +1945,10 @@ $("#btnAdmin").onclick = () => {
     if(inp.value && i < 3) ins[i+1].focus();
     const pin = ins.map(x => x.value).join("");
     if(pin.length === 4){
-      if(pin === CONFIG.ADMIN_PIN){ try{ sessionStorage.setItem("ed_admin","1"); }catch(e){} cerrarModal(); abrirAdmin(); }
-      else { toast("PIN incorrecto"); ins.forEach(x => x.value = ""); ins[0].focus(); }
+      ins.forEach(x => x.disabled = true);
+      (DEMO ? Promise.resolve(pin === "0000" ? {ok:true} : Promise.reject(new ErrorAcceso())) : api("admin_check", {pin}))
+        .then(() => { try{ sessionStorage.setItem("ed_admin","1"); sessionStorage.setItem("ed_pin", pin); }catch(e){} cerrarModal(); abrirAdmin(); })
+        .catch(err => { toast(err instanceof ErrorAcceso ? "PIN incorrecto" : "No se pudo validar el PIN (¿sin conexión?)"); ins.forEach(x => { x.disabled = false; x.value = ""; }); ins[0].focus(); });
     }
   }));
 };
@@ -2011,6 +2045,7 @@ function pintarActividad(todos){
 }
 
 function pintarAlertas(){
+  try{ pintarCalidad(); }catch(e){}
   const z = $("#admZona").value, box = $("#admAle");
   const base = S.equipos.filter(e => !z || e.zona === z);
   const activos = base.filter(conPaciente).map(e => ({e, m: estadoMant(e)}));
@@ -2029,6 +2064,33 @@ function pintarAlertas(){
     seccion("⏱️ Krafter / Hyundai sin lectura de horómetro", sinHoro.length, "", sinHoro.map(({e}) => `<div class="al"><b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}<br>${esc(e.paciente)}</div>`).join(""), false);
 }
 $("#admZona").addEventListener("change", pintarAlertas);
+
+/* ---------- Datos por revisar en el Excel (calidad de datos) ---------- */
+function revisarCalidad(z){
+  const lista = S.equipos.filter(e => !z || e.zona === z), cp = lista.filter(conPaciente);
+  const porRut = {}, porProd = {};
+  S.equipos.filter(conPaciente).forEach(e => { const r = rutClaveDe(e.rutPac), p = soloDig(e.producto); if(r) (porRut[r] = porRut[r] || []).push(e); if(p) (porProd[p] = porProd[p] || []).push(e); });
+  const enZona = e => (CONFIG.COMUNAS[e.zona] || []).some(c => norm(c) === norm(e.comuna));
+  return [
+    {t:"Zona no reconocida", d:"La zona no es una de las 6 zonas del programa", l: lista.filter(e => !CONFIG.ZONAS.includes(e.zona)), v: e => e.zona || "(vacía)"},
+    {t:"Teléfono 1 vacío o no válido", d:"Debe tener 9 dígitos", l: cp.filter(e => !telValido(e.tel1)), v: e => e.tel1 || "(vacío)"},
+    {t:"Teléfono 2 no válido", d:"Tiene datos pero no son 9 dígitos", l: cp.filter(e => txt(e.tel2) && !telValido(e.tel2)), v: e => e.tel2},
+    {t:"RUT paciente no válido", d:"Dígito verificador incorrecto o formato raro", l: cp.filter(e => !rutValido(e.rutPac)), v: e => e.rutPac || "(vacío)"},
+    {t:"Mismo RUT en varios equipos", d:"Un paciente aparece con más de un equipo", l: cp.filter(e => (porRut[rutClaveDe(e.rutPac)] || []).length > 1), v: e => `${e.rutPac} (${porRut[rutClaveDe(e.rutPac)].map(x => x.sap).join(", ")})`},
+    {t:"Mismo producto en varios equipos", d:"Un N° de producto aparece más de una vez", l: cp.filter(e => (porProd[soloDig(e.producto)] || []).length > 1), v: e => `${e.producto} (${porProd[soloDig(e.producto)].map(x => x.sap).join(", ")})`},
+    {t:"Sin dirección", d:"Equipo con paciente pero sin dirección", l: cp.filter(e => !txt(e.direccion)), v: () => ""},
+    {t:"Comuna vacía o de otra zona", d:"La comuna no está en la lista de comunas de esa zona", l: cp.filter(e => !txt(e.comuna) || (CONFIG.ZONAS.includes(e.zona) && !enZona(e))), v: e => `${e.comuna || "(vacía)"} · ${e.zona}`},
+    {t:"Sin N° de producto", d:"Equipo con paciente sin producto", l: cp.filter(e => !txt(e.producto)), v: () => ""}
+  ].filter(g => g.l.length);
+}
+function pintarCalidad(){
+  const g = revisarCalidad($("#admZona").value), n = g.reduce((a, x) => a + x.l.length, 0);
+  $("#admCalidad").innerHTML = `<div class="titulo" style="font-size:17px;margin-top:18px">🧹 Datos por revisar en el Excel <span class="cnt${n ? " a" : ""}" style="float:none">${n}</span></div>
+    ${g.length ? g.map(x => `<details class="bloque"><summary>${esc(x.t)}<span class="cnt a">${x.l.length}</span></summary><div style="font-size:12px;color:var(--gris);margin:6px 0">${esc(x.d)} · toca para corregir</div>
+      ${x.l.slice(0, 80).map(e => `<div class="reg" data-cal="${esc(e.sap)}" style="cursor:pointer"><b>SAP ${esc(e.sap)}</b> · ${esc(e.paciente || "—")} · ${esc(e.zona)}${x.v(e) ? `<br><small>${esc(x.v(e))}</small>` : ""}</div>`).join("")}${x.l.length > 80 ? `<div style="font-size:12px;color:var(--gris)">…y ${x.l.length - 80} más</div>` : ""}</details>`).join("")
+      : `<div class="vacio">Sin observaciones en los datos 👌</div>`}`;
+}
+$("#admCalidad").addEventListener("click", ev => { const d = ev.target.closest("[data-cal]"); if(d) abrirEdicionEquipo(S.equipos.find(e => e.sap === d.dataset.cal)); });
 
 /* ---------- EXPORTAR PDF cruzando con Excel STAR ---------- */
 const EXP = {star:null, plan:null, corriendo:false};
@@ -2465,6 +2527,49 @@ $("#btnInstalar").onclick = async () => {
   abrirModal(`<h2>📲 Instalar en iPhone</h2><div style="font-size:14px;line-height:1.6">1. Abre esta página en <b>Safari</b>.<br>2. Toca el botón <b>Compartir</b> (cuadro con flecha ↑).<br>3. Elige <b>"Agregar a pantalla de inicio"</b>.<br>4. Toca <b>Agregar</b>.</div><div class="acciones"><button class="btn pri" data-cerrar>Entendido</button></div>`);
 };
 
+/* ---------- código de acceso (una vez por teléfono) ---------- */
+function pedirClave(msg){
+  const P = $("#portada"); P.style.display = ""; P.classList.remove("oculta");
+  $("#portEstado").style.display = "none"; $("#portIngresar").style.display = "none"; $("#portClave").style.display = "";
+  if(msg) $("#portClaveMsg").textContent = msg;
+  setTimeout(() => $("#iClave").focus(), 300);
+}
+function esperarClave(){
+  return new Promise(ok => {
+    if(DEMO || claveAcceso()) return ok();
+    pedirClave();
+    const validar = async () => {
+      const c = txt($("#iClave").value).toUpperCase().replace(/\s+/g, "");
+      if(!c) return;
+      $("#btnClave").disabled = true; $("#btnClave").textContent = "Validando…";
+      LS.set("ed_clave", c);
+      try{ await api("config"); $("#portClave").style.display = "none"; $("#portEstado").style.display = ""; ok(); }
+      catch(e){ $("#portClaveMsg").textContent = e instanceof ErrorAcceso ? "❌ Código incorrecto. Revísalo e inténtalo de nuevo." : "Sin conexión: necesitas internet para validar el código la primera vez."; if(!(e instanceof ErrorAcceso)) LS.set("ed_clave", ""); }
+      $("#btnClave").disabled = false; $("#btnClave").textContent = "Validar código";
+    };
+    $("#btnClave").onclick = validar;
+    $("#iClave").onkeydown = ev => { if(ev.key === "Enter") validar(); };
+  });
+}
+
+/* ---------- versión nueva publicada: aviso para actualizar ---------- */
+const VERSION_APP = (() => { const m = /v(\d+\.\d+)/.exec(($(".ver") || {}).textContent || ""); return m ? m[1] : ""; })();
+async function revisarVersion(){
+  if(DEMO || location.protocol !== "https:" || !VERSION_APP) return;
+  try{
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), {cache: "no-store"})).text();
+    const m = /Programa ED · v(\d+\.\d+)/.exec(t);
+    if(m && m[1] !== VERSION_APP){ $("#bnVersion").textContent = `🆕 Hay una versión nueva de la app (v${m[1]}) · toca aquí para actualizar`; $("#bnVersion").style.display = "block"; }
+  }catch(e){}
+}
+$("#bnVersion").onclick = () => {
+  if($("#v-form").classList.contains("activa") && !confirm("Tienes un formulario abierto (queda guardado como borrador). ¿Actualizar ahora?")) return;
+  guardarBorrador(); setTimeout(() => location.reload(), 300);
+};
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible"){ revisarVersion(); procesarCola(); } });
+setInterval(revisarVersion, 15*60000);
+setInterval(() => { if(S.cola.length && navigator.onLine !== false) procesarCola(); }, 60000);   // reintento automático de pendientes
+
 /* ---------- arranque ---------- */
 (function init(){
   $("#bnDemo").classList.toggle("demo", DEMO);
@@ -2477,7 +2582,6 @@ $("#btnInstalar").onclick = async () => {
   $("#iLitros").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.LITROS.map(l => `<option>${l}</option>`).join("");
   history.replaceState({}, "");
   actualizarInicio();
-  cargarConfig();
   const t0 = Date.now();
   const ocultarPortada = () => { $("#portada").classList.add("oculta"); setTimeout(() => $("#portada").style.display = "none", 500); };
   $("#portIngresar").onclick = ocultarPortada;
@@ -2485,9 +2589,14 @@ $("#btnInstalar").onclick = async () => {
     if(S.tecnico && S.zonaTec !== null) setTimeout(ocultarPortada, Math.max(0, 1100 - (Date.now() - t0)));   // ya identificado: pasa solo
     else { $("#portEstado").style.display = "none"; $("#portIngresar").style.display = ""; }                // primera vez: botón Ingresar
   };
-  const carga = cargarEquipos();
-  Promise.all([carga.catch(() => {}), cargarCola()]).then(() => { procesarCola(); revisarBorrador(); });
-  Promise.race([carga, new Promise(r => setTimeout(r, 6000))]).then(listo, listo);
+  (async () => {
+    await esperarClave();
+    cargarConfig();
+    const hayCopia = await cargarCopiaLocal();
+    const carga = cargarEquipos(hayCopia);                     // con copia local: se actualiza en segundo plano
+    Promise.all([carga.catch(() => {}), cargarCola()]).then(() => { procesarCola(); revisarBorrador(); setTimeout(revisarVersion, 4000); });
+    if(hayCopia) listo(); else Promise.race([carga, new Promise(r => setTimeout(r, 8000))]).then(listo, listo);
+  })();
 })();
 </script>
 </body>
