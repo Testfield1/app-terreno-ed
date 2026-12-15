@@ -289,7 +289,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v4.4</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v4.6</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -333,7 +333,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <h3>Datos del paciente</h3>
         <div class="campo" data-c="paciente"><label>Nombre paciente <span class="req">*</span></label><input id="iPaciente"><div class="msg">Obligatorio</div></div>
         <div class="fila">
-          <div class="campo" data-c="rutPac"><label>RUT paciente <span class="req">*</span></label><input id="iRutPac" placeholder="12345678-9"><div class="msg">RUT no válido</div></div>
+          <div class="campo" data-c="rutPac"><label>RUT paciente <span class="req">*</span></label><input id="iRutPac" placeholder="Sin puntos, con guion: 12345678-9" inputmode="text" autocomplete="off"><div class="msg">RUT no válido</div></div>
           <div class="campo" data-c="producto"><label>N° producto <span class="req">*</span></label><input id="iProducto" inputmode="numeric"><div class="msg">Obligatorio</div></div>
         </div>
         <div class="campo" data-c="zonaEnt"><label>Zona <span class="req">*</span> <small style="font-weight:400;color:var(--gris)">· cámbiala si el equipo se entrega en otra zona</small></label><select id="iZona"></select><div class="msg">Selecciona la zona</div></div>
@@ -358,7 +358,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         </div>
         <div id="camposAtencion">
           <div class="campo" data-c="persona"><label>Persona que atiende <span class="req">*</span></label><input id="iPersona" autocomplete="off"><div class="msg">Obligatorio</div></div>
-          <div class="campo" data-c="rut"><label>RUT persona que atiende <span class="req">*</span></label><input id="iRut" placeholder="12345678-9" autocomplete="off"><div class="msg">RUT no válido</div></div>
+          <div class="campo" data-c="rut"><label>RUT persona que atiende <span class="req">*</span></label><input id="iRut" placeholder="Sin puntos, con guion: 12345678-9" inputmode="text" autocomplete="off"><div class="msg">RUT no válido</div></div>
         </div>
         <div class="campo" data-c="motivo" id="campoMotivo" style="display:none"><label>Motivo del retiro <span class="req">*</span></label><select id="iMotivo"></select><div class="msg">Indica el motivo</div></div>
         <div class="campo" data-c="horo" id="campoHoro" style="display:none"><label>Horómetro (horas de uso) <span class="req">*</span></label><input id="iHoro" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Ej: 64.5"><div class="msg" id="msgHoro">Ingresa las horas del horómetro</div></div>
@@ -540,6 +540,18 @@ function rutFormato(r){
   r = txt(r).replace(/\./g,"").replace(/\s/g,"").toUpperCase();
   const m = r.match(/^(\d{6,8})-?([\dK])$/); return m ? `${m[1]}-${m[2]}` : r;
 }
+/* Campos de RUT: sin puntos ni espacios mientras se escribe; al salir del campo queda 12345678-9 */
+const SEL_RUT = '#iRut, #iRutPac, [data-col="RUT_PACIENTE"], [data-en="rut"]';
+document.addEventListener("input", ev => {
+  const el = ev.target; if(!el.matches || !el.matches(SEL_RUT)) return;
+  const limpio = el.value.toUpperCase().replace(/[^0-9K-]/g, "").replace(/(?!^)-(?=.*-)/g, "");
+  if(limpio !== el.value){ const p = el.selectionStart - (el.value.length - limpio.length); el.value = limpio; try{ el.setSelectionRange(p, p); }catch(e){} }
+});
+document.addEventListener("focusout", ev => {
+  const el = ev.target; if(!el.matches || !el.matches(SEL_RUT) || !el.value) return;
+  el.value = rutFormato(el.value);
+  const c = el.closest(".campo"); if(c) c.classList.toggle("error", !rutValido(el.value));
+});
 function telValido(t){ return /^\d{9}$/.test(txt(t).replace(/\D/g,"").replace(/^56/,"")); }
 function telLimpio(t){ return txt(t).replace(/\D/g,"").replace(/^56(?=\d{9}$)/,""); }
 
@@ -1262,8 +1274,8 @@ function armarRegistro(){
     N_SAP: e.sap, N_SERIE: e.serie, ZONA: (ent && !mr) ? $("#iZona").value : e.zona, TIPO_EQUIPO: e.tipo, TABLERO: e.tablero, RESPONSABLE: e.responsable,
     ...pac,
     ACTIVIDAD: S.actividad,
-    PERSONA_ATIENDE: cnu ? "No Ubicado" : mr ? "No aplica" : (sinAtencion && !txt($("#iPersona").value)) ? "No aplica" : txt($("#iPersona").value),
-    RUT_ATIENDE: cnu ? "No Ubicado" : mr ? "No aplica" : (sinAtencion && !txt($("#iRut").value)) ? "No aplica" : rutFormato($("#iRut").value),
+    PERSONA_ATIENDE: cnu ? "NO UBICADO" : mr ? "No aplica" : (sinAtencion && !txt($("#iPersona").value)) ? "No aplica" : txt($("#iPersona").value),
+    RUT_ATIENDE: cnu ? "NO UBICADO" : mr ? "No aplica" : (sinAtencion && !txt($("#iRut").value)) ? "No aplica" : rutFormato($("#iRut").value),
     MOTIVO_RETIRO: motivo,
     MANTENCION_N: mantIdx >= 0 ? String(mantIdx + 1) : "",
     HOROMETRO: ((S.actividad==="INSPECCIÓN" || mr) && usaHoras(e) && txt($("#iHoro").value)) ? String(parseFloat(String($("#iHoro").value).replace(",", "."))) : "",
