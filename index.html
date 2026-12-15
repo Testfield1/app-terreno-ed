@@ -269,7 +269,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v3.9</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v4.1</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -815,13 +815,18 @@ function pintarTecnico(){
     $("#btnCambiarTec").onclick = () => { S.tecnico = ""; LS.set("ed_tecnico", ""); actualizarInicio(); };
     $("#btnCambiarZona").onclick = () => { S.zonaTec = null; LS.set("ed_zona_tec", null); actualizarInicio(); };
   } else if(S.tecnico){
-    box.innerHTML = `<div class="tecpick"><h2>2. ¿En qué zona trabajas hoy, ${esc(S.tecnico.split(" ")[0])}?</h2><p>Verás primero las actividades de tu zona. Puedes cambiarla cuando quieras.</p><div class="lista">${CONFIG.ZONAS.map(z => `<button data-zona="${z}">${z}</button>`).join("")}<button data-zona="" style="grid-column:1/-1">Todas las zonas</button></div>
+    box.innerHTML = `<div class="tecpick"><h2>2. ¿En qué zona trabajas hoy, ${esc(S.tecnico.split(" ")[0])}?</h2><p>Verás primero las actividades de tu zona. Puedes cambiarla cuando quieras.</p><select id="selZona" style="width:100%;padding:13px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--blanco);font-size:15px;font-weight:600"><option value="-">Selecciona tu zona…</option>${CONFIG.ZONAS.map(z => `<option value="${z}">${z}</option>`).join("")}<option value="">Todas las zonas</option></select>
+      <button class="btn pri" id="btnZonaOk" style="width:100%;margin-top:10px" disabled>Continuar</button>
       <button id="btnVolverTec" style="margin-top:10px;background:none;border:none;color:var(--gris);text-decoration:underline;cursor:pointer">← No soy ${esc(S.tecnico)}</button></div>`;
-    $$("#tecBox [data-zona]").forEach(b => b.onclick = () => { fijarZona(b.dataset.zona); actualizarInicio(); toast(`Zona: ${zonaTxt(b.dataset.zona)}`); });
+    $("#selZona").onchange = () => { $("#btnZonaOk").disabled = $("#selZona").value === "-"; };
+    $("#btnZonaOk").onclick = () => { const z = $("#selZona").value; if(z === "-") return; fijarZona(z); actualizarInicio(); toast(`Zona: ${zonaTxt(z)}`); };
     $("#btnVolverTec").onclick = () => { S.tecnico = ""; LS.set("ed_tecnico", ""); actualizarInicio(); };
   } else {
-    box.innerHTML = `<div class="tecpick"><h2>1. Selecciona tu nombre</h2><p>Debes elegir el técnico antes de registrar actividades.</p><div class="lista">${CONFIG.TECNICOS.map(t => `<button data-tec="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
-    $$("#tecBox [data-tec]").forEach(b => b.onclick = () => { S.tecnico = b.dataset.tec; LS.set("ed_tecnico", S.tecnico); S.zonaTec = null; LS.set("ed_zona_tec", null); actualizarInicio(); });
+    box.innerHTML = `<div class="tecpick"><h2>1. Selecciona tu nombre</h2><p>Debes elegir el técnico antes de registrar actividades.</p>
+      <select id="selTec" style="width:100%;padding:13px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--blanco);font-size:15px;font-weight:600"><option value="">Selecciona tu nombre…</option>${CONFIG.TECNICOS.map(t => `<option>${esc(t)}</option>`).join("")}</select>
+      <button class="btn pri" id="btnTecOk" style="width:100%;margin-top:10px" disabled>Continuar</button></div>`;
+    $("#selTec").onchange = () => { $("#btnTecOk").disabled = !$("#selTec").value; };
+    $("#btnTecOk").onclick = () => { const t = $("#selTec").value; if(!t) return; S.tecnico = t; LS.set("ed_tecnico", S.tecnico); S.zonaTec = null; LS.set("ed_zona_tec", null); actualizarInicio(); };
   }
 }
 
