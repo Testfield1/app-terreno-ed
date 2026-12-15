@@ -187,6 +187,19 @@ details.bloque[open] summary{margin-bottom:8px}
 @keyframes g{to{transform:rotate(360deg)}}
 .aviso{background:#FDECEC;color:var(--rojo-osc);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px;line-height:1.45}
 
+/* ---------- PORTADA ---------- */
+.portada{position:fixed;inset:0;z-index:90;background:linear-gradient(160deg,#E30613 0%,#B70510 60%,#8E0410 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .45s ease}
+.portada.oculta{opacity:0;pointer-events:none}
+.portada .plogo{background:#fff;border-radius:18px;padding:14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:28px}
+.portada .plogo img{height:56px;display:block}
+.portada .rayo{font-size:46px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.portada h1{font-size:26px;font-weight:700;line-height:1.2;letter-spacing:.2px}
+.portada p{opacity:.85;margin-top:8px;font-size:15px}
+.portada .estado{margin-top:34px;display:flex;align-items:center;gap:10px;font-size:14px;opacity:.9;min-height:46px}
+.portada .spin2{width:20px;height:20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:g 1s linear infinite}
+.portada button{margin-top:34px;background:#fff;color:#B70510;border:0;border-radius:14px;padding:15px 44px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.portada .pie{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));font-size:12px;opacity:.75}
+
 /* ---------- MODO OSCURO ---------- */
 html.oscuro{color-scheme:dark;--carbon:#E8E8E8;--gris:#A3A3A3;--borde:#353535;--fondo:#121212;--blanco:#1D1D1D;--rojo-osc:#FF8A8A;--verde:#5BD18C;--azul:#7FB0F0;--ambar:#F2B544}
 html.oscuro .tabs button.sel,html.oscuro .segmento button.sel,html.oscuro .fechas button{background:#E8E8E8;color:#111;border-color:#E8E8E8}
@@ -218,6 +231,15 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
 </style>
 </head>
 <body>
+<div class="portada" id="portada">
+  <div class="plogo"><img id="portLogo" alt="Chilquinta distribución"></div>
+  <div class="rayo">⚡</div>
+  <h1>Programa<br>Electrodependientes</h1>
+  <p>Gestión de terreno</p>
+  <div class="estado" id="portEstado"><div class="spin2"></div><span id="portTxt">Cargando equipos…</span></div>
+  <button id="portIngresar" style="display:none">Ingresar</button>
+  <div class="pie" id="portPie">Chilquinta Distribución</div>
+</div>
 <div class="app">
   <header id="hdr">
     <button class="back" id="btnBack" aria-label="Volver">‹</button>
@@ -247,7 +269,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v3.8</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v3.9</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -2224,7 +2246,9 @@ $("#btnInstalar").onclick = async () => {
 /* ---------- arranque ---------- */
 (function init(){
   $("#bnDemo").classList.toggle("demo", DEMO);
-  $("#hdrLogo").src = LOGO;
+  $("#hdrLogo").src = LOGO; $("#portLogo").src = LOGO;
+  const pie = [...document.querySelectorAll(".ver")].map(x => x.textContent).find(t => /v\d/.test(t || ""));
+  if(pie) $("#portPie").textContent = pie.trim();
   CONFIG.ZONAS.forEach(z => { $("#fZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); $("#pvZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); $("#admZona").insertAdjacentHTML("beforeend", `<option>${z}</option>`); });
   $("#iMotivo").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.MOTIVOS_RETIRO.map(m => `<option>${m}</option>`).join("");
   $("#iZona").innerHTML = `<option value="">Selecciona…</option>` + CONFIG.ZONAS.map(z => `<option>${z}</option>`).join("");
@@ -2232,9 +2256,16 @@ $("#btnInstalar").onclick = async () => {
   history.replaceState({}, "");
   actualizarInicio();
   cargarConfig();
-  cargarEquipos().then(() => {
-    procesarCola();
-  });
+  const t0 = Date.now();
+  const ocultarPortada = () => { $("#portada").classList.add("oculta"); setTimeout(() => $("#portada").style.display = "none", 500); };
+  $("#portIngresar").onclick = ocultarPortada;
+  const listo = () => {
+    if(S.tecnico && S.zonaTec !== null) setTimeout(ocultarPortada, Math.max(0, 1100 - (Date.now() - t0)));   // ya identificado: pasa solo
+    else { $("#portEstado").style.display = "none"; $("#portIngresar").style.display = ""; }                // primera vez: botón Ingresar
+  };
+  const carga = cargarEquipos();
+  carga.then(() => procesarCola(), () => {});
+  Promise.race([carga, new Promise(r => setTimeout(r, 6000))]).then(listo, listo);
 })();
 </script>
 </body>
