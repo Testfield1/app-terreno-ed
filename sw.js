@@ -2,7 +2,7 @@
    - La página (index.html) se pide primero a internet, así siempre llega la última versión publicada.
    - Librerías (cdnjs) e íconos se guardan y se sirven desde el teléfono.
    - Las llamadas al flujo (POST) nunca se guardan. */
-const VERSION = "ed-terreno-v1";
+const VERSION = "ed-terreno-v2";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", ev => {
