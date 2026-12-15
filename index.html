@@ -37,6 +37,8 @@ header .tec{font-size:12px;opacity:.9;text-align:right;cursor:pointer}
 .banner{padding:8px 16px;font-size:13px;display:none}
 .banner.demo{display:block;background:#FFF4D6;color:#7A5200}
 .banner.cola{display:block;background:#E8F0FB;color:var(--azul);cursor:pointer}
+.leaflet-tooltip.mapNum{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:700;font-size:11px;padding:0}.leaflet-tooltip.mapNum:before{display:none}
+.banner.cola.atrasada{background:#FDE2E2;color:#9B1C1C;font-weight:600}
 main{flex:1;padding:16px;padding-bottom:96px}
 .vista{display:none}.vista.activa{display:block}
 
@@ -68,7 +70,7 @@ main{flex:1;padding:16px;padding-bottom:96px}
 .tabs{display:flex;gap:6px;margin-bottom:12px;position:sticky;top:60px;z-index:9;background:var(--fondo);padding:4px 0}
 .tabs button{flex:1;padding:11px;border:1px solid var(--borde);background:var(--blanco);border-radius:10px;font-weight:600;cursor:pointer}
 .tabs button.sel{background:var(--carbon);color:#fff;border-color:var(--carbon)}
-#admTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#admTabs button{padding:8px 2px;font-size:11.5px;line-height:1.25}
+#admTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#admTabs button{padding:8px 2px;font-size:11.5px;line-height:1.25}
 .rangos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .rangos button{padding:8px 12px;border:1px solid var(--borde);background:var(--blanco);border-radius:20px;font-size:13px;cursor:pointer}
 .rangos button.sel{background:var(--rojo);border-color:var(--rojo);color:#fff}
@@ -217,7 +219,7 @@ html.oscuro{color-scheme:dark;--carbon:#E8E8E8;--gris:#A3A3A3;--borde:#353535;--
 html.oscuro .tabs button.sel,html.oscuro .segmento button.sel,html.oscuro .fechas button{background:#E8E8E8;color:#111;border-color:#E8E8E8}
 html.oscuro .toast{background:#333;color:#fff}
 html.oscuro .cargando{background:rgba(0,0,0,.6)}
-html.oscuro .banner.demo{background:#3A2F12;color:#F2D28A}html.oscuro .banner.cola{background:#14243A}
+html.oscuro .banner.demo{background:#3A2F12;color:#F2D28A}html.oscuro .banner.cola{background:#14243A}html.oscuro .banner.cola.atrasada{background:#4A1717;color:#FFC9C9}
 html.oscuro .cnt,html.oscuro .chip,html.oscuro .mants span,html.oscuro .btn.sec{background:#2A2A2A}
 html.oscuro .cnt.r,html.oscuro .chip.R{background:#3A1A1A}html.oscuro .cnt.a,html.oscuro .chip.C,html.oscuro .chip.N{background:#3A2F12}
 html.oscuro .chip.I,html.oscuro .mants span.ok{background:#163322}html.oscuro .chip.E{background:#14243A}
@@ -275,6 +277,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
       <div id="tecBox"></div>
       <div class="titulo" id="tituloInicio">¿Qué actividad vas a registrar?</div>
       <div id="avisoEstructura"></div>
+      <div id="homeCola"></div>
       <div class="kpis">
         <div class="kpi"><b id="kTot">–</b><span id="kTotTxt">Equipos</span></div>
         <div class="kpi"><b id="kDisp">–</b><span id="kDispTxt">Disponibles</span></div>
@@ -289,7 +292,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v4.7</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v4.8</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -392,7 +395,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
 
     <!-- ADMINISTRACIÓN -->
     <section class="vista" id="v-admin">
-      <div class="tabs" id="admTabs"><button data-t="act" class="sel">📊 Actividad</button><button data-t="ale">🚨 Alertas</button><button data-t="exp">📁 Exportar PDF</button><button data-t="sol">📌 Solicitudes</button><button data-t="equ">🛠️ Equipos</button><button data-t="lis">⚙️ Listas</button></div>
+      <div class="tabs" id="admTabs"><button data-t="act" class="sel">📊 Actividad</button><button data-t="ale">🚨 Alertas</button><button data-t="exp">📁 Exportar PDF</button><button data-t="sol">📌 Solicitudes</button><button data-t="equ">🛠️ Equipos</button><button data-t="lis">⚙️ Listas</button><button data-t="map">🗺️ Mapa del día</button></div>
       <div id="adm-act">
         <div class="rangos" id="admRangos"><button data-r="hoy" class="sel">Hoy</button><button data-r="ayer">Ayer</button><button data-r="semana">Esta semana</button><button data-r="mes">Este mes</button><button data-r="mesant">Mes anterior</button></div>
         <div class="fechas"><div><label>Desde</label><input type="date" id="admDesde"></div><div><label>Hasta</label><input type="date" id="admHasta"></div><button id="admCargar">Ver</button></div>
@@ -400,8 +403,14 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
       </div>
       <div id="adm-ale" style="display:none">
         <div class="buscador" style="top:112px"><select id="admZona" style="max-width:none;flex:1;padding:11px"><option value="">Todas las zonas</option></select></div>
+        <div id="admDup"></div>
         <div id="admAle"></div>
         <div id="admCalidad"></div>
+      </div>
+      <div id="adm-map" style="display:none">
+        <div class="fechas" style="grid-template-columns:1fr 1fr auto"><div><label>Día</label><input type="date" id="mapDia"></div><div><label>Técnico</label><select id="mapTec" style="width:100%;padding:10px"><option value="">Todos</option></select></div><button id="mapVer">Ver</button></div>
+        <div id="mapa" style="height:420px;border-radius:12px;overflow:hidden;margin-top:10px;background:var(--fondo);border:1px solid var(--borde)"></div>
+        <div id="mapInfo" style="margin-top:10px"></div>
       </div>
       <div id="adm-exp" style="display:none">
         <div class="bloque">
@@ -701,8 +710,15 @@ const DEMO_DB = (() => {
     N_SAP: String(f.N_SAP), PRODUCTO: String(f.PRODUCTO), RUT_PACIENTE: f.RUT_PACIENTE, PACIENTE: f.NOMBRE_PACIENTE,
     DIRECCION: f.DIRECCION, COMUNA: f.COMUNA, ZONA: f.ZONA, ACTIVIDAD: i%5===0?"ENTREGA":"INSPECCIÓN",
     TECNICO: f["Técnico que ejecuta"], FECHA: new Date(Date.now()-i*86400000*2).toISOString(),
-    COMBUSTIBLE: i%3===0?"SI":"NO", LITROS: i%3===0?"2,0":"", PERSONA_ATIENDE: "Familiar demo", COMENTARIOS: "", ARCHIVO: `${f.PRODUCTO}_I_DEMO_${f.RUT_PACIENTE}`
+    COMBUSTIBLE: i%3===0?"SI":"NO", LITROS: i%3===0?"2,0":"", PERSONA_ATIENDE: "Familiar demo", COMENTARIOS: "", ARCHIVO: `${f.PRODUCTO}_I_DEMO_${f.RUT_PACIENTE}`,
+    LAT: String(-33.02 + (i%7)*0.03), LON: String(-71.55 + (i%5)*0.04)
   }));
+  // demo: ruta de hoy de dos técnicos y un registro repetido
+  const h0 = new Date(); h0.setHours(9, 10, 0, 0);
+  filas.filter(f => f.NOMBRE_PACIENTE).slice(20, 28).forEach((f, j) => hist.push({ID: 700+j, N_SAP: String(f.N_SAP), PRODUCTO: String(f.PRODUCTO), RUT_PACIENTE: f.RUT_PACIENTE, PACIENTE: f.NOMBRE_PACIENTE, DIRECCION: f.DIRECCION, COMUNA: f.COMUNA, ZONA: f.ZONA,
+    ACTIVIDAD: "INSPECCIÓN", TECNICO: j%2 ? "Héctor Carvajal" : "José Vergara", FECHA: new Date(h0.getTime() + j*45*60000).toISOString(), ARCHIVO: `${f.PRODUCTO}_I_DEMO_${f.RUT_PACIENTE}`,
+    LAT: j === 5 ? "" : String(-33.05 + j*0.012 + (j%2)*0.05), LON: j === 5 ? "" : String(-71.60 + j*0.01)}));
+  const dup = hist[hist.length - 2]; hist.push({...dup, ID: 799, TECNICO: "José Vergara", FECHA: new Date(new Date(dup.FECHA).getTime() + 20*60000).toISOString()});
   return {filas, hist};
 })();
 async function demoApi(accion, d){
@@ -729,7 +745,7 @@ async function demoApi(accion, d){
   if(accion==="config_guardar"){ try{ localStorage.setItem("ed_demo_config", d.texto); }catch(e){} return {ok:true}; }
   if(accion==="guardar"){
     const r = d.registro;
-    DEMO_DB.hist.unshift({Title:r.ID, ID: 900 + DEMO_DB.hist.length, "{HasAttachments}": true, N_SAP:r.N_SAP, PRODUCTO:r.PRODUCTO, RUT_PACIENTE:r.RUT_PACIENTE, PACIENTE:r.PACIENTE, DIRECCION:r.DIRECCION, COMUNA:r.COMUNA, ZONA:r.ZONA, ACTIVIDAD:r.ACTIVIDAD, TECNICO:r.TECNICO, FECHA:r.FECHA, COMBUSTIBLE:r.COMBUSTIBLE, LITROS:r.LITROS, PERSONA_ATIENDE:r.PERSONA_ATIENDE, COMENTARIOS:r.COMENTARIOS, ARCHIVO:r.ARCHIVO, MANTENCION:r.MANTENCION_N});
+    DEMO_DB.hist.unshift({Title:r.ID, ID: 900 + DEMO_DB.hist.length, "{HasAttachments}": true, N_SAP:r.N_SAP, PRODUCTO:r.PRODUCTO, RUT_PACIENTE:r.RUT_PACIENTE, PACIENTE:r.PACIENTE, DIRECCION:r.DIRECCION, COMUNA:r.COMUNA, ZONA:r.ZONA, ACTIVIDAD:r.ACTIVIDAD, TECNICO:r.TECNICO, FECHA:r.FECHA, LAT:r.LAT, LON:r.LON, COMBUSTIBLE:r.COMBUSTIBLE, LITROS:r.LITROS, PERSONA_ATIENDE:r.PERSONA_ATIENDE, COMENTARIOS:r.COMENTARIOS, ARCHIVO:r.ARCHIVO, MANTENCION:r.MANTENCION_N});
     const f = r.ACTIVIDAD === NR ? null : DEMO_DB.filas.find(x => String(x.N_SAP)===r.N_SAP);
     if(f){
       f.Actividad = r.ACTIVIDAD; f.Fecha_Registro = r.FECHA; f["Técnico que ejecuta"] = r.TECNICO;
@@ -1557,10 +1573,32 @@ async function cargarCola(){
 }
 
 /* ---------- cola offline ---------- */
+const COLA_ATRASO_H = 2;   // horas sin enviar antes de avisar en rojo
 function pintarCola(){
-  const b = $("#bnCola"), n = S.cola.length;
-  b.className = "banner" + (n ? " cola" : "");
-  b.textContent = n ? `⏳ ${n} registro${n>1?"s":""} pendiente${n>1?"s":""} de envío · toca para reintentar` : "";
+  const b = $("#bnCola"), n = S.cola.length, pl = n > 1 ? "s" : "";
+  if(!n){ b.className = "banner"; b.textContent = ""; pintarColaInicio(); return; }
+  const t0 = Math.min(...S.cola.map(c => c.t || Date.now())), horas = (Date.now() - t0) / 3600000;
+  const atrasada = horas >= COLA_ATRASO_H;
+  b.className = "banner cola" + (atrasada ? " atrasada" : "");
+  b.textContent = atrasada
+    ? `⚠️ ${n} registro${pl} SIN ENVIAR desde las ${horaTxt(t0)} (hace ${tiempoTxt(horas)}). No se ha${n > 1 ? "n" : ""} guardado en SharePoint: busca señal y toca aquí para reintentar.`
+    : `⏳ ${n} registro${pl} pendiente${pl} de envío · toca para reintentar`;
+  pintarColaInicio();
+}
+const horaTxt = t => new Date(t).toLocaleTimeString("es-CL", {hour:"2-digit", minute:"2-digit"}) + (new Date(t).toDateString() === new Date().toDateString() ? "" : " del " + new Date(t).toLocaleDateString("es-CL", {day:"2-digit", month:"2-digit"}));
+const tiempoTxt = h => h < 1 ? `${Math.max(1, Math.round(h*60))} min` : h < 48 ? `${Math.floor(h)} h` : `${Math.floor(h/24)} días`;
+/* Tarjeta en el inicio con el detalle de lo que no se ha enviado */
+function pintarColaInicio(){
+  const box = $("#homeCola"); if(!box) return;
+  const n = S.cola.length;
+  if(!n){ box.innerHTML = ""; return; }
+  const t0 = Math.min(...S.cola.map(c => c.t || Date.now())), atrasada = (Date.now() - t0) / 3600000 >= COLA_ATRASO_H;
+  box.innerHTML = `<div class="bloque" style="border:2px solid ${atrasada ? "#E3342F" : "#9DB7DE"};margin-top:12px">
+    <h3 style="margin-bottom:6px">${atrasada ? "⚠️" : "⏳"} ${n} registro${n > 1 ? "s" : ""} sin enviar</h3>
+    ${S.cola.map(c => { const r = (c.payload && c.payload.registro) || {}; return `<div style="font-size:13px;padding:5px 0;border-top:1px solid var(--borde)"><b>${esc(txt(r.ACTIVIDAD).toLowerCase())}</b> · SAP ${esc(r.N_SAP)} · ${esc(r.PACIENTE || "")}<br><small style="color:var(--gris)">Guardado en el teléfono a las ${horaTxt(c.t || Date.now())}${c.intentos ? ` · ${c.intentos} intento${c.intentos > 1 ? "s" : ""} fallido${c.intentos > 1 ? "s" : ""}` : ""}</small></div>`; }).join("")}
+    <div style="font-size:12px;color:var(--gris);margin:6px 0 8px">Se reintenta solo cada minuto cuando hay señal. No desinstales la app ni borres los datos del navegador hasta que se envíen.</div>
+    <button class="btn pri" id="btnColaReintentar" style="width:100%">Reintentar ahora</button></div>`;
+  $("#btnColaReintentar").onclick = procesarCola;
 }
 let enviandoCola = false;
 async function procesarCola(){
@@ -1577,7 +1615,7 @@ async function procesarCola(){
 }
 $("#bnCola").onclick = procesarCola;
 window.addEventListener("online", procesarCola);
-setInterval(procesarCola, 60000);
+setInterval(() => { procesarCola(); pintarCola(); }, 60000);
 
 /* ---------- historial ---------- */
 let tH;
@@ -2036,6 +2074,8 @@ $("#admTabs").addEventListener("click", ev => {
   $("#adm-lis").style.display = b.dataset.t === "lis" ? "" : "none";
   $("#adm-equ").style.display = b.dataset.t === "equ" ? "" : "none";
   $("#adm-sol").style.display = b.dataset.t === "sol" ? "" : "none";
+  $("#adm-map").style.display = b.dataset.t === "map" ? "" : "none";
+  if(b.dataset.t === "map") abrirMapa();
   if(b.dataset.t === "sol") abrirSolicitudes();
   if(b.dataset.t === "equ") buscarEquiposAdm();
   if(b.dataset.t === "lis") abrirListas();
@@ -2116,6 +2156,7 @@ function pintarActividad(todos){
 
 function pintarAlertas(){
   try{ pintarCalidad(); }catch(e){}
+  if(DUP.regs) pintarDuplicados(); cargarDuplicados();
   const z = $("#admZona").value, box = $("#admAle");
   const base = S.equipos.filter(e => !z || e.zona === z);
   const activos = base.filter(conPaciente).map(e => ({e, m: estadoMant(e)}));
@@ -2134,6 +2175,104 @@ function pintarAlertas(){
     seccion("⏱️ Krafter / Hyundai sin lectura de horómetro", sinHoro.length, "", sinHoro.map(({e}) => `<div class="al"><b>SAP ${esc(e.sap)}</b> · ${esc(e.tipo)} · ${esc(e.zona)}<br>${esc(e.paciente)}</div>`).join(""), false);
 }
 $("#admZona").addEventListener("change", pintarAlertas);
+
+/* ---------- Posibles duplicados (últimos 7 días) ----------
+   Mismo N° SAP el mismo día con la misma actividad repetida o registrado por técnicos distintos.
+   (Retiro + entrega del mismo equipo el mismo día por el mismo técnico es normal y no se marca.) */
+const DUP = {regs: null, t: 0, cargando: false};
+async function cargarDuplicados(forzar){
+  if(DUP.cargando) return;
+  if(!forzar && DUP.regs && Date.now() - DUP.t < 5*60000){ pintarDuplicados(); return; }
+  DUP.cargando = true; if(!DUP.regs) $("#admDup").innerHTML = `<div class="vacio" style="padding:10px">Buscando registros duplicados…</div>`;
+  try{
+    const d0 = new Date(); d0.setHours(0,0,0,0); d0.setDate(d0.getDate() - 6);
+    const r = await api("registros", {desde: d0.toISOString(), hasta: new Date(Date.now() + 60000).toISOString()});
+    DUP.regs = r.registros || r.value || []; DUP.t = Date.now();
+    pintarDuplicados();
+  }catch(e){ $("#admDup").innerHTML = `<div class="vacio" style="padding:10px">No se pudieron revisar duplicados: ${esc(e.message)}</div>`; }
+  DUP.cargando = false;
+}
+function buscarDuplicados(regs, zona){
+  const g = {};
+  regs.filter(x => !esAnulado(x) && txt(x.N_SAP) && fechaDe(x.FECHA) && (!zona || txt(x.ZONA) === zona)).forEach(x => {
+    const k = txt(x.N_SAP) + "|" + isoDia(fechaDe(x.FECHA)); (g[k] = g[k] || []).push(x);
+  });
+  return Object.values(g).filter(l => {
+    if(l.length < 2) return false;
+    const acts = l.map(x => txt(x.ACTIVIDAD).toUpperCase()), tecs = new Set(l.map(x => norm(x.TECNICO)));
+    return new Set(acts).size < acts.length || tecs.size > 1;
+  }).map(l => l.sort((a,b) => fechaDe(a.FECHA) - fechaDe(b.FECHA))).sort((a,b) => fechaDe(b[0].FECHA) - fechaDe(a[0].FECHA));
+}
+function pintarDuplicados(){
+  const l = buscarDuplicados(DUP.regs || [], $("#admZona").value);
+  $("#admDup").innerHTML = `<details class="bloque"${l.length ? " open" : ""}><summary>🔁 Posibles registros duplicados (7 días)<span class="cnt${l.length ? " r" : ""}">${l.length}</span></summary>
+    ${l.length ? `<div style="font-size:12px;color:var(--gris);margin:6px 0">Mismo equipo el mismo día con la actividad repetida o por técnicos distintos. Si uno sobra, anúlalo.</div>` + l.map(grupo => `<div class="al"><b>SAP ${esc(grupo[0].N_SAP)}</b> · ${esc(grupo[0].PACIENTE || "")} · ${esc(grupo[0].ZONA)} · ${fechaTxt(grupo[0].FECHA)}
+      ${grupo.map(x => { const u = urlPdf(x); return `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid var(--borde);padding:5px 0;margin-top:4px;font-size:13px"><span>${horaTxt(fechaDe(x.FECHA))} · <b>${esc(txt(x.ACTIVIDAD).toLowerCase())}</b> · ${esc(x.TECNICO)}${u ? ` · <a href="${u}" target="_blank" rel="noopener">📄 PDF</a>` : ""}</span>${x.ID ? `<button class="btn sec" data-dupanul="${esc(x.ID)}" style="padding:4px 8px;font-size:12px;color:#a61b1b;flex:none">🚫 Anular</button>` : ""}</div>`; }).join("")}</div>`).join("")
+      : `<div class="vacio" style="padding:12px">Sin duplicados en los últimos 7 días 👌</div>`}</details>`;
+}
+$("#admDup").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-dupanul]"); if(!b) return;
+  const x = (DUP.regs || []).find(r => String(r.ID) === b.dataset.dupanul); if(x) abrirAnulacion(x);
+});
+
+/* ---------- Mapa del día (puntos GPS de los registros) ---------- */
+const MAPA = {map: null, capa: null, regs: []};
+const COLORES_TEC = ["#E3342F","#1F5FBF","#2E9D5B","#E08A00","#8E44AD","#16A2B8","#C2185B","#5D6D7E","#7CB342","#6D4C41"];
+async function cargarLeaflet(){
+  if(window.L) return;
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+  await cargarScript("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js");
+}
+function abrirMapa(){
+  if(!$("#mapDia").value) $("#mapDia").value = isoDia(new Date());
+  const sel = $("#mapTec"), v = sel.value;
+  sel.innerHTML = `<option value="">Todos</option>` + CONFIG.TECNICOS.map(t => `<option${t === v ? " selected" : ""}>${esc(t)}</option>`).join("");
+  cargarMapa();
+}
+$("#mapVer").onclick = cargarMapa;
+$("#mapTec").onchange = () => pintarMapa();
+async function cargarMapa(){
+  const d = $("#mapDia").value; if(!d) return;
+  $("#mapInfo").innerHTML = `<div class="vacio" style="padding:10px">Cargando…</div>`;
+  try{
+    await cargarLeaflet();
+    const r = await api("registros", {desde: new Date(d+"T00:00:00").toISOString(), hasta: new Date(d+"T23:59:59").toISOString()});
+    MAPA.regs = (r.registros || r.value || []).filter(x => !esAnulado(x) && fechaDe(x.FECHA)).sort((a,b) => fechaDe(a.FECHA) - fechaDe(b.FECHA));
+    pintarMapa();
+  }catch(e){ $("#mapInfo").innerHTML = `<div class="vacio" style="padding:10px">No se pudo cargar el mapa: ${esc(e.message)}</div>`; }
+}
+function pintarMapa(){
+  if(!window.L) return;
+  const tecSel = $("#mapTec").value, regs = MAPA.regs.filter(x => !tecSel || txt(x.TECNICO) === tecSel);
+  if(!MAPA.map){
+    MAPA.map = L.map("mapa", {zoomControl: true}).setView([-32.95, -71.3], 9);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(MAPA.map);
+  }
+  setTimeout(() => MAPA.map.invalidateSize(), 50);
+  if(MAPA.capa) MAPA.capa.remove();
+  MAPA.capa = L.layerGroup().addTo(MAPA.map);
+  const tecs = [...new Set(MAPA.regs.map(x => txt(x.TECNICO) || "—"))].sort(), color = t => COLORES_TEC[tecs.indexOf(t) % COLORES_TEC.length];
+  const porTec = {}, limites = [];
+  regs.forEach(x => {
+    const t = txt(x.TECNICO) || "—", la = parseFloat(String(x.LAT ?? "").replace(",", ".")), lo = parseFloat(String(x.LON ?? "").replace(",", "."));
+    const p = porTec[t] = porTec[t] || {con: [], sin: []};
+    if(isNaN(la) || isNaN(lo) || (!la && !lo)){ p.sin.push(x); return; }
+    p.con.push([la, lo]); limites.push([la, lo]);
+    const u = urlPdf(x);
+    L.circleMarker([la, lo], {radius: 10, color: "#fff", weight: 2, fillColor: color(t), fillOpacity: .95}).addTo(MAPA.capa)
+      .bindTooltip(String(p.con.length), {permanent: true, direction: "center", className: "mapNum"})
+      .bindPopup(`<b>${horaTxt(fechaDe(x.FECHA))} · ${esc(txt(x.ACTIVIDAD).toLowerCase())}</b><br>SAP ${esc(x.N_SAP)} · ${esc(x.PACIENTE || "")}<br>${esc(x.DIRECCION || "")}${x.COMUNA ? ", " + esc(x.COMUNA) : ""}<br>Técnico: ${esc(t)}${u ? `<br><a href="${u}" target="_blank" rel="noopener">📄 Ver PDF</a>` : ""}`);
+  });
+  Object.entries(porTec).forEach(([t, p]) => { if(p.con.length > 1) L.polyline(p.con, {color: color(t), weight: 3, opacity: .6, dashArray: "6 6"}).addTo(MAPA.capa); });
+  if(limites.length) MAPA.map.fitBounds(limites, {padding: [30, 30], maxZoom: 15});
+  const sinGps = Object.values(porTec).reduce((a, p) => a + p.sin.length, 0);
+  $("#mapInfo").innerHTML = !regs.length ? `<div class="vacio" style="padding:10px">Sin registros ese día${tecSel ? " para " + esc(tecSel) : ""}.</div>` :
+    `<div class="bloque"><h3>${regs.length} registro${regs.length > 1 ? "s" : ""} · ${limites.length} con GPS</h3>
+      ${Object.entries(porTec).sort((a,b) => (b[1].con.length + b[1].sin.length) - (a[1].con.length + a[1].sin.length)).map(([t, p]) => { const l = regs.filter(x => (txt(x.TECNICO) || "—") === t);
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--borde);font-size:13px"><span style="width:14px;height:14px;border-radius:50%;background:${color(t)};flex:none"></span><span style="flex:1"><b>${esc(t)}</b> · ${l.length} visita${l.length > 1 ? "s" : ""} · ${horaTxt(fechaDe(l[0].FECHA))}–${horaTxt(fechaDe(l[l.length-1].FECHA))}${p.sin.length ? `<br><small style="color:#a15c00">${p.sin.length} sin GPS: ${p.sin.map(x => "SAP " + esc(x.N_SAP)).join(", ")}</small>` : ""}</span></div>`; }).join("")}
+      <div style="font-size:12px;color:var(--gris);margin-top:6px">El número de cada punto es el orden de visita de ese técnico y la línea punteada une su recorrido. Toca un punto para ver el detalle.</div>${sinGps ? `<div style="font-size:12px;color:var(--gris)">Los registros sin GPS no aparecen en el mapa.</div>` : ""}</div>`;
+}
+
 
 /* ---------- Datos por revisar en el Excel (calidad de datos) ---------- */
 function revisarCalidad(z){
@@ -2374,7 +2513,7 @@ async function enviarAjuste(x, estado, cambios, motivo, quien){
     const r = await api("corregir", {itemId: String(x.ID), campos, carpeta: txt(x.ARCHIVO) ? carpeta : "", pdf: txt(x.ARCHIVO) ? {nombre, base64: pdf64} : null});
     if(r && r.ok === false) throw new Error("el flujo respondió error");
     Object.assign(x, campos);
-    cerrarModal(); pintarActividad(ADM.regs); toast((estado === "ANULADO" ? "Registro anulado" : "Corrección guardada") + aviso);
+    cerrarModal(); pintarActividad(ADM.regs); if(DUP.regs) pintarDuplicados(); toast((estado === "ANULADO" ? "Registro anulado" : "Corrección guardada") + aviso);
   }catch(e){ est.textContent = "❌ No se pudo guardar: " + e.message; btn.disabled = false; }
 }
 
