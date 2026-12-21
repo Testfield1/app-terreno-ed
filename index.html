@@ -36,6 +36,11 @@ header.sub .logo{height:24px;padding:3px 6px}
 header .tec{font-size:12px;opacity:.9;text-align:right;cursor:pointer}
 .banner{padding:8px 16px;font-size:13px;display:none}
 .banner.demo{display:block;background:#FFF4D6;color:#7A5200}
+.eqmed{border:1px solid var(--borde);border-radius:12px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.eqmed .n{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--gris)}
+.eqmed .x{position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:#a61b1b;padding:2px 6px}
+.eqmed .full{grid-column:1/-1}
+.eqmed select,.eqmed input{width:100%}
 .banner.cola{display:block;background:#E8F0FB;color:var(--azul);cursor:pointer}
 .leaflet-tooltip.mapNum{background:transparent;border:0;box-shadow:none;color:#fff;font-weight:700;font-size:11px;padding:0}.leaflet-tooltip.mapNum:before{display:none}
 .banner.cola.atrasada{background:#FDE2E2;color:#9B1C1C;font-weight:600}
@@ -292,7 +297,7 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
         <button data-ir="envios"><div class="ico" style="background:#E7F5EC">✅</div><div><b>Mis envíos</b><small>Revisa si tus registros llegaron a SharePoint</small></div></button>
       </div>
       <button class="adminlink" id="btnAdmin">⚙️ Administración</button>
-      <div class="ver">Chilquinta Distribución · Programa ED · v4.9</div>
+      <div class="ver">Chilquinta Distribución · Programa ED · v5.0</div>
     </section>
 
     <!-- LISTA EQUIPOS -->
@@ -370,6 +375,13 @@ html.oscuro [style*="color:#AD1457"]{color:#F48FB1!important}html.oscuro [style*
           <div class="msg">Indica si se hizo mantención</div>
         </div>
         <label class="campo" id="campoReparado" style="display:none;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="iReparado" style="width:auto"> <span>Equipo reparado: quitar el aviso de <b>falla</b></span></label>
+        <div class="campo" data-c="eqmed" id="campoEqMed" style="display:none">
+          <label>🩺 Equipo médico del paciente <span class="req" id="reqEqMed">*</span></label>
+          <div style="font-size:12px;color:var(--gris);margin:-2px 0 6px">Marca, modelo y potencia (W) de lo que el paciente conecta. Hasta 3 equipos.</div>
+          <div id="eqMedLista"></div>
+          <button type="button" class="btn sec" id="btnEqMedMas" style="width:100%;padding:9px;margin-top:6px">+ Agregar otro equipo médico</button>
+          <div class="msg" id="msgEqMed">Completa marca, modelo y potencia</div>
+        </div>
         <div class="campo"><label>Comentarios</label><textarea id="iComentarios"></textarea></div>
         <div id="camposComb">
           <div class="campo" data-c="comb"><label>Carga de combustible <span class="req">*</span></label>
@@ -516,6 +528,7 @@ const CONFIG = {
   },
   SOLICITUDES: [],
   MOTIVOS_NO_ENTREGA: ["PACIENTE NO UBICADO / NADIE EN EL DOMICILIO","DIRECCIÓN NO EXISTE O INCORRECTA","PACIENTE O FAMILIA RECHAZA EL EQUIPO","PACIENTE FALLECIDO","PACIENTE HOSPITALIZADO","DOMICILIO SIN CONDICIONES PARA LA INSTALACIÓN","YA CUENTA CON EQUIPO","OTRO (DETALLAR EN COMENTARIOS)"],
+  MARCAS_EQ_MEDICO: ["PHILIPS","RESMED","INVACARE","DEVILBISS","YUWELL","DRIVE","INOGEN","AIRSEP","OTRA"],
   MOTIVOS_RETIRO_NR: ["NADIE EN EL DOMICILIO","PACIENTE O FAMILIA SE NIEGA A DEVOLVER EL EQUIPO","EQUIPO NO SE ENCUENTRA EN EL DOMICILIO","DIRECCIÓN INCORRECTA","PACIENTE AÚN REQUIERE EL EQUIPO","SIN ACCESO / RIESGO EN TERRENO","OTRO (DETALLAR EN COMENTARIOS)"],
   MOTIVOS_RETIRO: ["FALLECIMIENTO","ALTA MÉDICA","NO RENOVACIÓN DE VIGENCIA","CAMBIO DE DOMICILIO","CAMBIO DE EQUIPO","FALLA DEL EQUIPO","OTRO"],
   MANTENCIONES: ["1ra mantención","2da mantención","3ra mantención","4ta mantención","5ta mantención","6ta mantención"],
@@ -613,6 +626,7 @@ function equipoDesdeFila(f){
     comuna: txt(k["COMUNA"]), actividad: txt(k["Actividad"]).toUpperCase(), status: txt(k["STATUS"]),
     fechaReg: k["Fecha_Registro"], tecnico: txt(k["Técnico que ejecuta"]), observaciones: k["OBSERVACIONES"],
     mantenciones: CONFIG.MANTENCIONES.map(c => k[c] || ""),
+    eqMedico: eqMedTexto(eqMedDesdeCols(k)),
     horometro: (k["HOROMETRO"] === "" || k["HOROMETRO"] === null || k["HOROMETRO"] === undefined || isNaN(parseFloat(String(k["HOROMETRO"]).replace(",", ".")))) ? null : parseFloat(String(k["HOROMETRO"]).replace(",", "."))
   };
 }
@@ -703,7 +717,9 @@ const DEMO_DB = (() => {
       "Fecha_Registro": new Date(Date.now() - i*86400000*3).toISOString(), "Técnico que ejecuta": rnd(CONFIG.TECNICOS,i),
       "OBSERVACIONES": libre ? `RETIRO POR ${rnd(CONFIG.MOTIVOS_RETIRO,i)} ${ddmmyyyy(new Date(Date.now()-i*86400000))} ${rnd(CONFIG.TECNICOS,i).toUpperCase()}` : 45800 + i*12,
       "1ra mantención": (!libre && i%3===0) ? 46000 + i*3 : "", "2da mantención": (!libre && i%9===0) ? 46200 + i : "",
-      "HOROMETRO": libre ? "" : (i%4===0 ? "" : [4, 18, 66, 95, 115, 300][i%6])
+      "HOROMETRO": libre ? "" : (i%4===0 ? "" : [4, 18, 66, 95, 115, 300][i%6]),
+      ...((!libre && i%2===0) ? (i%4===0 ? {MARCA_EQUIPO:"PHILIPS | DEVILBISS", MODELO_EQUIPO:"EVERFLO | VACU-AIDE", POTENCIA_EQUIPO:"350 | 90"}
+        : {MARCA_EQUIPO:"YUWELL", MODELO_EQUIPO:"7F-5", POTENCIA_EQUIPO:400}) : {})
     });
   }
   const hist = filas.filter(f=>f.NOMBRE_PACIENTE).slice(0,20).map((f,i)=>({ ID: 500+i, N_SERIE: f["N° SERIE"],
@@ -754,6 +770,8 @@ async function demoApi(accion, d){
       if(r.OBSERVACIONES_EXCEL) f.OBSERVACIONES = r.OBSERVACIONES_EXCEL;
       if(r.MANTENCION_COLUMNA) f[r.MANTENCION_COLUMNA] = r.FECHA;
       if(r.HOROMETRO) f.HOROMETRO = parseFloat(r.HOROMETRO);
+      if(r.EQUIPO_MEDICO) EQMED_COLS.forEach(c => f[c] = r[c]);
+      if(r.ACTIVIDAD==="RETIRO") EQMED_COLS.forEach(c => f[c] = "");
     }
     return {ok:true, archivo:r.ARCHIVO};
   }
@@ -1060,10 +1078,69 @@ function abrirForm(e){
   if(!nr && e.sap) cargarUltimasVisitas(e.sap);
   $$("#segDisp button").forEach(b => b.classList.toggle("sel", b.dataset.v === "ENTREGA"));
   $("#iReparado").checked = false;
+  S.eqMed = (S.modo === "insp" && e.eqMedico) ? eqMedDesdeTexto(e.eqMedico) : [];
+  if(!S.eqMed.length) S.eqMed = [{marca:"", modelo:"", potencia:""}];
+  pintarEqMed();
   actualizarCamposActividad();
   ir("form", nr ? "Entrega no realizada" : ent ? "Entrega de equipo" : "SAP " + e.sap);
   if(!S.gps || Date.now() - S.gps.t > 120000) capturarGps(true);
 }
+/* ---------- Equipo médico del paciente: marca, modelo y potencia ----------
+   Excel y lista: MARCA_EQUIPO, MODELO_EQUIPO, POTENCIA_EQUIPO (si hay varios equipos, separados por " | " en el mismo orden).
+   Dentro de la app se maneja como texto "MARCA · MODELO · 350 W | ...". */
+const EQMED_MAX = 3;
+const EQMED_COLS = ["MARCA_EQUIPO","MODELO_EQUIPO","POTENCIA_EQUIPO"];
+const soloW = v => String(v ?? "").replace(/[^\d.,]/g, "").replace(",", ".");
+const eqMedCompleto = x => x.marca && x.modelo && +x.potencia > 0;
+const eqMedVacio = x => !x.marca && !x.modelo && !x.potencia;
+function eqMedDesdeTexto(t){
+  return txt(t).split("|").map(x => x.split("·").map(y => y.trim())).filter(p => p.join("")).slice(0, EQMED_MAX)
+    .map(p => ({marca: p[0] || "", modelo: p[1] || "", potencia: soloW(p[2])}));
+}
+function eqMedTexto(l){ return l.filter(eqMedCompleto).map(x => `${x.marca} · ${x.modelo} · ${x.potencia} W`).join(" | "); }
+function eqMedDesdeCols(k){
+  const c = EQMED_COLS.map(n => String(k[n] ?? "").split("|").map(x => x.trim()));
+  const n = Math.min(EQMED_MAX, Math.max(...c.map(a => a.length))), l = [];
+  for(let i = 0; i < n; i++){ const x = {marca: c[0][i] || "", modelo: c[1][i] || "", potencia: soloW(c[2][i])}; if(!eqMedVacio(x)) l.push(x); }
+  return l;
+}
+function eqMedCols(l){
+  const ok = l.filter(eqMedCompleto);
+  return {MARCA_EQUIPO: ok.map(x => x.marca).join(" | "), MODELO_EQUIPO: ok.map(x => x.modelo).join(" | "), POTENCIA_EQUIPO: ok.map(x => String(Math.round(+x.potencia))).join(" | ")};
+}
+function opcionesCon(lista, v, otra){
+  const sel = lista.includes(v) ? v : (v ? otra : "");
+  return `<option value="">Marca…</option>` + lista.map(o => `<option${o === sel ? " selected" : ""}>${esc(o)}</option>`).join("");
+}
+const marcaOtra = () => CONFIG.MARCAS_EQ_MEDICO.find(x => /^OTR/.test(x)) || "OTRA";
+function pintarEqMed(){
+  const l = S.eqMed, otraM = marcaOtra();
+  $("#eqMedLista").innerHTML = l.map((x, i) => {
+    const mOtra = x.marca && !CONFIG.MARCAS_EQ_MEDICO.includes(x.marca) || x.marca === otraM;
+    return `<div class="eqmed" data-i="${i}"><div class="n">Equipo médico ${i+1}</div>${l.length > 1 ? `<button type="button" class="x" data-eqdel="${i}" aria-label="Quitar">×</button>` : ""}
+      <div class="full"><select data-eq="marcaSel">${opcionesCon(CONFIG.MARCAS_EQ_MEDICO, x.marca, otraM)}</select></div>
+      ${mOtra ? `<input class="full" data-eq="marca" placeholder="Escribe la marca" value="${esc(x.marca === otraM ? "" : x.marca)}">` : ""}
+      <input data-eq="modelo" placeholder="Modelo" value="${esc(x.modelo)}">
+      <input data-eq="potencia" type="number" inputmode="numeric" min="1" step="1" placeholder="Potencia (W)" value="${esc(x.potencia)}">
+    </div>`; }).join("");
+  $("#btnEqMedMas").style.display = l.length < EQMED_MAX ? "" : "none";
+}
+function leerEqMed(){
+  const otraM = marcaOtra();
+  $$("#eqMedLista .eqmed").forEach(d => {
+    const x = S.eqMed[+d.dataset.i], q = k => d.querySelector(`[data-eq="${k}"]`);
+    if(!x) return;
+    const ms = q("marcaSel").value;
+    x.marca = ms === otraM ? (q("marca") ? txt(q("marca").value).toUpperCase() : "") : ms;
+    x.modelo = txt(q("modelo").value).toUpperCase(); x.potencia = txt(q("potencia").value);
+  });
+}
+$("#eqMedLista").addEventListener("change", ev => { leerEqMed(); if(ev.target.matches("select")){ const d = ev.target.closest(".eqmed"), x = S.eqMed[+d.dataset.i];
+  if(/^OTR/.test(ev.target.value)) x.marca = ev.target.value; pintarEqMed(); } });
+$("#eqMedLista").addEventListener("input", leerEqMed);
+$("#eqMedLista").addEventListener("click", ev => { const b = ev.target.closest("[data-eqdel]"); if(!b) return; leerEqMed(); S.eqMed.splice(+b.dataset.eqdel, 1); pintarEqMed(); programarBorrador(); });
+$("#btnEqMedMas").onclick = () => { leerEqMed(); if(S.eqMed.length < EQMED_MAX){ S.eqMed.push({marca:"", modelo:"", potencia:""}); pintarEqMed(); } };
+const usaEqMed = () => S.actividad === "INSPECCIÓN" || S.actividad === "ENTREGA";
 function actualizarCamposActividad(){
   const cnu = S.actividad === "CLIENTE NO UBICADO", nr = S.actividad === NR, rnr = S.actividad === RNR;
   $("#camposAtencion").style.display = cnu ? "none" : "";
@@ -1083,6 +1160,8 @@ function actualizarCamposActividad(){
   $("#campoReparado").style.display = (mr && S.actual && esFalla(S.actual)) ? "flex" : "none";
   $("#campoMant").style.display = conMant ? "" : "none";
   $("#campoHoro").style.display = (conMant && S.actual && usaHoras(S.actual)) ? "" : "none";
+  $("#campoEqMed").style.display = usaEqMed() ? "" : "none";
+  $("#reqEqMed").style.display = S.actividad === "ENTREGA" ? "" : "none";
   if($("#fotosGuia")) pintarFotos();
 }
 $("#segDisp").addEventListener("click", ev => {
@@ -1300,6 +1379,7 @@ function validar(){
     if(S.comb==="SI") err += marcar("litros", !$("#iLitros").value);
   }
   err += marcar("fotos", S.fotos.length===0);
+  if(S.actividad === "ENTREGA"){ leerEqMed(); const ll = S.eqMed.filter(x => !eqMedVacio(x)); err += marcar("eqmed", !ll.length || !ll.every(eqMedCompleto)); }
   if(!S.tecnico){ elegirTecnico(); return false; }
   if(err){ const p = $(".campo.error"); if(p) p.scrollIntoView({behavior:"smooth", block:"center"}); toast("Revisa los campos marcados"); }
   return !err;
@@ -1340,6 +1420,8 @@ function armarRegistro(){
     TECNICO: S.tecnico, LAT: S.gps ? String(S.gps.lat) : "", LON: S.gps ? String(S.gps.lon) : "",
     ARCHIVO: mr ? `${e.sap}_${tipo}_${mes}_RESPALDO` : `${pac.PRODUCTO || e.sap}_${tipo}_${mes}_${pac.RUT_PACIENTE || "SINRUT"}`,
     REPARADO: mr && $("#iReparado").checked ? "SI" : "",
+    ...(() => { if(!usaEqMed()) return {EQUIPO_MEDICO: "", ...eqMedCols([])}; leerEqMed(); const ok = S.eqMed.filter(eqMedCompleto);
+      return {EQUIPO_MEDICO: eqMedTexto(ok), ...eqMedCols(ok)}; })(),
     NOTIFICAR: ["ENTREGA","RETIRO","CLIENTE NO UBICADO",NR,RNR].includes(S.actividad)
   };
 }
@@ -1351,6 +1433,7 @@ $("#btnGuardar").onclick = () => {
   const mrc = r.ACTIVIDAD === MR;
   const filas = [["Actividad", r.ACTIVIDAD],["N° SAP", r.N_SAP],["Paciente", r.PACIENTE],["Dirección", r.DIRECCION ? `${r.DIRECCION}, ${r.COMUNA}` : ""],["Zona", (r.ACTIVIDAD==="ENTREGA" || r.ACTIVIDAD===NR) ? r.ZONA : ""],
     [(r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "Motivo" : "Motivo retiro", r.MOTIVO_RETIRO],["Mantención", (r.ACTIVIDAD==="INSPECCIÓN" || mrc) ? (r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica") : ""],["Horómetro", r.HOROMETRO ? `${r.HOROMETRO} h` : ""],
+    ...eqMedDesdeTexto(r.EQUIPO_MEDICO).flatMap((x, i, l) => { const n = l.length > 1 ? ` ${i+1}` : ""; return [[`Marca equipo médico${n}`, x.marca], [`Modelo equipo médico${n}`, x.modelo], [`Potencia equipo médico${n}`, `${x.potencia} W`]]; }),
     ["Reparado", r.REPARADO ? "Sí, se quita el aviso de falla" : ""],
     ["Atiende", (cnu || mrc) ? "" : `${r.PERSONA_ATIENDE} (${r.RUT_ATIENDE})`],["Combustible", (cnu || mrc || r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "" : (r.COMBUSTIBLE==="SI" ? `Sí, ${r.LITROS} L` : "No")],
     ["Fotos", S.fotos.length],["Técnico", r.TECNICO],["Aviso comercial", r.NOTIFICAR ? "Sí, se enviará correo" : "No"],
@@ -1376,6 +1459,10 @@ function revisionEnvio(r){
   const a = r.ACTIVIDAD, e = S.actual || {};
   if((a === "INSPECCIÓN" || a === MR) && txt(r.COMENTARIOS).length < 10) av.push("El comentario está vacío o es muy corto: describe el estado del equipo.");
   if(r.HOROMETRO && e.horometro !== null && e.horometro !== undefined && +r.HOROMETRO - e.horometro > 150) av.push(`El horómetro subió ${Math.round(+r.HOROMETRO - e.horometro)} h desde la última lectura (${e.horometro} h): revisa que esté bien escrito.`);
+  if(a === "INSPECCIÓN"){ const ll = S.eqMed.filter(x => !eqMedVacio(x));
+    if(!ll.length) av.push("No se registró el equipo médico del paciente (marca, modelo y potencia).");
+    else if(!ll.every(eqMedCompleto)) av.push("Hay un equipo médico incompleto: falta marca, modelo o potencia (no se guardará).");
+    if(S.actual && S.actual.eqMedico && !r.EQUIPO_MEDICO && ll.length) av.push("Se borraría el equipo médico que ya estaba registrado."); }
   if(a === "ENTREGA" && !telValido(r.TELEFONO1)) av.push("El teléfono 1 del paciente no tiene 9 dígitos.");
   if(!r.LAT && a !== MR) av.push("No se capturó la ubicación GPS (toca 📍 en el formulario si quieres agregarla).");
   if(a === "ENTREGA" && r.PERSONA_ATIENDE && norm(r.PERSONA_ATIENDE) === norm(r.PACIENTE)) av.push("La persona que atiende es el mismo paciente: confírmalo.");
@@ -1410,7 +1497,7 @@ function programarBorrador(){ clearTimeout(tBorr); tBorr = setTimeout(guardarBor
 function guardarBorrador(){
   if(!$("#v-form").classList.contains("activa") || !S.actual) return;
   const b = {t: Date.now(), modo: S.modo, sap: S.actual.sap || "", tecnico: S.tecnico, actividad: S.actividad, mant: S.mant, comb: S.comb,
-    entPend: S.entPend ? S.entPend.id : "", reparado: $("#iReparado").checked, valores: Object.fromEntries(CAMPOS_BORR.map(c => [c, $(c).value])), fotos: S.fotos,
+    entPend: S.entPend ? S.entPend.id : "", reparado: $("#iReparado").checked, eqMed: (leerEqMed(), S.eqMed), valores: Object.fromEntries(CAMPOS_BORR.map(c => [c, $(c).value])), fotos: S.fotos,
     titulo: S.modo === "nr" ? "Entrega no realizada" : (S.actual.sap ? `SAP ${S.actual.sap}` : "Registro") + (S.actual.paciente ? " · " + S.actual.paciente : $("#iPaciente").value ? " · " + $("#iPaciente").value : "")};
   IDB.set("borrador", b).catch(() => {});
 }
@@ -1442,6 +1529,7 @@ function restaurarBorrador(b){
   if(b.valores["#iZona"]){ $("#iZona").value = b.valores["#iZona"]; llenarComunas(); }
   CAMPOS_BORR.forEach(c => { if(c !== "#iZona" && b.valores[c] !== undefined && b.valores[c] !== ""){ $(c).value = b.valores[c]; if(c === "#iEqNR") $(c).dispatchEvent(new Event("change")); } });
   $("#iReparado").checked = !!b.reparado;
+  if(Array.isArray(b.eqMed) && b.eqMed.length){ S.eqMed = b.eqMed; pintarEqMed(); }
   S.fotos = b.fotos || []; pintarFotos();
   $("#bnBorrador").style.display = "none";
   toast("Registro recuperado: revisa y guarda");
@@ -1493,8 +1581,9 @@ function aplicarLocal(r){
   if(r.OBSERVACIONES_EXCEL) e.observaciones = r.OBSERVACIONES_EXCEL;
   if(r.MANTENCION_N) e.mantenciones[r.MANTENCION_N-1] = r.FECHA;
   if(r.HOROMETRO) e.horometro = parseFloat(r.HOROMETRO);
+  if(r.EQUIPO_MEDICO) e.eqMedico = r.EQUIPO_MEDICO;
   if(r.ACTIVIDAD==="ENTREGA") Object.assign(e, {paciente:r.PACIENTE, rutPac:r.RUT_PACIENTE, producto:r.PRODUCTO, direccion:r.DIRECCION, comuna:r.COMUNA, tel1:r.TELEFONO1, tel2:r.TELEFONO2, zona:r.ZONA});
-  if(r.ACTIVIDAD==="RETIRO") Object.assign(e, {paciente:"", rutPac:"", producto:"", direccion:"", comuna:"", tel1:"", tel2:""});
+  if(r.ACTIVIDAD==="RETIRO") Object.assign(e, {paciente:"", rutPac:"", producto:"", direccion:"", comuna:"", tel1:"", tel2:"", eqMedico:""});
 }
 
 /* ---------- PDF (mismo formato que el de la app actual) ---------- */
@@ -1530,6 +1619,8 @@ function generarPdf(r, fotos){
   if(r.MOTIVO_RETIRO) extra.push([r.ACTIVIDAD === NR ? "MOTIVO NO ENTREGA" : r.ACTIVIDAD === RNR ? "MOTIVO NO RETIRO" : "MOTIVO RETIRO", r.MOTIVO_RETIRO]);
   if(r.ACTIVIDAD === "INSPECCIÓN" || r.ACTIVIDAD === MR) extra.push(["MANTENCIÓN", r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica"]);
   if(r.HOROMETRO) extra.push(["HORÓMETRO", `${r.HOROMETRO} h`]);
+  if(r.EQUIPO_MEDICO) eqMedDesdeTexto(r.EQUIPO_MEDICO).forEach((x, i, l) => { const n = l.length > 1 ? ` ${i+1}` : "";
+    extra.push([`MARCA EQ. MÉDICO${n}`, x.marca], [`MODELO EQ. MÉDICO${n}`, x.modelo], [`POTENCIA EQ. MÉDICO${n}`, `${x.potencia} W`]); });
   if(r.COMENTARIOS) extra.push(["COMENTARIOS", r.COMENTARIOS]);
   tabla("Detalle de la Actividad.", extra, y + 22);
   // una foto por página, centrada
@@ -2597,6 +2688,7 @@ const LISTAS = [
   {k:"MOTIVOS_RETIRO", t:"Motivos de retiro", may:true},
   {k:"MOTIVOS_NO_ENTREGA", t:"Motivos de entrega no realizada", may:true},
   {k:"MOTIVOS_RETIRO_NR", t:"Motivos de retiro no realizado", may:true},
+  {k:"MARCAS_EQ_MEDICO", t:"Marcas de equipo médico", may:true},
   {k:"COMUNAS", t:"Comunas por zona", may:true, zonas:true}
 ];
 /* La respuesta puede venir como objeto, como texto JSON o como archivo {$content: base64} */
@@ -2621,7 +2713,7 @@ function aplicarConfig(c){
 }
 function configActual(){
   return {version:1, actualizado:new Date().toISOString(), TECNICOS:CONFIG.TECNICOS.slice(), MOTIVOS_RETIRO:CONFIG.MOTIVOS_RETIRO.slice(),
-    MOTIVOS_NO_ENTREGA:CONFIG.MOTIVOS_NO_ENTREGA.slice(), MOTIVOS_RETIRO_NR:CONFIG.MOTIVOS_RETIRO_NR.slice(), SOLICITUDES:CONFIG.SOLICITUDES.slice(), COMUNAS:Object.fromEntries(CONFIG.ZONAS.map(z => [z, (CONFIG.COMUNAS[z]||[]).slice()]))};
+    MOTIVOS_NO_ENTREGA:CONFIG.MOTIVOS_NO_ENTREGA.slice(), MOTIVOS_RETIRO_NR:CONFIG.MOTIVOS_RETIRO_NR.slice(), MARCAS_EQ_MEDICO:CONFIG.MARCAS_EQ_MEDICO.slice(), SOLICITUDES:CONFIG.SOLICITUDES.slice(), COMUNAS:Object.fromEntries(CONFIG.ZONAS.map(z => [z, (CONFIG.COMUNAS[z]||[]).slice()]))};
 }
 async function cargarConfig(){
   try{ aplicarConfig(JSON.parse(localStorage.getItem("ed_config") || "null")); }catch(e){}
@@ -2678,7 +2770,7 @@ $("#lisGuardar").onclick = async () => {
   const c = LIS.borr; c.actualizado = new Date().toISOString();
   $("#lisGuardar").disabled = true; $("#lisEstado").textContent = "Guardando…";
   try{
-    await guardarConfigParcial(Object.fromEntries(["TECNICOS","MOTIVOS_RETIRO","MOTIVOS_NO_ENTREGA","MOTIVOS_RETIRO_NR","COMUNAS"].map(k => [k, c[k]])));
+    await guardarConfigParcial(Object.fromEntries(["TECNICOS","MOTIVOS_RETIRO","MOTIVOS_NO_ENTREGA","MOTIVOS_RETIRO_NR","MARCAS_EQ_MEDICO","COMUNAS"].map(k => [k, c[k]])));
     LIS.borr = configActual(); LIS.borr.actualizado = c.actualizado; LIS.sucio = false; CONFIG._ACTUALIZADO = c.actualizado;
     pintarListas(); actualizarInicio(); toast("Listas guardadas ✔");
   }catch(e){ $("#lisEstado").textContent = "❌ No se pudo guardar: " + e.message; $("#lisGuardar").disabled = false; }
