@@ -184,7 +184,7 @@ details.bloque[open] summary{margin-bottom:8px}
 .hoja{background:var(--blanco);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 .hoja h2{font-size:18px;margin-bottom:12px}
 .hoja .resumen{font-size:14px;line-height:1.6;margin-bottom:16px}
-.hoja .resumen b{display:inline-block;min-width:130px;color:var(--gris);font-weight:500}
+.hoja .resumen div{display:flex;gap:10px}.hoja .resumen b{flex:0 0 150px;color:var(--gris);font-weight:500}
 .hoja .acciones{display:flex;gap:10px}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
 .toast.vis{opacity:1}
@@ -1433,7 +1433,7 @@ $("#btnGuardar").onclick = () => {
   const mrc = r.ACTIVIDAD === MR;
   const filas = [["Actividad", r.ACTIVIDAD],["N° SAP", r.N_SAP],["Paciente", r.PACIENTE],["Dirección", r.DIRECCION ? `${r.DIRECCION}, ${r.COMUNA}` : ""],["Zona", (r.ACTIVIDAD==="ENTREGA" || r.ACTIVIDAD===NR) ? r.ZONA : ""],
     [(r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "Motivo" : "Motivo retiro", r.MOTIVO_RETIRO],["Mantención", (r.ACTIVIDAD==="INSPECCIÓN" || mrc) ? (r.MANTENCION_N ? `${r.MANTENCION_N}ª mantención` : "No aplica") : ""],["Horómetro", r.HOROMETRO ? `${r.HOROMETRO} h` : ""],
-    ...eqMedDesdeTexto(r.EQUIPO_MEDICO).flatMap((x, i, l) => { const n = l.length > 1 ? ` ${i+1}` : ""; return [[`Marca equipo médico${n}`, x.marca], [`Modelo equipo médico${n}`, x.modelo], [`Potencia equipo médico${n}`, `${x.potencia} W`]]; }),
+    ...eqMedDesdeTexto(r.EQUIPO_MEDICO).flatMap((x, i, l) => { const n = l.length > 1 ? ` ${i+1}` : ""; return [[`Marca eq. médico${n}`, x.marca], [`Modelo eq. médico${n}`, x.modelo], [`Potencia eq. médico${n}`, `${x.potencia} W`]]; }),
     ["Reparado", r.REPARADO ? "Sí, se quita el aviso de falla" : ""],
     ["Atiende", (cnu || mrc) ? "" : `${r.PERSONA_ATIENDE} (${r.RUT_ATIENDE})`],["Combustible", (cnu || mrc || r.ACTIVIDAD===NR || r.ACTIVIDAD===RNR) ? "" : (r.COMBUSTIBLE==="SI" ? `Sí, ${r.LITROS} L` : "No")],
     ["Fotos", S.fotos.length],["Técnico", r.TECNICO],["Aviso comercial", r.NOTIFICAR ? "Sí, se enviará correo" : "No"],
